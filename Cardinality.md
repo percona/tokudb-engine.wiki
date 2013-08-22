@@ -1,14 +1,17 @@
 # Cardinality
 ## Definition
 Cardinality is an estimate of the rows per key for each index of a table.  MySQL accepts cardinality estimates for all key prefixes if the key is composed of multiple columns.  The storage engine computes the cardinality estimates and posts them to the table.  This makes the cardinality estimates available to the query optimizer.
+
 ## Analyze Table
 Analyze table in MySQL can be used by the administrator to update table statistics used by the query optimizer.  These table statistics include index cardinality.  The analyze table implementation in MySQL has these properties:
 
 Analyze table runs with the MDL_SHARED_READ lock, which allows concurrent reads from the table but prohibits concurrent writes to the table.  We can patch the MySQL codebase to downgrade the lock to allow concurrent writes.
 
 Analyze table closes the table when it completes.  This causes subsequent SQL commands that reference the table to reopen it. 
+
 ## InnoDB
-The  InnoDB and table statistics blog describes how InnoDB handles table statistics for a table.
+The  [InnoDB and table statistics blog](http://www.mysqlperformanceblog.com/2011/10/06/when-does-innodb-update-table-statistics-and-when-it-can-bite/) describes how InnoDB handles table statistics for a table.
+
 ## TokuDB
 TokuDB computes cardinality estimates from ‘analyze table’.
 
