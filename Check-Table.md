@@ -8,3 +8,6 @@ MySQL 5.5 schedules check table with a shared read meta data lock.  The MDL_SHAR
 
 ## Processlist Info
 Since check table scans all of the rows stored in all of the fractal trees for a table, it can take a long time.  Check table periodically updates the process info with the state of the check table operation.
+
+## Cache flushing
+MySQL 5.5 does NOT close the table when check table completes.
