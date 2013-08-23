@@ -9,3 +9,6 @@ MySQL 5.5 schedules analyze table with a shared read meta data lock.  The MDL_SH
 
 ## Processlist Info
 Analyze table scans a bunch of rows from the table to compute cardinality.  Since this scan can take some time, TokuDB periodically updates the processlist info for the client running analyze table with an estimate of how much progress the analyze table has made since it started.  The progress is computed based on the percentage of rows examined and the percentage of time allowed.
+
+## Cache flushing
+MySQL 5.5 closes the table when analyze table completes, and this causes the TokuDB cache to be flushed.
