@@ -8,4 +8,4 @@ table and makes it available to the MySQL query optimizer. See the cardinality w
 MySQL 5.5 schedules analyze table with a shared read meta data lock.  The MDL_SHARED_READ meta data locking level is used.  This lock allows concurrent reads to the table, but prohibits concurrent writes to the table, while the table is being analyzed.
 
 ## Processlist Info
-Analyze table scans a bunch of rows from the table to compute cardinality.  Since this scan can take some time, TokuDB periodically updates the processlist info for the client running analyze table with an estimate of how much progress the analyze table has made since it started.  The progress is computed based on the percent of rows examined and the percent of time allowed.
+Analyze table scans a bunch of rows from the table to compute cardinality.  Since this scan can take some time, TokuDB periodically updates the processlist info for the client running analyze table with an estimate of how much progress the analyze table has made since it started.  The progress is computed based on the percentage of rows examined and the percentage of time allowed.
