@@ -1,4 +1,4 @@
-# Analyze Table for TokuDB Tables
+# Analyze Table
 
 ## Purpose
 When analyze table is executed on a TokuDB table, TokuDB computes the cardinality of the data stored in the
