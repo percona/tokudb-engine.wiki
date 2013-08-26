@@ -1,6 +1,6 @@
 # How TokuDB Uses File Descriptors
 
-Most operating systems impose an upper bound on the number of files descriptors that a process may have. When configuring a TokuDB database, one may have to know how TokuDB uses file descriptors so that the MySQL server configuration can work with the database schema.  
+Most operating systems impose an upper bound on the number of files descriptors that a process may have. When configuring a TokuDB database, one may have to know how TokuDB uses file descriptors so that the MySQL server configuration will work with the database schema.  Usually, the default values for the MySQL server open file limit and the number of open MySQL tables works fine.  However, there are cases where the default values do not work and one needs to understand how TokUDB uses file descriptors in more detail.
 
 We describe how TokuDB uses file descriptors in this wiki. There are a fixed set of file descriptors that are used when the TokuDB storage engine is initialized.  These file descriptors are described first.  The bulk of the file descriptors are used when TokuDB tables are opened.  These file descriptors are described next.  Finally, TokuDB uses a bulk loader for some operations, and the bulk loader opens file descriptors on temporary files while it is running.  
 
