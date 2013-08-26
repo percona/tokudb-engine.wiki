@@ -1,0 +1,22 @@
+# How TokuDB Uses File Descriptors
+
+## TokuDB Tables
+
+A TokuDB table is stored in multiple fractal trees.  The current TokuDB software stores each fractal tree in its own file.  One can imagine storing multiple fractal trees in the same file, or storing a single fractal tree in multiple files.  We might do something more complicated than storing a single fractal tree in a single file someday, but for today's discussion, there is one file for each fractal tree.
+
+One fractal tree stores the meta-data for the table in the table's 'status' fractal tree.  For example, if there is an auto increment column defined for the table, then the current value is storage in this fractal tree.  A copy of the table's schema (frm data) is also stored in the 'status' fractal tree.  The last computed cardinality is also stored in the 'status' fractal tree.  There are other rows in the status fractal tree, but we won't talk about them here.
+
+Each key defined for the table is stored in a fractal tree.  The fractal tree for the primary key is stored in the 'main' fractal tree.  The fractal trees for the secondary keys are stored in the 'key' fractal tree.  There is one 'key' fractal tree for each secondary key.
+
+When MySQL opens a table, all of the fractal tree files that store the fractal trees for the table plus the status fractal tree file are opened.  All of the MySQL clients that open the same table share these open file descriptors. 
+
+For a table with a primary key and no other secondary keys, 2 file descriptors are used when the table is opened.  
+
+For a table with no primary keys, TokuDB manufactures a hidden primary key and uses it as the primary key.  In this case, 2 file descriptors are used when the table is opened.
+
+For a table with F keys including the primary key, F+1 file descriptors are used when the table is opened; F for the key fractal tree files and 1 for the status fractal tree.
+
+## Partitioned TokuDB Tables
+
+A partitioned TokuDB table consists of a simple TokuDB table for each partition.  If there are N partitions, then   N times F+1 files are needed to store the partition.  Since MySQL opens all of the partitions when the table is opened, N times F+1 file descriptors are used.
+
