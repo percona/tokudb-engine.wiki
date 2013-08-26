@@ -1,5 +1,13 @@
 # How TokuDB Uses File Descriptors
 
+## TokuDB Locking
+
+TokuDB uses a handful of files to lock various directories and have names like 'tokudb_lock_dont_delete_me'.  These files are opened and locked when the TokuDB storage engine is initialized, and closed when the TokuDB storage engine is terminated.  The intent of these files is to provide exclusive access to the various directories used by TokuDB. 
+
+## TokuDB Logging
+
+## TokuDB Meta Data
+
 ## TokuDB Tables
 
 Each TokuDB table is mapped onto multiple fractal trees.  
@@ -16,11 +24,15 @@ When MySQL opens a table, all of the fractal tree files that store the fractal t
 
 For a table with a primary key and no other secondary keys, 2 file descriptors are used when the table is opened.  
 
-For a table with F keys including the primary key, F+1 file descriptors are used when the table is opened; F file descriptors for the key fractal tree files and 1 file descriptor for the status fractal tree.
+For a table with 'F' keys including the primary key, 'F+1' file descriptors are used when the table is opened; 'F 'file descriptors for the key fractal tree files including the primary key and 1 file descriptor for the status fractal tree.
 
 ## Partitioned TokuDB Tables
 
-A partitioned TokuDB table consists of a simple TokuDB table for each partition.  If there are N partitions, then   N times F+1 files are needed to store the partition.  Since MySQL opens all of the partitions when the table is opened, N times F+1 file descriptors are used.
+A partitioned TokuDB table consists of a simple TokuDB table for each partition.  If there are 'P' partitions, then 'P' times 'F+1' files are needed to store the partition.  Since MySQL opens all of the partitions when the table is opened, 'P' times 'F+1' file descriptors are used.  
 
-## Summary
+For a partitioned TokuDB table with 1000 partitions and 9 keys, TokuDB will use 10,000 file descriptors when the table is opened by MySQL.
+
+## Other Files
+
+
 
