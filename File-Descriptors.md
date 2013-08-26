@@ -8,7 +8,11 @@ TokuDB uses a handful of files to lock various directories and have names like '
 
 The rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.
 
-## TokuDB Meta Data
+TODO recovery log
+
+## TokuDB Directory
+
+TODO directory
 
 ## TokuDB Tables
 
@@ -36,5 +40,6 @@ For a partitioned TokuDB table with 1000 partitions and 9 keys, TokuDB will use 
 
 ## Bulk Loading Data into TokuDB
 
+TODO loader files
 
 
