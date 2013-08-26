@@ -4,17 +4,13 @@ Most operating systems impose an upper bound on the number of file descriptors t
 
 We describe how TokuDB uses file descriptors in this wiki. There are a fixed set of files that are opened when the TokuDB storage engine is initialized.  These files are described first.  The bulk of the file descriptors are used when TokuDB tables are opened.  The file descriptors related to MySQL tables are described next.  Finally, TokuDB uses a bulk loader for some operations, and the bulk loader uses temporary files while it is running.  
 
-## TokuDB Locking
+## Some Global TokuDB Files
 
 TokuDB uses a handful of files to lock various directories.  These files have names like 'tokudb_lock_dont_delete_me'.  These files are opened and locked when the TokuDB storage engine is initialized, and closed when the TokuDB storage engine is terminated.  The intent of these files is to provide exclusive access to the various directories used by TokuDB. 
-
-## TokuDB Logging
 
 The TokuDB rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.  The 'tokudb.rollback' file is opened when the TokuDB storage engine is initialized.
 
 The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  The recovery log is implemented as a sequence of files with names like 'tokulog'.  Usually, only the most recent log file is opened by TokuDB.
-
-## TokuDB Directory
 
 The TokuDB directory is used to map internal fractal tree names to the file used to store the fractal tree.  The 'tokudb.directory' is opened when the TokuDB storage engine is initialized.
 
