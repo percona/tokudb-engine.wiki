@@ -44,5 +44,10 @@ The TokuDB bulk loader can be used when inserting data into an empty table, or w
 
 Note that there may be multiple bulk load operations in progress concurrently.
 
+## Recommendation
+
+Running TokuDB near the open file limit is not a good idea.  Bulk load operations will fail when they can not create or open a file.  This is especially disappointing after waiting several hours for a really big database to be loaded.  In some other cases, TokuDB will crash since it was not designed to run in a process in which file descriptors are a scarce resource.
+
+
 
 
