@@ -1,6 +1,8 @@
 # How TokuDB Uses File Descriptors
 
+Most operating systems impose an upper bound on the number of files descriptors that a process may have. When configuring a TokuDB database, one may have to know how TokuDB uses file descriptors so that the MySQL server configuration can work with the database schema.  
 
+We describe how TokuDB uses file descriptors in this wiki. There are a fixed set of file descriptors that are used when the TokuDB storage engine is initialized.  These file descriptors are described first.  The bulk of the file descriptors are used when TokuDB tables are opened.  These file descriptors are described next.  Finally, TokuDB uses a bulk loader for some operations, and the bulk loader opens file descriptors on temporary files while it is running.  
 
 ## TokuDB Locking
 
@@ -10,7 +12,7 @@ TokuDB uses a handful of files to lock various directories and have names like '
 
 The TokuDB rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.
 
-The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  This log is implemented as a sequence of files.  Usually, only the most recent log file is opened by TokuDB and needs a file descriptor.
+The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  The recovery log is implemented as a sequence of files with names like 'tokulog'.  Usually, only the most recent log file is opened by TokuDB and needs a file descriptor.
 
 ## TokuDB Directory
 
