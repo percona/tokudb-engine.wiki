@@ -6,6 +6,8 @@ TokuDB uses a handful of files to lock various directories and have names like '
 
 ## TokuDB Logging
 
+The rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.
+
 ## TokuDB Meta Data
 
 ## TokuDB Tables
@@ -32,7 +34,7 @@ A partitioned TokuDB table consists of a simple TokuDB table for each partition.
 
 For a partitioned TokuDB table with 1000 partitions and 9 keys, TokuDB will use 10,000 file descriptors when the table is opened by MySQL.
 
-## Other Files
+## Bulk Loading Data into TokuDB
 
 
 
