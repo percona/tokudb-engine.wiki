@@ -1,14 +1,16 @@
 # How TokuDB Uses File Descriptors
 
+
+
 ## TokuDB Locking
 
 TokuDB uses a handful of files to lock various directories and have names like 'tokudb_lock_dont_delete_me'.  These files are opened and locked when the TokuDB storage engine is initialized, and closed when the TokuDB storage engine is terminated.  The intent of these files is to provide exclusive access to the various directories used by TokuDB. 
 
 ## TokuDB Logging
 
-The rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.
+The TokuDB rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.
 
-TODO recovery log
+The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  This log is implemented as a sequence of files.  Usually, only the most recent log file is opened by TokuDB and needs a file descriptor.
 
 ## TokuDB Directory
 
