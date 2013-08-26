@@ -16,7 +16,7 @@ The TokuDB recovery log stores the transactional state of the active transaction
 
 ## TokuDB Directory
 
-TODO directory
+TODO
 
 ## TokuDB Tables
 
