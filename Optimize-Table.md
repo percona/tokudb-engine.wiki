@@ -8,7 +8,7 @@ When optimize table completes, the fractal tree will have most if not all of the
 ## Concurrency
 MySQL 5.5 schedules optimize table with a shared no read no write meta data lock. The MDL_SHARED_NO_READ_WRITE meta data locking level is used.  This lock prohibits concurrent reads and concurrent writes to the table while the table is being optimized.
 
-TokuDB allows concurrent reads and writes to the table while the table is being optimized.  TokuDB downgrades the meta data lock from MDL_SHARED_NO_READ_WRITE to MDL_SHARED_WRITE, which allows concurrent reads and writes.
+TokuDB allows concurrent reads and writes to the table while the table is being optimized.  We added a handler flag (HA_CAN_WRITE_DURING_OPTIMIZE) which TokuDB sets.  This causes MySQL to downgrade the meta data lock from MDL_SHARED_NO_READ_WRITE to MDL_SHARED_WRITE, which allows concurrent reads and writes.
 
 ## Processlist Info
 While optimize table is running, it periodically updates the process info with its progress.
