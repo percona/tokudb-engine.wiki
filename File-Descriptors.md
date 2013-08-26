@@ -44,6 +44,8 @@ For a partitioned TokuDB table with 1000 partitions and 9 keys, TokuDB will use 
 
 ## Bulk Loading Data into TokuDB
 
-TODO loader files
+The TokuDB bulk loader can be used when inserting data into an empty table, or when creating an index on an existing table.  There may be additional use cases.  The TokuDB bulk loader stores data in temporary files. The rows in these temporary files are sorted using an in memory sort.  When all of the rows have been handed to TokuDB, the TokuDB bulk loader does a multi-phase merge sort on these temporary files.  
+
+The number of file descriptors depends on the size of the number of temporary files, which depends on the size of the data being inserted.
 
 
