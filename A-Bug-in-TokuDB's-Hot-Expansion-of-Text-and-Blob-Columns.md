@@ -9,4 +9,6 @@ The hot column expansion code for text and blob columns assumed that the length 
 Unfortunately, the size of the text and blob column length depends on the type of the text and blob column.  For example, a tinytext length field is 1 byte long, a text length field is 2 bytes long, etc.  An update message is needed to change the coding of the expanded text or blob length fields so that they can be decoded properly with the new schema.  Since we did not send such a message, the size of the length field in the encoded row did not match the size of the length field used for the new schema.  This caused TokuDB's row decoder to break.
 
 ## The Bug Fix
+We added code in TokuDB's row decoder that verifies the correct coding of the text and blob linked list.  If the list can not be decoded, then an error is returned to the MySQL client.   We do not have a general purpose change to recover the data for the rows with text or blob columns that can not be decoded.  We can make a special TokuDB build that can be used to recover the data for a specific table.
 
+TokuDB's hot text and blob expansion software now sends broadcast update messages into the fractal tree that, when executed, expand the size of the text or blob column's length field in the row's linked list.
