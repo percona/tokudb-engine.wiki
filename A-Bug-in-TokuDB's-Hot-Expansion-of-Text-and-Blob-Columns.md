@@ -12,3 +12,9 @@ Unfortunately, the size of the text and blob column length depends on the type o
 We added code in TokuDB's row decoder that verifies the correct coding of the text and blob linked list.  If the list can not be decoded, then an error is returned to the MySQL client.   We do not have a general purpose change to recover the data for the rows with text or blob columns that can not be decoded.  We can make a special TokuDB build that can be used to recover the data for a specific table.
 
 TokuDB's hot text and blob expansion software now sends broadcast update messages into the fractal tree that, when executed, expand the size of the text or blob column's length field in the row's linked list.
+
+## Summary
+* The blob and text expansion feature disabled in TokuDB 7.0.4.  This version detects row's with blobs that can not be decoded and reports an error.
+* The blob and text expansion is implemented correctly on the master branch and is scheduled for TokuDB 7.0.5.
+
+
