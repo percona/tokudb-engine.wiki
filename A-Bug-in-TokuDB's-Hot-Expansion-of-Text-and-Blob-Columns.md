@@ -1,5 +1,7 @@
 # A Bug in TokuDB's Hot Expansion of Text and Blob Columns
-Some of our customers were seeing MySQL server crashes when accessing some TokuDB tables.  The stack traces in the MySQL error log showed a SIGSEGV in the Protocol::net_store_data function, which is used by MySQL to send a queries result set to the MySQL client. Some investigation showed that these crashes occurred on TokuDB tables in which a text column type was expanded.  Something was wrong with TokuDB's hot text column expansion.
+Some of our customers were seeing MySQL server crashes when accessing some TokuDB tables.  The stack traces in the MySQL error log showed a SIGSEGV in the Protocol::net_store_data function, which is used by MySQL to send a queries result set to the MySQL client. Some investigation showed that these crashes occurred on TokuDB tables in which a text column type was expanded.  Something was wrong with TokuDB's hot text column expansion.  We describe the bug in more detail and what we changed to fix it.
+
+## How TokuDB stores text and blob columns
 
 TokuDB stores the values for text and blob columns at the end of each row as a linked list.  Each text or blob value is stored with a length followed by its value.  If one wants to get the 3rd text or blob value, one needs decode the 1st and 2nd text or blob lengths to find the 3rd one.  If the length fields are not coded properly, then the linked list will not be traversed properly.  The TokuDB row decoder will pass invalid pointers to MySQL.  These invalid pointers will cause MySQL to return the wrong data to the client (if the memory pointer is still mapped into the address space), or crash (if the memory pointer is unmapped).  
 
@@ -15,6 +17,6 @@ TokuDB's hot text and blob expansion software now sends broadcast update message
 
 ## Summary
 * The blob and text expansion feature is disabled in TokuDB 7.0.4.  This version detects row's with blobs that can not be decoded and reports an error rather than crashing or returning the wrong data to the client as is the case in prior TokuDB versions.
-* The blob and text expansion feature is implemented correctly on the master branch and is scheduled for TokuDB 7.0.5.
+* The blob and text expansion feature is implemented correctly on the master branch and is scheduled for the next TokuDB release.
 
 
