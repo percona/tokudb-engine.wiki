@@ -14,7 +14,7 @@ We added code in TokuDB's row decoder that verifies the correct coding of the te
 TokuDB's hot text and blob expansion software now sends broadcast update messages into the fractal tree that, when executed, expand the size of the text or blob column's length field in the row's linked list.
 
 ## Summary
-* The blob and text expansion feature disabled in TokuDB 7.0.4.  This version detects row's with blobs that can not be decoded and reports an error.
-* The blob and text expansion is implemented correctly on the master branch and is scheduled for TokuDB 7.0.5.
+* The blob and text expansion feature is disabled in TokuDB 7.0.4.  This version detects row's with blobs that can not be decoded and reports an error rather than crashing or returning the wrong data to the client as is the case in prior TokuDB versions.
+* The blob and text expansion feature is implemented correctly on the master branch and is scheduled for TokuDB 7.0.5.
 
 
