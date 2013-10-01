@@ -1,34 +1,52 @@
 # Lock Visualization in TokuDB
 
-TokuDB TODO...
+TokuDB uses key range locks to implement serializable transactions.
+These locks are acquired as the transaction progresses.
+The locks are released when the transaction commits or aborts.
+This implements a type of two phase locking.
 
-TokuDB stores these locks in an in memory data structure called the lock tree.
-
+TokuDB stores these locks in a data structure called the lock tree. 
 The lock tree stores the set of range locks granted to each transaction.
-
 In addition, the lock tree stores the set of locks that are not granted due to a conflict with locks granted to some other transaction.
 When these other transactions are retired, these pending lock requests are retried.
 If a pending lock request is not granted before the lock timer expires, then the lock request is aborted.
 
-Lock visualization in TokuDB exposes the state of the lock tree with tables in the information schema.
-
+Lock visualization in TokuDB exposes the state of the lock tree with tables in the informations schema.
 We also provide a mechanism that may be used by a database client to retrieve details about lock conflicts that it encountered while executing a transaction.
 
 ## The 'tokudb_trx' table
-
 The 'tokudb_trx' table in the information schema maps TokuDB transaction identifiers to MySQL client identifiers.
 This mapping allows one to associate a TokuDB transaction with a MySQL client operation.
-TODO
+
+This query returns the MySQL clients that have a live TokuDB transaction.
+```
+select * from information_schema.tokudb_trx,information_schema.processlist
+where trx_mysql_thread_id = id;
+```
 
 ## The 'tokudb_locks' table
 
 The 'tokudb_locks' information schema table contains the set of locks granted to TokuDB transactions.
-TODO
+
+This query returns all of the locks granted to some TokuDB transaction.
+```
+select * from information_schema.tokudb_locks;
+```
+
+This query returns the locks granted to some MySQL client.
+```
+select id from information_schema.tokudb_locks,information_schema.processlist
+where locks_mysql_thread_id = id;
+```
 
 ## The 'tokudb_lock_waits' table
 
 The 'tokudb_lock_waits' information schema table contains the set of lock requests that are not granted due to a lock conflict with some other transaction.
-TODO
+
+This query returns the locks that are waiting to be granted due to a lock conflict with some other transaction.
+```
+select * from information_schema.tokudb_lock_waits;
+```
 
 ## The 'tokudb_lock_timeout_debug' session variable
 
@@ -42,35 +60,97 @@ When bit 1 is set, a JSON document that describes the lock conflict is printed t
 
 ## The 'tokudb_last_lock_timeout' session variable
 
-The 'tokudb_last_lock_timeout' session variable contains a JSON document that describes the last lock conflict seen by the current MySQL client.
-It gets set when a blocked lock request times out or a lock deadlock is detected.
+The 'tokudb_last_lock_timeout' session variable contains a JSON document that describes the last lock conflict seen by the current MySQL client. 
+It gets set when a blocked lock request times out or a lock deadlock is detected. 
 The 'tokudb_lock_timeout_debug' session variable should have bit 0 set.
 
-## How to get lock wait information for the last lock timeout
+## Example
 
+Suppose that we create a table with a single column that is the primary key.
 ```
-mysql> insert into t values (42);
-lock wait timeout
-mysql> show variables like 'tokudb_last_lock_timeout';
-```
-
-## How to find all of the locks for a specific TokuDB transaction
-
-```
-select * from tokudb_locks,processlist 
-where locks_trx_id = 42 and locks_mysql_thread_id = id;
+mysql> show create table t;
+Create Table: CREATE TABLE `t` (
+  `id` int(11) NOT NULL,
+  PRIMARY KEY (`id`)
+) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
-## How to find clients that are blocked on a TokuDB lock
-
+Suppose that we have 2 MySQL clients with ID's 1 and 2 respectively. 
+Suppose that MySQL client 1 inserts some values into the table 't'. 
+TokuDB transaction 51 is created for the insert statement. 
+Since autocommit is off, transaction 51 is still live after the insert statement completes, and we can query the 'tokudb_locks' information schema table to see the locks that are held by the transaction.
 ```
-select * from tokudb_lock_waits,tokudb_trx,processlist 
-where requesting_trx_id = trx_id and trx_mysql_thread_id = id;
+mysql> set autocommit=off;
+
+mysql> insert into t values (1),(10),(100);
+Query OK, 3 rows affected (0.00 sec)
+Records: 3  Duplicates: 0  Warnings: 0
+
+mysql> select * from information_schema.tokudb_locks;
++--------------+-----------------------+---------------+----------------+-----------------+
+| locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left | locks_key_right |
++--------------+-----------------------+---------------+----------------+-----------------+
+|           51 |                     1 | ./test/t-main | 0001000000     | 0001000000      |
+|           51 |                     1 | ./test/t-main | 000a000000     | 000a000000      |
+|           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
++--------------+-----------------------+---------------+----------------+-----------------+
+
+mysql> select * from information_schema.tokudb_lock_waits;
+Empty set (0.00 sec)
 ```
 
-## How to find the clients that are blocking another client
-
+Now we switch to the other MySQL cleint with ID 2.
 ```
-select * from tokudb_lock_waits,tokudb_trx,processlist 
-where blocking_trx_id = trx_id and trx_mysql_thread_id = id;
+mysql> insert into t values (2),(20),(100);
+The insert gets blocked since there is a conflict on the primary key with value 100.
+```
+
+The granted TokuDB locks are:
+```
+mysql> select * from information_schema.tokudb_locks;
++--------------+-----------------------+---------------+----------------+-----------------+
+| locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left | locks_key_right |
++--------------+-----------------------+---------------+----------------+-----------------+
+|           51 |                     1 | ./test/t-main | 0001000000     | 0001000000      |
+|           51 |                     1 | ./test/t-main | 000a000000     | 000a000000      |
+|           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
+|           61 |                     2 | ./test/t-main | 0002000000     | 0002000000      |
+|           61 |                     2 | ./test/t-main | 0014000000     | 0014000000      |
++--------------+-----------------------+---------------+----------------+-----------------+
+```
+
+The locks that are pending due to a conflict are:
+```
+mysql> select * from information_schema.tokudb_lock_waits;
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+| requesting_trx_id | blocking_trx_id | lock_waits_dname | lock_waits_key_left | lock_waits_key_right | lock_waits_start_time |
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+|                61 |              51 | ./test/t-main    | 0064000000          | 0064000000           |         1380656990910 |
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+```
+
+Eventually, the lock for client 2 times out, and we can retrieve a JSON document that describes the conflict.
+```
+ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
+
+mysql> select @@tokudb_last_lock_timeout;
++----------------------------------------------------------------------------------------------------------------+
+| @@tokudb_last_lock_timeout                                                                                     |
++----------------------------------------------------------------------------------------------------------------+
+| {"mysql_thread_id":2, "dbname":"./test/t-main", "requesting_txnid":61, "blocking_txnid":51, "key":0064000000"} |
++----------------------------------------------------------------------------------------------------------------+
+
+mysql> rollback;
+```
+
+Since transaction 61 was rolled back, all of the locks taken by it are released.
+```
+mysql> select * from information_schema.tokudb_locks;
++--------------+-----------------------+---------------+----------------+-----------------+
+| locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left | locks_key_right |
++--------------+-----------------------+---------------+----------------+-----------------+
+|           51 |                     2 | ./test/t-main | 0001000000     | 0001000000      |
+|           51 |                     2 | ./test/t-main | 000a000000     | 000a000000      |
+|           51 |                     2 | ./test/t-main | 0064000000     | 0064000000      |
++--------------+-----------------------+---------------+----------------+-----------------+
 ```
