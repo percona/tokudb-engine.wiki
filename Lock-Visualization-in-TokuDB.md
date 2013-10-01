@@ -99,7 +99,7 @@ mysql> select * from information_schema.tokudb_lock_waits;
 Empty set (0.00 sec)
 ```
 
-Now we switch to the other MySQL cleint with ID 2.
+Now we switch to the other MySQL client with ID 2.
 ```
 mysql> insert into t values (2),(20),(100);
 The insert gets blocked since there is a conflict on the primary key with value 100.
