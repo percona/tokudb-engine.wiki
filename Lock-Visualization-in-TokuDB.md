@@ -99,7 +99,7 @@ mysql> select * from information_schema.tokudb_lock_waits;
 Empty set (0.00 sec)
 ```
 
-Now we switch to the other MySQL client with ID 2.
+Now we switch to the other MySQL cleint with ID 2.
 ```
 mysql> insert into t values (2),(20),(100);
 The insert gets blocked since there is a conflict on the primary key with value 100.
@@ -114,8 +114,8 @@ mysql> select * from information_schema.tokudb_locks;
 |           51 |                     1 | ./test/t-main | 0001000000     | 0001000000      |
 |           51 |                     1 | ./test/t-main | 000a000000     | 000a000000      |
 |           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
-|           61 |                     2 | ./test/t-main | 0002000000     | 0002000000      |
-|           61 |                     2 | ./test/t-main | 0014000000     | 0014000000      |
+|           62 |                     2 | ./test/t-main | 0002000000     | 0002000000      |
+|           62 |                     2 | ./test/t-main | 0014000000     | 0014000000      |
 +--------------+-----------------------+---------------+----------------+-----------------+
 ```
 
@@ -125,7 +125,7 @@ mysql> select * from information_schema.tokudb_lock_waits;
 +-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
 | requesting_trx_id | blocking_trx_id | lock_waits_dname | lock_waits_key_left | lock_waits_key_right | lock_waits_start_time |
 +-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
-|                61 |              51 | ./test/t-main    | 0064000000          | 0064000000           |         1380656990910 |
+|                62 |              51 | ./test/t-main    | 0064000000          | 0064000000           |         1380656990910 |
 +-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
 ```
 
@@ -137,20 +137,20 @@ mysql> select @@tokudb_last_lock_timeout;
 +----------------------------------------------------------------------------------------------------------------+
 | @@tokudb_last_lock_timeout                                                                                     |
 +----------------------------------------------------------------------------------------------------------------+
-| {"mysql_thread_id":2, "dbname":"./test/t-main", "requesting_txnid":61, "blocking_txnid":51, "key":0064000000"} |
+| {"mysql_thread_id":2, "dbname":"./test/t-main", "requesting_txnid":62, "blocking_txnid":51, "key":0064000000"} |
 +----------------------------------------------------------------------------------------------------------------+
 
 mysql> rollback;
 ```
 
-Since transaction 61 was rolled back, all of the locks taken by it are released.
+Since transaction 62 was rolled back, all of the locks taken by it are released.
 ```
 mysql> select * from information_schema.tokudb_locks;
 +--------------+-----------------------+---------------+----------------+-----------------+
 | locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left | locks_key_right |
 +--------------+-----------------------+---------------+----------------+-----------------+
-|           51 |                     2 | ./test/t-main | 0001000000     | 0001000000      |
-|           51 |                     2 | ./test/t-main | 000a000000     | 000a000000      |
-|           51 |                     2 | ./test/t-main | 0064000000     | 0064000000      |
+|           51 |                     1 | ./test/t-main | 0001000000     | 0001000000      |
+|           51 |                     1 | ./test/t-main | 000a000000     | 000a000000      |
+|           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
 +--------------+-----------------------+---------------+----------------+-----------------+
 ```
