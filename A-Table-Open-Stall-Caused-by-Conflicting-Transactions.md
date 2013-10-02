@@ -38,7 +38,11 @@ Empty set (51.98 sec)
 ```
 
 ## The Bug
-MySQL will create handler objects for each MySQL client that opens a table.
+MySQL will create a TokuDB handler object for each MySQL client that opens a TokuDB table.
+Since these handler objects share handles to the fractal trees, there must be some coordination when opening and closing these objects.
+The TokuDB storage engine uses the 'tokudb_mutex' to serialize the table open and close functions.
+
+TODO
 
 The 'create table select from' statement uses a single TokuDB transaction to create the new table, open the new table, and populate the new table from the source table.  
 
