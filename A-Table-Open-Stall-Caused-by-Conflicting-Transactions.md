@@ -38,6 +38,8 @@ Empty set (51.98 sec)
 ```
 
 ## The Bug
+MySQL will create handler objects for each MySQL client that opens a table.
+
 The 'create table select from' statement uses a single TokuDB transaction to create the new table, open the new table, and populate the new table from the source table.  
 
 In addition, the stall occurs while holding a mutex used to serialize parts of the TokuDB storage engines open and close handler functions.
