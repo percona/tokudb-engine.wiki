@@ -45,5 +45,41 @@ TODO
 ## The Bug Fix
 The bug fix is quite simple.  Just use the statement transaction rather than a new transaction to check whether or not the table is empty when the table is being opened.  This avoids the lock timeout since lock conflicts are impossible with a single transaction.  Since the lock timeout is avoided, the 'tokudb_mutex' is not held for long periods of time, which solves the serialization problem.
 
+## Using the TokuDB lock tree tables in the information schema
+We added tables in the information schema that provide access to the TokuDB locks.  This feature will be available in TokuDB 7.1.0.
+
+Suppose that a 'create table select from' statement is executing and we still have not fixed the bug.  We can use another MySQL client to show the state of the TokuDB locks to figure out what is going on.
+```
+mysql> select * from information_schema.tokudb_lock_waits;
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+| requesting_trx_id | blocking_trx_id | lock_waits_dname | lock_waits_key_left | lock_waits_key_right | lock_waits_start_time |
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+|               464 |             462 | ./test/t-main    | -infinity           | +infinity            |         1380718930479 |
++-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
+```
+This shows that transaction 464 is blocked by transaction 462 when trying to get a table lock on the table 't' in the 'test' database.
+
+What clients do these transactions belong to?
+```
+mysql> select * from information_schema.tokudb_trx;
++--------+---------------------+
+| trx_id | trx_mysql_thread_id |
++--------+---------------------+
+|    462 |                   1 |
+|    464 |                   1 |
++--------+---------------------+
+```
+We find that both transactions were created for MySQL client 1, which is executing the 'create table select from' statement.
+
+```
+mysql> select * from information_schema.tokudb_trx,information_schema.processlist where trx_mysql_thread_id = id;
++--------+---------------------+----+------+-----------+------+---------+------+--------------+--------------------------------+
+| trx_id | trx_mysql_thread_id | ID | USER | HOST      | DB   | COMMAND | TIME | STATE        | INFO                           |
++--------+---------------------+----+------+-----------+------+---------+------+--------------+--------------------------------+
+|    462 |                   1 |  1 | root | localhost | test | Query   |   40 | After create | create table t select * from s |
+|    464 |                   1 |  1 | root | localhost | test | Query   |   40 | After create | create table t select * from s |
++--------+---------------------+----+------+-----------+------+---------+------+--------------+--------------------------------+
+```
+
 ## Notes
 I merely documented this problem.  Zardosht did all of the debugging.
