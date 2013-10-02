@@ -24,7 +24,7 @@ mysql> create table t select * from s;
 Query OK, 0 rows affected (1 min 0.05 sec)
 Records: 0  Duplicates: 0  Warnings: 0
 ```
-The long table creation for 'create table select from' statements is the first bug.
+The long table creation time is the first bug.
 
 Meanwhile, other MySQL client table open operations gets stalled.
 ```
