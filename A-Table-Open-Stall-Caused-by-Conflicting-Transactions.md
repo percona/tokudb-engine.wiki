@@ -1,12 +1,11 @@
 # A Table Open Stall Caused by Conflicting Transactions
 One of our customers reported that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout.
 This indicates a lock conflict between multiple transactions.
-In addition, they reported that other MySQL clients that were opening unrelated tables were also stalled.
+IN addition, other MySQL clients that were opening unrelated tables were also stalled.
 This indicates that some shared mutex is held too long.
 We discuss details about this bug and how it was fixed.
 
 ## Example
-
 Suppose that we set the tokudb lock timeout to 60 seconds just to exaggerate the stall.
 ```
 mysql> set global tokudb_lock_timeout=60000;
@@ -27,7 +26,7 @@ Records: 0  Duplicates: 0  Warnings: 0
 ```
 The long table creation time is the first bug.
 
-Meanwhile, other MySQL client table open operations gets stalled.
+Meanwhile, other MySQL client stall when opening an unrelated table.
 ```
 other mysql> create table x (id int primary key);
 Query OK, 0 rows affected (0.02 sec)
@@ -54,3 +53,6 @@ The bug fix is quite simple.
 Just use the statement transaction rather than a new transaction to check whether or not the table is empty when the table is being opened.
 This avoids the lock timeout since lock conflicts are impossible with a single transaction.
 Since the lock timeout is avoided, the 'tokudb_mutex' is not held for long periods of time, which solves the serialization problem.
+
+## Notes
+I merely documented this problem.  Zardosht did all of the debugging.
