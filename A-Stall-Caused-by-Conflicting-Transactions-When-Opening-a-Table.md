@@ -1,4 +1,4 @@
-# A Table Open Stall Caused by Conflicting Transactions
+# A Stall Caused by Conflicting Transactions When Opening a Table
 One of our customers reported that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout.
 This indicates a lock conflict between multiple transactions.
 IN addition, other MySQL clients that were opening unrelated tables were also stalled.
