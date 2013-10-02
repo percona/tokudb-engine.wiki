@@ -1,7 +1,9 @@
 # A Table Open Stall Caused by Conflicting Transactions
-We found that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout.
-In addition, the stall occurs while holding a mutex used to serialize parts of the TokuDB storage engines open and close handler functions.
-This causes any other open or close operation on unrelated tables to stall on the mutex.
+One of our customers reported a stall problem that occurs when TokuDB is handling a 'create table select from' statement.
+They reported that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout.
+This indicates a lock conflict between multiple transactions.
+In addition, they reported that other clients that were opening unrelated tables were also stalled.
+This indicates that some shared mutex is held too long.
 We discuss details about this bug and how it was fixed.
 
 ## Example
@@ -36,5 +38,15 @@ Empty set (51.98 sec)
 ```
 
 ## The Bug
+The 'create table select from' statement uses a single TokuDB transaction to create the new table, open the new table, and populate the new table from the source table.  
+
+In addition, the stall occurs while holding a mutex used to serialize parts of the TokuDB storage engines open and close handler functions.
+This causes any other open or close operation on unrelated tables to stall on the mutex.
+
+TODO
 
 ## The Bug Fix
+The bug fix is quite simple.  
+Just use the statement transaction rather than a new transaction to check whether or not the table is empty when the table is being opened.
+This avoids the lock timeout since lock conflicts are impossible with a single transaction.
+Since the lock timeout is avoided, the 'tokudb_mutex' is not held for long periods of time, which solves the serialization problem.
