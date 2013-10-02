@@ -1,9 +1,5 @@
 # A Stall Caused by Conflicting Transactions When Opening a Table
-One of our customers reported that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout.
-This indicates a lock conflict between multiple transactions.
-IN addition, other MySQL clients that were opening unrelated tables were also stalled.
-This indicates that some shared mutex is held too long.
-We discuss details about this bug and how it was fixed.
+One of our customers reported that 'create table select from' statements stall for a period of time equal to the TokuDB lock timeout. This indicates a lock conflict between multiple transactions. In addition, other MySQL clients that were opening unrelated tables were also stalled. This indicates that some shared mutex is held too long. We discuss details about this bug and how it was fixed.
 
 ## Example
 Suppose that we set the tokudb lock timeout to 60 seconds just to exaggerate the stall.
@@ -36,9 +32,7 @@ Empty set (51.98 sec)
 ```
 
 ## The Bug
-MySQL will create a TokuDB handler object for each MySQL client that opens a TokuDB table.
-Since these handler objects share handles to the fractal trees, there must be some coordination when opening and closing these objects.
-The TokuDB storage engine uses the 'tokudb_mutex' to serialize parts of the table open and close functions.
+MySQL will create a TokuDB handler object for each MySQL client that opens a TokuDB table. Since these handler objects share handles to the fractal trees, there must be some coordination when opening and closing these objects. The TokuDB storage engine uses the 'tokudb_mutex' to serialize parts of the table open and close functions.
 
 The 'create table select from' statement uses a single TokuDB transaction to create the new table, open the new table, and populate the new table from the source table.
 TODO
@@ -49,10 +43,7 @@ This causes any other open or close operation on unrelated tables to stall on th
 TODO
 
 ## The Bug Fix
-The bug fix is quite simple.  
-Just use the statement transaction rather than a new transaction to check whether or not the table is empty when the table is being opened.
-This avoids the lock timeout since lock conflicts are impossible with a single transaction.
-Since the lock timeout is avoided, the 'tokudb_mutex' is not held for long periods of time, which solves the serialization problem.
+The bug fix is quite simple.  Just use the statement transaction rather than a new transaction to check whether or not the table is empty when the table is being opened.  This avoids the lock timeout since lock conflicts are impossible with a single transaction.  Since the lock timeout is avoided, the 'tokudb_mutex' is not held for long periods of time, which solves the serialization problem.
 
 ## Notes
 I merely documented this problem.  Zardosht did all of the debugging.
