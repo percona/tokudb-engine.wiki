@@ -3,7 +3,7 @@
 TokuDB uses key range locks to implement serializable transactions.
 These locks are acquired as the transaction progresses.
 The locks are released when the transaction commits or aborts.
-This implements a type of two phase locking.
+This implements two phase locking.
 
 TokuDB stores these locks in a data structure called the lock tree. 
 The lock tree stores the set of range locks granted to each transaction.
