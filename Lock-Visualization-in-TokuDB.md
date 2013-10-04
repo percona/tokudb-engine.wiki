@@ -98,6 +98,7 @@ mysql 1> select * from information_schema.tokudb_locks;
 mysql 1> select * from information_schema.tokudb_lock_waits;
 Empty set (0.00 sec)
 ```
+The keys are currently hex dumped.  There is a ticket to pretty print the keys.
 
 Now we switch to the other MySQL client with ID 2.
 ```
