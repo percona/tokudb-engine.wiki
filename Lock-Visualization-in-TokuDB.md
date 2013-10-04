@@ -56,7 +56,7 @@ When 0, no lock timeouts or lock deadlocks are reported.
 
 When bit 0 is set, a JSON document that describes the lock conflict is stored in the 'tokudb_last_lock_timeout' session variable.
 
-When bit 1 is set, a JSON document that describes the lock conflict is printed to stderr.
+When bit 1 is set, a JSON document that describes the lock conflict is printed to the MySQL error log.
 
 ## The 'tokudb_last_lock_timeout' session variable
 
