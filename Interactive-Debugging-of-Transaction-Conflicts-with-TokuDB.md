@@ -3,8 +3,10 @@ I am developing a concurrent application that uses TokuDB to store its database.
 Sometimes, one of my SQL statements returns with a 'lock wait timeout exceeded' error.
 How do I identify the cause of this error?
 
+## Transactions and Locks
+
 ## Example
-Suppose that we create a table with a single column that is the primary key.
+Suppose that I create a table with a single column that is the primary key.
 ```
 mysql> show create table t;
 Create Table: CREATE TABLE `t` (
@@ -13,10 +15,10 @@ Create Table: CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
-Suppose that we have 2 MySQL clients with ID's 1 and 2 respectively. 
+Suppose that I have 2 MySQL clients with ID's 1 and 2 respectively. 
 Suppose that MySQL client 1 inserts some values into the table 't'. 
 TokuDB transaction 51 is created for the insert statement. 
-Since autocommit is off, transaction 51 is still live after the insert statement completes, and we can query the 'tokudb_locks' information schema table to see the locks that are held by the transaction.
+Since autocommit is off, transaction 51 is still live after the insert statement completes, and I can query the 'tokudb_locks' information schema table to see the locks that are held by the transaction.
 ```
 mysql 1> set autocommit=off;
 
