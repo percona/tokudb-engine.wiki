@@ -89,7 +89,7 @@ mysql 2> select @@tokudb_last_lock_timeout;
 mysql 2> rollback;
 ```
 
-I can parse the JSON document and find the MySQL client that is blocking my client.
+The JSON document encodes the database, table and index where the conflict occurred in the 'dname' key.  The 'key' encodes the conflicting key.  The 'blocking_txnid' encodes the transaction identifier that is blocking my transaction.  I can find the MySQL client that created the blocking transaction via joins of information schema tables.
 
 ```
 mysql> select * from information_schema.tokudb_trx,information_schema.processlist 
