@@ -11,7 +11,7 @@ TokuDB 7.1 provides access to the set of locks taken and the set of locks that a
 ## Example
 Here is an example debug session.
 
-Suppose that I create a table with a single column that is the primary key.
+I create a table with a single column that is the primary key.
 ```
 mysql> show create table t;
 Create Table: CREATE TABLE `t` (
@@ -20,8 +20,8 @@ Create Table: CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
-Suppose that I have 2 MySQL clients with ID's 1 and 2 respectively. 
-Suppose that MySQL client 1 inserts some values into the table 't'. 
+I have 2 MySQL clients with ID's 1 and 2 respectively. 
+MySQL client 1 inserts some values into the table 't'. 
 TokuDB transaction 51 is created for the insert statement. 
 Since autocommit is off, transaction 51 is still live after the insert statement completes, and I can query the 'tokudb_locks' information schema table to see the locks that are held by the transaction.
 ```
@@ -75,7 +75,7 @@ mysql 1> select * from information_schema.tokudb_lock_waits;
 +-------------------+-----------------+------------------+---------------------+----------------------+-----------------------+
 ```
 
-Eventually, the lock for client 2 times out, and we can retrieve a JSON document that describes the conflict.
+Eventually, the lock for client 2 times out, and we can retrieve a JSON coded document that describes the conflict.
 ```
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 
