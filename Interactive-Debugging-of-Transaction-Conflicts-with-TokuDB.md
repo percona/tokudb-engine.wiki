@@ -1,5 +1,5 @@
 # Interactive Debugging of Transaction Conflicts with TokuDB
-Lets suppose that I am developing a concurrent application that uses TokuDB to store its database.
+I am developing a concurrent application that uses TokuDB to store its database.
 Sometimes, one of my SQL statements returns with a 'lock wait timeout exceeded' error.
 How do I identify the cause of this error?
 
