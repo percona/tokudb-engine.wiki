@@ -89,6 +89,17 @@ mysql 2> select @@tokudb_last_lock_timeout;
 mysql 2> rollback;
 ```
 
-We can parse the JSON document and find the MySQL client that holds a lock that is blocking this transaction.
+I can parse the JSON document and find the MySQL client that is blocking my client.
 
-TODO example.
+```
+mysql> select * from information_schema.tokudb_trx,information_schema.processlist 
+where trx_id = 51 and trx_mysql_thread_id = id;
++--------+---------------------+----+----------+-----------+------+---------+------+-------+------+
+| trx_id | trx_mysql_thread_id | ID | USER     | HOST      | DB   | COMMAND | TIME | STATE | INFO |
++--------+---------------------+----+----------+-----------+------+---------+------+-------+------+
+|     51 |                   1 |  1 | prohaska | localhost | test | Sleep   |  151 |       | NULL |
++--------+---------------------+----+----------+-----------+------+---------+------+-------+------+
+```
+
+Now I have information about the two client operations that are conflicting and can hopefully change my application to avoid this conflict.
+
