@@ -1,5 +1,5 @@
 # Interactive Debugging of Transaction Conflicts with TokuDB
-I am developing a concurrent application that uses TokuDB to store its database.  Sometimes, one of my SQL statements returns with a 'lock wait timeout exceeded' error. How do I identify the cause of this error?
+I am developing a concurrent application that uses TokuDB to store its database.  Sometimes, one of my SQL statements returns with a 'lock wait timeout exceeded' error. How do I identify the cause of this error?  First, I need to understand a little bit about how TokuDB transactions use locks.  Then, I need to understand how to use the MySQL information schema to look at the current state of the locks.
 
 ## Transactions and Locks
 TokuDB uses key range locks to implement serializable transactions. These locks are acquired as the transaction progresses. The locks are released when the transaction commits or aborts. This implements two phase locking.
