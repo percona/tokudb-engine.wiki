@@ -77,6 +77,7 @@ mysql 1> select * from information_schema.tokudb_lock_waits;
 
 Eventually, the lock for client 2 times out, and we can retrieve a JSON coded document that describes the conflict.
 ```
+mysql 2 continued
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 
 mysql 2> select @@tokudb_last_lock_timeout;
@@ -85,8 +86,6 @@ mysql 2> select @@tokudb_last_lock_timeout;
 +----------------------------------------------------------------------------------------------------------------+
 | {"mysql_thread_id":2, "dbname":"./test/t-main", "requesting_txnid":62, "blocking_txnid":51, "key":"0064000000"} |
 +----------------------------------------------------------------------------------------------------------------+
-
-mysql 2> rollback;
 ```
 
 The JSON document encodes the database, table and index where the conflict occurred in the 'dname' key.  The 'key' encodes the conflicting key.  The 'blocking_txnid' encodes the transaction identifier that is blocking my transaction.  I can find the MySQL client that created the blocking transaction via joins of information schema tables.
