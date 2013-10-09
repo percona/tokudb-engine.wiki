@@ -77,7 +77,7 @@ mysql 1> select * from information_schema.tokudb_lock_waits;
 
 Eventually, the lock for client 2 times out, and we can retrieve a JSON coded document that describes the conflict.
 ```
-mysql 2 continued
+mysql 2 insert continued>
 ERROR 1205 (HY000): Lock wait timeout exceeded; try restarting transaction
 
 mysql 2> select @@tokudb_last_lock_timeout;
