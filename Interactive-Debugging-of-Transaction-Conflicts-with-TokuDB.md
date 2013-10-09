@@ -9,6 +9,8 @@ TokuDB stores these locks in a data structure called the lock tree. The lock tre
 TokuDB 7.1 provides access to the set of locks taken and the set of locks that are blocked via tables in the MySQL information schema.  In addition, TokuDB stores the last lock conflict information in a session variable that can be retrieved by the application. 
 
 ## Example
+Here is an example debug session.
+
 Suppose that I create a table with a single column that is the primary key.
 ```
 mysql> show create table t;
@@ -87,14 +89,6 @@ mysql 2> select @@tokudb_last_lock_timeout;
 mysql 2> rollback;
 ```
 
-Since transaction 62 was rolled back, all of the locks taken by it are released.
-```
-mysql 1> select * from information_schema.tokudb_locks;
-+--------------+-----------------------+---------------+----------------+-----------------+
-| locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left | locks_key_right |
-+--------------+-----------------------+---------------+----------------+-----------------+
-|           51 |                     1 | ./test/t-main | 0001000000     | 0001000000      |
-|           51 |                     1 | ./test/t-main | 000a000000     | 000a000000      |
-|           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
-+--------------+-----------------------+---------------+----------------+-----------------+
-```
+We can parse the JSON document and find the MySQL client that holds a lock that is blocking this transaction.
+
+TODO example.
