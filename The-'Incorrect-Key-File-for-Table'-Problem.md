@@ -1,46 +1,7 @@
 # The 'Incorrect Key File for Table' Problem
-
-## Race in secondary index query
-
-```
-mysql> show create table t;
-| t     | CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  KEY `x` (`x`)
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 ROW_FORMAT=TOKUDB_ZLIB |
-```
-
-```
-mysql 1> insert into t values (1,6);
-Query OK, 1 row affected (0.00 sec)
-```
-
-```
-mysql 2> set session transaction isolation level read uncommitted;
-Query OK, 0 rows affected (0.00 sec)
-```
-
-Set a variable that forces a delay between reading a row from the index on 'k' and then using the retrieved
-primary key to read the full row from the hidden primary index.
-```
-mysql 2> set tokudb_read_full_row_delay=10000000;
-```
-
-```
-mysql 2> select * from t force index (x) where x>0;
-blocked sleeping
-```
-
-```
-mysql 1> delete from t where x=1;
-Query OK, 1 row affected (0.00 sec)
-```
-
-```
-mysql 2> resumes after the sleep completes
-ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
-```
+What does it mean if MySQL returns the 'incorrect key file for table' error for one of my queries?
+The answer is complicated and depends on which storage engine is returning the error.
+We have debugged two cases which we describe here.  
 
 ## File system out of space
 
@@ -57,4 +18,64 @@ So, we need to track down where MyISAM returns the HA_ERROR_CRASHED error.  Unfo
 
 We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.  The file system ran out of space.  In this case, MyISAM throws the HA_ERROR_CRASHED error up the chain and the MySQL client gets the 'incorrect key file for table' error.  
 
-## Others
+## Race in secondary index query
+
+TokuDB returns HA_ERROR_CRASHED in only one place if it is trying to read a row in the primary dictionary using the primary key that was part of a key read from a secondary dictionary.
+What does that mean?
+
+TokuDB maps a table onto a set of fractal tree dictionaries. 
+TODO
+
+Lets suppose that we have a simple table.
+
+```
+mysql> show create table t;
+| t     | CREATE TABLE `t` (
+  `x` int(11) DEFAULT NULL,
+  `y` int(11) DEFAULT NULL,
+  KEY `x` (`x`)
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 ROW_FORMAT=TOKUDB_ZLIB |
+```
+
+We insert a single row into the table
+```
+mysql 1> insert into t values (1,2);
+Query OK, 1 row affected (0.00 sec)
+```
+
+On another MySQL client, we will run a query and force it to use the secondary key for 'x'.
+Since it is not a covering key for the query, TokuDB will read a row from the secondary key and use the primary key that was retrieved to read a row in the primary hidden dictionary.
+We are going to put a delay between these two events and see what happens.
+
+We use read uncommitted isolation level.  
+```
+mysql 2> set session transaction isolation level read uncommitted;
+Query OK, 0 rows affected (0.00 sec)
+```
+
+We set a debug variable that forces a delay between reading a row from the index on 'k' and then using the retrieved primary key to read the full row from the hidden primary index.
+```
+mysql 2> set tokudb_read_full_row_delay=10000000;
+```
+
+Now, we start the query.  It should stall the thread in the read_full_row method for the delay time.
+```
+mysql 2> select * from t force index (x) where x>0;
+blocked sleeping
+```
+
+On the other MySQL client, we delete the row.
+```
+mysql 1> delete from t where x=1;
+Query OK, 1 row affected (0.00 sec)
+```
+
+Eventually, the query client resumes after the sleep completes and finds that the state of the fractal tree that it sees is inconsistent, so it returns the error.
+```
+mysql 2> resumes after the sleep completes
+ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
+```
+
+This problem does not occur for any other transaction isolation levels.
+
+TODO explain what is going on.
