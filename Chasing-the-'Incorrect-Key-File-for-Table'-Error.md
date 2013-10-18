@@ -44,4 +44,17 @@ ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
 
 ## /tmp file system out of space
 
+When running the random query generator, one of the queries failed.
+
+```
+013-09-27T05:16:39 Query: SELECT * FROM (mysql . general_log AS table1 INNER JOIN INFORMATION_SCHEMA . INNODB_BUFFER_PAGE AS table2 ON ( table2 . SPACE = table1 . user_host ) ) ORDER BY table1 . thread_id LIMIT 168 failed: 126 Incorrect key file for table '/data/mysql7/performance_schema_vardir/tmp/#sql_6b8_17.MYI'; try to repair it
+```
+
+Since this query requires a sort, MySQL creates a hidden temporary table called '#sql_6b8_17.MYI' to hold the intermediate results.  Some error occurred when the execution of the query did some operation on this MyISAM temporary table.  What could it be?
+
+The client sees the ER_NOT_KEYFILE error.  MySQL maps the storage engine HA_ERROR_CRASHED to ER_NOT_KEYFILE.
+So, we need to track down where MyISAM returns the HA_ERROR_CRASHED error.  Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  We decided to focus on the my_write function.
+
+
+
 ## Others
