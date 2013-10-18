@@ -42,7 +42,7 @@ mysql 2> resumes after the sleep completes
 ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
 ```
 
-## /tmp file system out of space
+## File system out of space
 
 When running the random query generator, one of the queries failed.
 
