@@ -1,4 +1,4 @@
-# How TokuDB Uses File Descriptors
+# How File Descriptors are used by TokuDB
 
 Most operating systems impose an upper bound on the number of file descriptors that a process may have open. Usually, the default values for the MySQL server open file limit and the number of open MySQL tables works fine.  However, there are cases where the default values do not work and one needs to understand how TokUDB uses file descriptors in more detail so that one can configure resources appropriately.
 
