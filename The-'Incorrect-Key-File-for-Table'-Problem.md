@@ -70,7 +70,8 @@ mysql 1> delete from t where x=1;
 Query OK, 1 row affected (0.00 sec)
 ```
 
-Eventually, the query client resumes after the sleep completes and finds that the state of the fractal tree that it sees is inconsistent, so it returns the error.
+Eventually, the query client resumes after the sleep completes and can no longer find the primary key in the primary fractal tree, so it returns the HA_ERR_CRASHED error.
+
 ```
 mysql 2> resumes after the sleep completes
 ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
