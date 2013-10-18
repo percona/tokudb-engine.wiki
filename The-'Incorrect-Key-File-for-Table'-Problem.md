@@ -72,4 +72,4 @@ mysql 2> resumes after the sleep completes
 ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
 ```
 
-This problem does not occur for any other transaction isolation levels.
+This problem does not occur for any other transaction isolation levels.  This is because TokuDB uses snapshot reads when reading MVCC leaf entries for all transaction isolation levels other than read uncommitted.  For read uncommitted transaction isolation level, TokuDB just returns the latest MVCC entries from the leaf entry.
