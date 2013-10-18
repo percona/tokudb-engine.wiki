@@ -1,4 +1,4 @@
-# Chasing the 'Incorrect Key File for Table' Error
+# The 'Incorrect Key File for Table' Problem
 
 ## Race in secondary index query
 
