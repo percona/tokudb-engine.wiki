@@ -1,7 +1,5 @@
 # The 'Incorrect Key File for Table' Problem
-What does it mean if MySQL returns the 'incorrect key file for table' error for one of my queries?
-The answer is complicated and depends on which storage engine is returning the error.
-We have debugged two cases which we describe here.  
+What does it mean if MySQL returns the 'incorrect key file for table' error for one of my queries?  The answer is complicated and depends on which storage engine is returning the error.  We have debugged two cases which we describe here.  
 
 ## File system out of space
 
@@ -10,29 +8,16 @@ When running the random query generator, one of the queries failed.
 013-09-27T05:16:39 Query: SELECT * FROM (mysql . general_log AS table1 INNER JOIN INFORMATION_SCHEMA . INNODB_BUFFER_PAGE AS table2 ON ( table2 . SPACE = table1 . user_host ) ) ORDER BY table1 . thread_id LIMIT 168 failed: 126 Incorrect key file for table '/data/mysql7/performance_schema_vardir/tmp/#sql_6b8_17.MYI'; try to repair it
 ```
 
-Since this query requires a sort, MySQL creates a hidden temporary table called '#sql_6b8_17.MYI' to hold the intermediate results.  
-While the query was executing, some operation performed on the MyISAM table returned an error.
-What could it be?
+Since this query requires a sort, MySQL creates a hidden temporary table called '#sql_6b8_17.MYI' to hold the intermediate results.  While the query was executing, some operation performed on the MyISAM table returned an error.  What could it be?
 
-The client sees the ER_NOT_KEYFILE error.  
-MySQL maps the HA_ERROR_CRASHED error received from the storage engine to the ER_NOT_KEYFILE error.
-We need to track down where MyISAM returns the HA_ERROR_CRASHED error.  
-Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  
-We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.
-The file system ran out of space.  
-In this case, MyISAM returns the HA_ERROR_CRASHED error and the MySQL client gets the ER_NOT_KEYFILE error.
+The client sees the ER_NOT_KEYFILE error.  MySQL maps the HA_ERROR_CRASHED error received from the storage engine to the ER_NOT_KEYFILE error.  We need to track down where MyISAM returns the HA_ERROR_CRASHED error. Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  
+We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.  The file system ran out of space.  In this case, MyISAM returns the HA_ERROR_CRASHED error and the MySQL client gets the ER_NOT_KEYFILE error.
 
 ## Race in secondary index query
 
-TokuDB returns the HA_ERROR_CRASHED error when it can not read a row from the primary index using a primary key that it read from a secondary index.
-What does that mean?
+TokuDB returns the HA_ERROR_CRASHED error when it can not read a row from the primary index using a primary key that it read from a secondary index.  What does that mean?
 
-Each key defined for a TokuDB table is stored in a fractal tree dictionary.
-The fractal tree for the primary key is stored in the 'main' fractal tree dictionary.
-If the table does not define a primary key, then TokuDB manufactures a hidden primary key and uses it as the primary key. 
-This hidden primary key is never seen outside of the TokuDB storage engine.
-Each secondary key is stored in its 'key' fractal tree dictionary.
-The key into these dictionaries is composed of the columns of the secondary key and the columns of the primary key appended to it.
+Each key defined for a TokuDB table is stored in a fractal tree dictionary.  The fractal tree for the primary key is stored in the 'main' fractal tree dictionary.  If the table does not define a primary key, then TokuDB manufactures a hidden primary key and uses it as the primary key. This hidden primary key is never seen outside of the TokuDB storage engine.  Each secondary key is stored in its 'key' fractal tree dictionary.  The key into these dictionaries is composed of the columns of the secondary key and the columns of the primary key appended to it.
 
 Given this mapping, non-covering queries read the secondary index first and then read the priamry index using the primary key read from the secondary index.
 
@@ -54,9 +39,7 @@ mysql 1> insert into t values (1,2);
 Query OK, 1 row affected (0.00 sec)
 ```
 
-On another MySQL client, we will run a query and force it to use the secondary key for 'x'.
-Since it is not a covering key for the query, TokuDB will read a row from the secondary key and use the primary key that was retrieved to read a row in the primary hidden dictionary.
-We are going to put a delay between these two events and see what happens.
+On another MySQL client, we will run a query and force it to use the secondary key for 'x'.  Since it is not a covering key for the query, TokuDB will read a row from the secondary key and use the primary key that was retrieved to read a row in the primary hidden dictionary.  We are going to put a delay between these two events and see what happens.
 
 We use read uncommitted isolation level.  
 ```
