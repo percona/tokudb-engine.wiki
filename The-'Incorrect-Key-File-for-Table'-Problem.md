@@ -1,5 +1,5 @@
 # The 'Incorrect Key File for Table' Problem
-What does it mean if MySQL returns the 'incorrect key file for table' error for one of my queries?  The answer is complicated and depends on which storage engine is returning the error.  We have debugged two cases which we describe here.  
+What does it mean if MySQL returns the 'Incorrect key file for table' error for one of my queries?  The answer is complicated and depends on which storage engine is returning the error.  We have debugged two cases which we describe here.  
 
 ## File system out of space
 
@@ -10,7 +10,7 @@ When running the random query generator, one of the queries failed.
 
 Since this query requires a sort, MySQL creates a hidden temporary table called '#sql_6b8_17.MYI' to hold the intermediate results.  While the query was executing, some operation performed on the MyISAM table returned an error.  What could it be?
 
-The client sees the ER_NOT_KEYFILE error.  MySQL maps the HA_ERROR_CRASHED error received from the storage engine to the ER_NOT_KEYFILE error.  We need to track down where MyISAM returns the HA_ERROR_CRASHED error. Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  
+MySQL maps the HA_ERROR_CRASHED error received from the storage engine to the ER_NOT_KEYFILE error that the MySQL client sees.  We need to track down where MyISAM returns the HA_ERROR_CRASHED error. Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  
 
 We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.  The file system ran out of space.  In this case, MyISAM returns the HA_ERROR_CRASHED error and the MySQL client gets the ER_NOT_KEYFILE error.
 
