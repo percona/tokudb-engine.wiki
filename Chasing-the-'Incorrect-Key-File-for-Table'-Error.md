@@ -55,6 +55,6 @@ Since this query requires a sort, MySQL creates a hidden temporary table called 
 The client sees the ER_NOT_KEYFILE error.  MySQL maps the storage engine HA_ERROR_CRASHED to ER_NOT_KEYFILE.
 So, we need to track down where MyISAM returns the HA_ERROR_CRASHED error.  Unfortunately, the MyISAM storage engine has lots of places where it returns HA_ERROR_CRASHED.  We decided to focus on the my_write function.
 
-
+We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.  The file system ran out of space.  In this case, MyISAM throws the HA_ERROR_CRASHED error up the chain and the MySQL client gets the 'incorrect key file for table' error.  
 
 ## Others
