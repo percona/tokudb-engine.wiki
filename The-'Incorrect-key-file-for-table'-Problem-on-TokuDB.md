@@ -14,6 +14,8 @@ MySQL maps the HA_ERROR_CRASHED error received from the storage engine to the ER
 
 We found that the MyISAM mi_write function eventually got an ENOSPC (no space) error when trying to write data to one of its files.  The file system ran out of space.  In this case, MyISAM returns the HA_ERROR_CRASHED error and the MySQL client gets the ER_NOT_KEYFILE error.
 
+When MyISAM returns HA_ERROR_CRASHED, the cause can be almost anything.
+
 ## Race in secondary index query
 
 TokuDB returns the HA_ERROR_CRASHED error when it can not read a row from the primary index using a primary key that it read from a secondary index.  What does that mean?
@@ -72,4 +74,4 @@ mysql 2> resumes after the sleep completes
 ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
 ```
 
-This problem does not occur for any other transaction isolation levels.  This is because TokuDB uses snapshot reads when reading MVCC leaf entries for all transaction isolation levels other than read uncommitted.  For read uncommitted transaction isolation level, TokuDB just returns the latest MVCC entries from the leaf entry.
+This problem does not occur for any other transaction isolation levels.  This is because TokuDB uses snapshot reads when reading MVCC leaf entries for all transaction isolation levels other than read uncommitted.  For read uncommitted transaction isolation level, TokuDB just returns the latest MVCC entries from the leaf entry, which may be inconsistent with the rest of the table.
