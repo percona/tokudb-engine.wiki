@@ -19,8 +19,7 @@ TokuDB returns the HA_ERROR_CRASHED error when it can not read a row from the pr
 
 Each key defined for a TokuDB table is stored in a fractal tree dictionary.  The fractal tree for the primary key is stored in the 'main' fractal tree dictionary.  If the table does not define a primary key, then TokuDB manufactures a hidden primary key and uses it as the primary key. This hidden primary key is never seen outside of the TokuDB storage engine.  Each secondary key is stored in its 'key' fractal tree dictionary.  The key into these dictionaries is composed of the columns of the secondary key and the columns of the primary key appended to it.
 
-Given this mapping, non-covering queries read the secondary index first and then read the priamry index using the primary key read from the secondary index.
-
+Given this mapping, non-covering queries read the secondary index first and then read the primary index using the primary key read from the secondary index.
 
 Lets suppose that we have a simple table.
 
