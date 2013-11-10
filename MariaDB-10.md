@@ -8,6 +8,7 @@
 * MariaDB 10 MRR API changed
 * readfrm API changed
 * FRM discover API changed
+* Dynamic_array API changed
 
 ## Status
-* Cmake complains about duplicate jemalloc libraries.  MariaDB 10 integrated a version of jemalloc into it.
+* TokuDB compile is broken.
