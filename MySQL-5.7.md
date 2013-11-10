@@ -1,6 +1,9 @@
 ## Goal
 Run TokuDB on MySQL 5.7 without any patches.
 
+## Non-goals
+Run this version on any production systems.  
+
 ## Changes to TokuDB
 * MySQL 5.7 added a memory key parameter to my_malloc, my_strdup, etc.  Needed to abstract these functions as tokudb_my_malloc, tokudb_my_strdup, etc.
 * Set TokuDB's db type to DB_TYPE_UNKNOWN so that TokuDB's DB_TYPE_TOKUDB patch is not needed.
