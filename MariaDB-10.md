@@ -2,6 +2,7 @@
 * Integrate Tokutek's TokuDB software into MariaDB 10.
 
 ## Changes
+* Remove MariaDB old version of TokuDB.
 * Ref ZLIB_LIBRARY in cmake files.
 * Remove jemalloc from ft-index/cmake_modules/TokuThirdParty.cmake
 * MariaDB 10 MRR API changed
