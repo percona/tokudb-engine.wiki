@@ -1,5 +1,5 @@
 ## Goals
-* Run TokuDB on MySQL 5.7 without any patches.
+* Run TokuDB in MySQL 5.7 without any patches.
 * Keep up with changes to the APIs used by storage engines.
 * Experiment with MySQL 5.7 features.
 
