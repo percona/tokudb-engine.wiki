@@ -3,6 +3,7 @@
 
 ## Changes
 * Ref ZLIB_LIBRARY in cmake files.
+* Remove jemalloc from ft-index/cmake_modules/TokuThirdParty.cmake
 
 ## Status
 * Cmake complains about duplicate jemalloc libraries.  MariaDB 10 integrated a version of jemalloc into it.
