@@ -1,8 +1,10 @@
-## Goal
+## Goals
 Run TokuDB on MySQL 5.7 without any patches.
 
-## Non-goals
-Run this version on any production systems.  
+Keep up with changes to the APIs used by storage engines.
+
+## Non-goal
+Run this version on any production system.  
 
 ## Changes to TokuDB
 * MySQL 5.7 added a memory key parameter to my_malloc, my_strdup, etc.  Needed to abstract these functions as tokudb_my_malloc, tokudb_my_strdup, etc.
