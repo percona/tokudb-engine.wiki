@@ -3,3 +3,8 @@
 
 ## Status
 * mariadb-5.5.30 tokudb-7.1.0 GA
+
+## Rebase onto mariadb-5.5.34
+* remove bison generated files
+* remove storage/tokudb
+* remove extra/jemalloc
