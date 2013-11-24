@@ -9,4 +9,6 @@
 * remove bison generated files
 * remove storage/tokudb
 * remove extra/jemalloc
+* probably want dynamic boundary to be identical to 5.5.30
+* refactor extended keys (remove other_db_type garbage)
 * merge commits from mariadb-5.5.30
