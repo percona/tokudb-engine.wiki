@@ -23,3 +23,8 @@
 * No mysql test patch, so TokuDB tests can not be run.
 * No sql bench patch, so sql bench tests on TokuDB can not be run.
 * No Tokutek backup.
+
+## Status
+* mysql with tokudb compiles
+* install plugin tokudb soname 'ha_tokudb.so' works
+* create tokudb table works
