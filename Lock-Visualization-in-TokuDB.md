@@ -155,3 +155,29 @@ mysql 1> select * from information_schema.tokudb_locks;
 |           51 |                     1 | ./test/t-main | 0064000000     | 0064000000      |
 +--------------+-----------------------+---------------+----------------+-----------------+
 ```
+
+## Deadlock example
+```
+create table d (id int primary key) engine=tokudb
+```
+
+```
+mysql 1> insert into t values (1);
+```
+
+```
+mysql 2> insert into t values (2);
+```
+
+```
+mysql 1> insert into t values (2);
+blocked since key=2 is locked by mysql 2.
+```
+
+```
+mysql 2> insert into t values (1);
+ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
+mysql 2> select @@tokudb_last_lock_timeout;
+| {"mysql_thread_id":2, "dbname":"./test/d-main", "requesting_txnid":529, "blocking_txnid":531, "key":"0001000000"} |
+```
+which mysql 2 would have created a deadlock with mysql 1.
