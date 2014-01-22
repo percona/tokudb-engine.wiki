@@ -158,15 +158,20 @@ mysql 1> select * from information_schema.tokudb_locks;
 
 ## Deadlock example
 ```
-create table d (id int primary key) engine=tokudb
+create table d (id int primary key) engine=tokudb;
+OK
 ```
 
 ```
+mysql 1> begin;
 mysql 1> insert into t values (1);
+OK
 ```
 
 ```
+mysql 2> begin;
 mysql 2> insert into t values (2);
+OK
 ```
 
 ```
