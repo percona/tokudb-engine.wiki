@@ -184,5 +184,5 @@ mysql 2> insert into t values (1);
 ERROR 1213 (40001): Deadlock found when trying to get lock; try restarting transaction
 mysql 2> select @@tokudb_last_lock_timeout;
 | {"mysql_thread_id":2, "dbname":"./test/d-main", "requesting_txnid":529, "blocking_txnid":531, "key":"0001000000"} |
+which shows that mysql 2 would have created a deadlock with mysql 1.
 ```
-which mysql 2 would have created a deadlock with mysql 1.
