@@ -19,94 +19,77 @@ A TokuDB test run with valgrind reported an uninitialized data error when writin
 ```
 TokuDB should not be storing uninitialized data into a fractal tree, so we need to find the the code that neglected to store valid data.  An update SQL statement, which uses a read modify write algorithm, was being committed. 
 
-Here is an example that only writes the first 4 bits of a byte.  Valgrind reports an unitialized data issue.
+Here is a simple program that captures the problem.
 ```
 $ cat setbits.cc
 #include <stdio.h>
+#include <assert.h>
+#include <stdlib.h>
 #include <unistd.h>
 #include <memory.h>
-static void setbits(unsigned char b[], unsigned nbytes) {
-    for (unsigned i = 0; i < nbytes; i++) {
-        for (unsigned j = 0; j < 4; j++) {
-            if (j & 1)
-                b[i] |= 1<<j;
-            else
-                b[i] &= ~(1<<j);
-        }
+static void setbits(unsigned char *b, unsigned max_bits) {
+    for (unsigned j = 0; j < max_bits; j++) {
+        if (j & 1)
+            *b |= 1<<j;
+        else
+            *b &= ~(1<<j);
     }
 }
-int main(void) {
+int main(int argc, char *argv[]) {
+    assert(argc == 2);
+    unsigned max_bits = atoi(argv[1]);
     unsigned char *b = new unsigned char[1];
-    setbits(b, 1);
+    setbits(b, max_bits);
     write(1000, b, 1);
     delete [] b;
     return 0;
 }
-
-$ valgrind ./setbits
-==26072== Memcheck, a memory error detector
-==26072== Copyright (C) 2002-2012, and GNU GPL'd, by Julian Seward et al.
-==26072== Using Valgrind-3.8.1 and LibVEX; rerun with -h for copyright info
-==26072== Command: ./setbits
-==26072== 
-==26072== Syscall param write(buf) points to uninitialised byte(s)
-==26072==    at 0x3EF9ADB690: __write_nocancel (in /lib64/libc-2.12.so)
-==26072==    by 0x4006D8: main (in /extra.home/prohaska/src/setbits/setbits)
-==26072==  Address 0x4c21040 is 0 bytes inside a block of size 1 alloc'd
-==26072==    at 0x4A07152: operator new[](unsigned long) (vg_replace_malloc.c:363)
-==26072==    by 0x4006AD: main (in /extra.home/prohaska/src/setbits/setbits)
-==26072== 
-==26072== 
-==26072== HEAP SUMMARY:
-==26072==     in use at exit: 0 bytes in 0 blocks
-==26072==   total heap usage: 1 allocs, 1 frees, 1 bytes allocated
-==26072== 
-==26072== All heap blocks were freed -- no leaks are possible
-==26072== 
-==26072== For counts of detected and suppressed errors, rerun with: -v
-==26072== Use --track-origins=yes to see where uninitialised values come from
-==26072== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 6 from 6)
 ```
 
-However, if all of the bits are explicity written, valgrind is silent as it should be.
+If we only write the first 4 bits, then valgrind reports an uninitialized data issue.
 ```
-$ cat setbits.cc
-#include <stdio.h>
-#include <unistd.h>
-#include <memory.h>
-static void setbits(unsigned char b[], unsigned nbytes) {
-    for (unsigned i = 0; i < nbytes; i++) {
-        for (unsigned j = 0; j < 8; j++) {
-            if (j & 1)
-                b[i] |= 1<<j;
-            else
-                b[i] &= ~(1<<j);
-        }
-    }
-}
-int main(void) {
-    unsigned char *b = new unsigned char[1];
-    setbits(b, 1);
-    write(1000, b, 1);
-    delete [] b;
-    return 0;
-}
+$ valgrind ./setbits 4
+==26287== Memcheck, a memory error detector
+==26287== Copyright (C) 2002-2012, and GNU GPL'd, by Julian Seward et al.
+==26287== Using Valgrind-3.8.1 and LibVEX; rerun with -h for copyright info
+==26287== Command: ./setbits 4
+==26287== 
+==26287== Syscall param write(buf) points to uninitialised byte(s)
+==26287==    at 0x3EF9ADB690: __write_nocancel (in /lib64/libc-2.12.so)
+==26287==    by 0x400781: main (in /extra.home/prohaska/src/setbits/setbits)
+==26287==  Address 0x4c21040 is 0 bytes inside a block of size 1 alloc'd
+==26287==    at 0x4A07152: operator new[](unsigned long) (vg_replace_malloc.c:363)
+==26287==    by 0x400756: main (in /extra.home/prohaska/src/setbits/setbits)
+==26287== 
+==26287== 
+==26287== HEAP SUMMARY:
+==26287==     in use at exit: 0 bytes in 0 blocks
+==26287==   total heap usage: 1 allocs, 1 frees, 1 bytes allocated
+==26287== 
+==26287== All heap blocks were freed -- no leaks are possible
+==26287== 
+==26287== For counts of detected and suppressed errors, rerun with: -v
+==26287== Use --track-origins=yes to see where uninitialised values come from
+==26287== ERROR SUMMARY: 1 errors from 1 contexts (suppressed: 6 from 6)
+```
 
-$ valgrind ./setbits
-==26061== Memcheck, a memory error detector
-==26061== Copyright (C) 2002-2012, and GNU GPL'd, by Julian Seward et al.
-==26061== Using Valgrind-3.8.1 and LibVEX; rerun with -h for copyright info
-==26061== Command: ./setbits
-==26061== 
-==26061== 
-==26061== HEAP SUMMARY:
-==26061==     in use at exit: 0 bytes in 0 blocks
-==26061==   total heap usage: 1 allocs, 1 frees, 1 bytes allocated
-==26061== 
-==26061== All heap blocks were freed -- no leaks are possible
-==26061== 
-==26061== For counts of detected and suppressed errors, rerun with: -v
-==26061== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 6 from 6)
+If we write all 8 bits, then valgrind is silent as it should be.
+```
+$ valgrind ./setbits 8
+==26288== Memcheck, a memory error detector
+==26288== Copyright (C) 2002-2012, and GNU GPL'd, by Julian Seward et al.
+==26288== Using Valgrind-3.8.1 and LibVEX; rerun with -h for copyright info
+==26288== Command: ./setbits 8
+==26288== 
+==26288== 
+==26288== HEAP SUMMARY:
+==26288==     in use at exit: 0 bytes in 0 blocks
+==26288==   total heap usage: 1 allocs, 1 frees, 1 bytes allocated
+==26288== 
+==26288== All heap blocks were freed -- no leaks are possible
+==26288== 
+==26288== For counts of detected and suppressed errors, rerun with: -v
+==26288== ERROR SUMMARY: 0 errors from 0 contexts (suppressed: 6 from 6)
 ```
 
 
