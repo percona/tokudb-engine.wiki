@@ -1,5 +1,4 @@
 A TokuDB test run with valgrind reported an uninitialized data error when writing a recovery entry into the TokuDB recovery log.
-
 ```
 ==1032== Syscall param write(buf) points to uninitialised byte(s)
 ==1032==    at 0x3EFA60E4ED: ??? (in /lib64/libpthread-2.12.so)
@@ -18,3 +17,6 @@ A TokuDB test run with valgrind reported an uninitialized data error when writin
 ==1032==    by 0x8A825F: trans_commit_stmt(THD*) (transaction.cc:434)
 ==1032==    by 0x7E95E2: mysql_execute_command(THD*) (sql_parse.cc:4997)
 ```
+TokuDB should not be storing uninitialized data into a fractal tree, so we need to find the the code that neglected to store valid data.  An update SQL statement, which uses a read modify write algorithm, was being committed. 
+
+
