@@ -2,7 +2,11 @@ What good is a zero length character column in MySQL?  If it is nullable, then i
 
 An RQG trial generated a table with a 'char(0)' column and caused TokuDB to crash when executing an alter table statement that drops the column.  The reason for the crash is related to the layout of the values of a row.  TokuDB stores all of the fixed length columns first, followed by the variable length columns, and finally followed by the blob columns.
 
-This layout was chosen to optimize access to the fixed length columns.  Access for fixed length columns is fast because their offsets are computed when the table is opened and are the same for every row in the table.  
+The values of the fixed length columns are concatenated and stored at the beginning of each row.  Access to the i'th fixed length column is fast since its offset is computed when the table is opened and is the same for each row in the table.
+
+Access to the variable length columns is slightly slower.  TokuDB stores an array of the offsets of the variable length values in each row.  One can easily compute the length of each of the values and retrieve the value with a single array lookup.
+
+Blobs are encoded as a sequence of length value pairs.  Access to the i'th blob uses a linked list search through the previous 'i-1' blobs.
 
 TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob.  This classification failure caused the crash.
 
