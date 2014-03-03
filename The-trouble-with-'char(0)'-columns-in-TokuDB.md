@@ -4,9 +4,9 @@ An RQG trial generated a table with a 'char(0)' column and caused TokuDB to cras
 
 The values of the fixed length columns are concatenated and stored at the beginning of each row.  Access to the i'th fixed length column is fast since its offset is computed when the table is opened and is the same for each row in the table.
 
-Access to the variable length columns is slightly slower.  TokuDB stores an array of the offsets of the variable length values in each row.  One can easily compute the length of each of the values and retrieve the value with a single array lookup.
+TokuDB stores an array of the offsets of the variable length values in each row followed by the values of the variable length columns.  One can easily compute the length of each of the values and retrieve the value with a single array lookup.
 
-Blobs are encoded as a sequence of length value pairs.  Access to the i'th blob uses a linked list search through the previous 'i-1' blobs.
+Blobs are encoded as a sequence of length value pairs.  Access to the i'th blob uses a linked list search through the previous blobs.
 
 TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob.  This classification failure caused the crash.
 
