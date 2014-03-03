@@ -10,4 +10,4 @@ Blobs are encoded as a sequence of length value pairs.  Access to the i'th blob 
 
 TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob.  This classification failure caused the crash.
 
-TokuDB 7.1.5 now computes a type for all of the columns in the table when the table is opened.  Fixed length columns can now have zero length, so the row encoders and decodes work correctly.
+TokuDB version 7.1.5 now computes a type for all of the columns in the table when the table is opened.  Fixed length columns can now have zero length, so the row encoders and decodes work correctly.
