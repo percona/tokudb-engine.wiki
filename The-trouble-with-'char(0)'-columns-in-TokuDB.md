@@ -4,6 +4,6 @@ An RQG trial generated a table with a 'char(0)' column and caused TokuDB to cras
 
 This layout was chosen to optimize access to the fixed length columns.  Access for fixed length columns is fast because their offsets are computed when the table is opened and are the same for every row in the table.  
 
-The bug
+TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob.  This classification failure caused the crash.
 
-The fix
+TokuDB now computes a type for all of the columns in the table when the table is opened.  Fixed length columns  can now have zero length, so the row encoders and decodes work correctly.
