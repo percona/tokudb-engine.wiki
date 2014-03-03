@@ -1,0 +1,1 @@
+# The trouble with 'char(0)' columns in TokuDB
