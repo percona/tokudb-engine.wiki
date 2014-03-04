@@ -8,6 +8,6 @@ TokuDB stores an array of the offsets of the variable length values in each row 
 
 Blobs are encoded as a sequence of length value pairs.  Access to the i'th blob uses a linked list search through the previous blobs.
 
-TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob.  This classification failure caused the crash.
+TokuDB assumed that all fixed length fields have a length GREATER than zero.  Because of this, TokuDB would classify a zero length char column as a blob rather than as a fixed length column.  This classification failure caused the crash.
 
 TokuDB version 7.1.5 now computes a type for all of the columns in the table when the table is opened.  Fixed length columns can now have zero length, so the row encoders and decodes work correctly.
