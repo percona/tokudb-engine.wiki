@@ -1,5 +1,9 @@
 ## Goals
-* Integrate Tokutek's TokuDB software into MariaDB 10
+* Run TokuDB on MariaDB 10
+
+## Questions
+* Use Mariadb's clustering key attribute?
+* Use Mariadb's compression attribute?
 
 ## Changes
 * Remove old version of TokuDB
