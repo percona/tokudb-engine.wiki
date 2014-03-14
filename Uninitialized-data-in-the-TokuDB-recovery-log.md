@@ -17,7 +17,7 @@ A TokuDB test run with valgrind reported an uninitialized data error when writin
 ==1032==    by 0x8A825F: trans_commit_stmt(THD*) (transaction.cc:434)
 ==1032==    by 0x7E95E2: mysql_execute_command(THD*) (sql_parse.cc:4997)
 ```
-TokuDB should not be storing uninitialized data into its files, so we need to find the the code that neglected to store valid data.  An update SQL statement, which uses a read modify write algorithm, was being committed at the time of the valgrind error, so we started searching for the error in the TokuDB update logic.  
+TokuDB should not be storing uninitialized data into its files, so we need to find the the code that neglected to set the memory to a known state.  An update SQL statement, which uses a read modify write algorithm, was being committed at the time of the valgrind error, so we started searching for the error in the TokuDB update logic.  
 
 Updates in MySQL are typically use a read, modify, write algorithm.  We discovered that the value being written into the fractal tree by the update function had one uninitialized byte.  This byte contained the null bits.  We further discovered that the value read from the fractal tree by the TokuDB update function contained this uninitialized byte.  So, the input to the update statement was uninitialized.  Some previous SQL statement must have written an uninitialized null byte.
 
