@@ -17,15 +17,15 @@ A TokuDB MySQL test run with valgrind reported an uninitialized data error when 
 ==1032==    by 0x8A825F: trans_commit_stmt(THD*) (transaction.cc:434)
 ==1032==    by 0x7E95E2: mysql_execute_command(THD*) (sql_parse.cc:4997)
 ```
-TokuDB should not be storing uninitialized data into its files, so I need to find the the code that neglected to set the memory being written into a known state.  An update SQL statement, which uses a read modify write algorithm, was being committed at the time of the valgrind error, so we started searching for the error in the TokuDB update logic.  
+TokuDB should not be storing uninitialized data into its files, so I need to find the the code that neglected to initialize the memory that eventually got written to the recovery log.  An update SQL statement was being committed at the time of the valgrind error, so I started searching for the error in the TokuDB update logic.  
 
 Updates in MySQL are typically use a read, modify, write algorithm.  I discovered that the value being written into the fractal tree by the update function had one uninitialized byte.  This byte contained the null bits.  I further discovered that the value read from the fractal tree by the TokuDB update function contained this uninitialized byte.  So, the input to the update statement was uninitialized.  Some previous SQL statement must have written an uninitialized null byte.
 
-I found a previous alter table statement that added a column to the table.  In addition, we found that the column addition update callback was the source of the uninitialized null byte.  
+I found a previous alter table statement that added a column to the table.  In addition, I found that the column addition update callback was the source of the uninitialized null byte.  
 
-The column addition update callback sets or clears a bit in the null bytes array of the new row for every nullable column in the row.  The initial state of the new null bytes array is random since it mallocs some memory but does not zero it.  The column addition algorithm sets or clears the correct set of bits, but it does not set all of the bits in the bit vector since it ignores those bits that do not have a corresponding nullable column.  Valgrind detects that not all of the bits were set and reports the uninitialized data error.
+The column addition update callback sets or clears a bit in the null bytes array of the new row for every nullable column in the row.  The initial state of the new null bytes array is random since it mallocs some memory but does not zero it.  The column addition algorithm sets or clears the set of bits corresponding to the nullable columns, but it does not set all of the bits in the null bytes array since it ignores those bits that do not have a corresponding nullable column.  Valgrind detected that not all of the bits were set and reported the uninitialized data error.
 
-So, no logic error here.  I changed the column addition callback to zero the initial state of the null bits array prior to the same code setting or clearing the nullable column's null bit.  The end result is that the correct bits are set or clear, and valgrind no longer complains.  
+So, no logic error here.  I changed the column addition callback to zero the initial state of the null bits array prior to the same code setting or clearing the nullable column's null bit.  The end result is that all the bits in the null bytes array are initialized and valgrind no longer complains.  
 
 I did not realize that valgrind tracks the state of each memory bit.  Here is a simple program that shows this.
 ```
