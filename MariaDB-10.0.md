@@ -13,6 +13,7 @@
 * readfrm API changed (done)
 * discover API changed
 * Dynamic_array elements API changed (done)
+* HA_OPTION_CREATE_FROM_ENGINE missing
 
 ## Status
 * TokuDB compile is broken
