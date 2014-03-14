@@ -6,13 +6,13 @@
 * Use Mariadb's compression attribute?
 
 ## Changes
-* Remove old version of TokuDB
-* Ref ZLIB_LIBRARY in ft-index cmake files
-* Remove jemalloc from ft-index/cmake_modules/TokuThirdParty.cmake
-* MRR API changed
-* readfrm API changed
+* Replace ft-index 
+* Update CMakeLists.txt (ft-index reorg)
+* get_key_parts changed (done)
+* MRR API changed (disabled for now)
+* readfrm API changed (done)
 * discover API changed
-* Dynamic_array elements API changed
+* Dynamic_array elements API changed (done)
 
 ## Status
 * TokuDB compile is broken
