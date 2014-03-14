@@ -1,4 +1,4 @@
-A TokuDB test run with valgrind reported an uninitialized data error when writing into the TokuDB recovery log.
+A TokuDB MySQL test run with valgrind reported an uninitialized data error when writing into the TokuDB recovery log.
 ```
 ==1032== Syscall param write(buf) points to uninitialised byte(s)
 ==1032==    at 0x3EFA60E4ED: ??? (in /lib64/libpthread-2.12.so)
