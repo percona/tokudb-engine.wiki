@@ -1,5 +1,5 @@
 ## Goals
-* Run TokuDB on MariaDB 10.0
+* Run TokuDB 7.1.5+ on MariaDB 10.0
 
 ## Questions
 * Use MariaDB's clustering key attribute
