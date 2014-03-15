@@ -2,18 +2,18 @@
 * Run TokuDB on MariaDB 10.0
 
 ## Questions
-* Use Mariadb's clustering key attribute?
-* Use Mariadb's compression attribute?
+* Use MariaDB's clustering key attribute
+* Use MariaDB's compression attribute
 
 ## Changes
-* Replace ft-index 
+* Replace ft-index (works) 
 * Update CMakeLists.txt (ft-index reorg)
 * get_key_parts changed (done)
 * MRR API changed (disabled for now)
 * readfrm API changed (done)
-* discover API changed
+* discover API changed (disabled)
 * Dynamic_array elements API changed (done)
-* HA_OPTION_CREATE_FROM_ENGINE missing
+* HA_OPTION_CREATE_FROM_ENGINE missing (done)
 
 ## Status
-* TokuDB compile is broken
+* TokuDB compiles
