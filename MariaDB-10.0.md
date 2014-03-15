@@ -1,12 +1,13 @@
 ## Goals
 * Run TokuDB 7.1.5+ on MariaDB 10.0
 
-## Questions
-* Use MariaDB's clustering key attribute
+## Features
+* Use MariaDB's clustering key attribute (works)
 * Use MariaDB's compression attribute
 
 ## Changes
-* Replace ft-index (works) 
+* Use ft-index head of master
+* Use ft-engine head of ma1009
 * Update CMakeLists.txt (ft-index reorg)
 * get_key_parts changed (done)
 * MRR API changed (disabled for now)
