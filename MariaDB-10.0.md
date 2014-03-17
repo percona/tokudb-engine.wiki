@@ -12,7 +12,7 @@
 * get_key_parts changed (done)
 * MRR API changed (done)
 * readfrm API changed (done)
-* discover API changed (disabled)
+* discover API changed (done)
 * Dynamic_array elements API changed (done)
 * HA_OPTION_CREATE_FROM_ENGINE missing (done)
 
