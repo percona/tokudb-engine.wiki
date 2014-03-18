@@ -3,7 +3,7 @@
 
 ## Features
 * Use MariaDB's clustering key attribute (done)
-* Use MariaDB's compression attribute (todo)
+* Use MariaDB's compression attribute (done)
 
 ## Changes
 * Use ft-index head of master
