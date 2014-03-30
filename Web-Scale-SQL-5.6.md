@@ -4,7 +4,7 @@ Build a basic version of TokuDB into Web Scale SQL.
 # Instructions
 Need to enable POSIX CLOCK_REALTIME functionality.
 ```
-cmake -DCFLAGS=-D_XOPEN_SOURCE=700 ...
+cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 ...
 ```
 
 # Questions
