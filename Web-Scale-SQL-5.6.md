@@ -18,6 +18,7 @@ git clone git@github.com:Tokutek/jemalloc
 
 ```
 cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 -DBUILD_TESTING=OFF -DTOKUDB_NOPATCH_CONFIG=1 ...
+make
 ```
 
 # Install
@@ -54,7 +55,8 @@ Max_data_length: 9223372036854775807
 ```
 
 # Missing functionality
-* Zlib compression is supported.  Quicklz, LZMA, and no compression require a patch to mysqld.
+* jemalloc is NOT linked into mysqld.  This may cause TokuDB to not stay within a reasonable memory footprint.
+* Zlib compression is supported.  Quicklz and LZMA compression requires a patch to mysqld.
 * Clustering keys require a patch to mysqld.
 * Upsert optimizations require a patch to mysqld.
 * SQL bench requires a patch to run the benchmarks.
