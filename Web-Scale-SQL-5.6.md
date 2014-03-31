@@ -1,5 +1,5 @@
-# Goals
-Build a basic version of TokuDB into Web Scale SQL.
+# Goal
+Run a basic version of the TokuDB storage engine inside Web Scale SQL.
 
 # Checkout the code
 ```
