@@ -61,9 +61,9 @@ Max_data_length: 9223372036854775807
         Comment: 
 ```
 
-# Missing functionality
-* jemalloc is NOT linked into mysqld.  This may cause TokuDB to not stay within a reasonable memory footprint.  'mysqld_safe --malloc-lib=libjemalloc.so' can be used to preload jemalloc when mysqld is launched.
-* Zlib compression is supported.  Quicklz and LZMA compression requires a patch to mysqld to add these compression algorithms to the row_format attribute.  Alternatively, the 'tokudb_row_format' session variable can be used to set the default compression prior to a table creation.  
+# Missing patches
+* The patch that statically links jemallloc into mysqld is missing, so jemalloc is NOT linked into mysqld.  This may cause TokuDB to not stay within a reasonable memory footprint.  'mysqld_safe --malloc-lib=libjemalloc.so' can be used to preload jemalloc when mysqld is launched.
+* The patch that adds several tokudb compression algorithms to the row format is missing.  Zlib compression is the default compression for TokuDB tables.  The 'tokudb_row_format' session variable can be used to change the default TokuDB table compression prior to a table creation.  
 * Multiple clustering keys per table require a patch to mysqld.
 * Upsert optimizations require a patch to mysqld.
 * SQL bench requires a patch to run the benchmarks.
