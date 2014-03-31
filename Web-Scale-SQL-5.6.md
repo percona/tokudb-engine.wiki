@@ -6,7 +6,7 @@ Build webscalesql-5.6.16 since 5.6.17 has what looks like a bison problem.
 
 Add throw() to the madvise declaration in include/my_global.h.  Why not import this function declaration from a system header file?
 
-Hack on storage/tokudb/hatoku_defines.h to define a basic configuration.
+Hack on storage/tokudb/hatoku_defines.h to define a basic configuration.  Is there a compile time macro that distinguishes MySQL 5.6 from Web Scale SQL 5.6? 
 
 Enable POSIX CLOCK_REALTIME functionality for TokuDB.
 ```
