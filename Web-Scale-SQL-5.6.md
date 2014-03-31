@@ -62,12 +62,12 @@ Max_data_length: 9223372036854775807
 ```
 
 # Missing functionality
-* jemalloc is NOT linked into mysqld.  This may cause TokuDB to not stay within a reasonable memory footprint.
-* Zlib compression is supported.  Quicklz and LZMA compression requires a patch to mysqld.
-* Clustering keys require a patch to mysqld.
+* jemalloc is NOT linked into mysqld.  This may cause TokuDB to not stay within a reasonable memory footprint.  'mysqld_safe --malloc-lib=libjemalloc.so' can be used to preload jemalloc when mysqld is launched.
+* Zlib compression is supported.  Quicklz and LZMA compression requires a patch to mysqld to add these compression algorithms to the row_format attribute.  Alternatively, the 'tokudb_row_format' session variable can be used to set the default compression prior to a table creation.  
+* Multiple clustering keys per table require a patch to mysqld.
 * Upsert optimizations require a patch to mysqld.
 * SQL bench requires a patch to run the benchmarks.
-* MySQL tests requires a patch to run the TokuDB tests.
+* MySQL test requires a patch to run the TokuDB tests.
 
 # Bugs
 * My tool chain can not build webscalesql-5.6.17 because of an issue with sql_yacc.yy.  Investigate bison.
