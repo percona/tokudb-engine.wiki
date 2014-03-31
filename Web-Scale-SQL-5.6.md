@@ -2,9 +2,15 @@
 Build a basic version of TokuDB into Web Scale SQL.
 
 # Instructions
-Need to enable POSIX CLOCK_REALTIME functionality.
+Build webscalesql-5.6.16 since 5.6.17 has what looks like a bison problem.
+
+Add throw() to the madvise declaration in include/my_global.h.  Why not import this function declaration from a system header file?
+
+Hack on storage/tokudb/hatoku_defines.h to define a basic configuration.
+
+Enable POSIX CLOCK_REALTIME functionality for TokuDB.
 ```
-cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 ...
+cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 -DBUILD_TESTING=OFF ...
 ```
 
 # Questions
