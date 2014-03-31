@@ -5,10 +5,15 @@ Build a basic version of TokuDB into Web Scale SQL.
 ```
 git clone git@github.com:webscalesql/webscalesql-5.6
 git clone git@github.com:Tokutek/ft-engine
-cd ft-engine/storage/tokudb
+pushd ft-engine/storage/tokudb
 git clone git@github.com:Tokutek/ft-index
-cd ft-index/third_party
+pushd ft-index/third_party
 git clone git@github.com:Tokutek/jemalloc
+popd
+popd
+pushd webscalesql-5.6/storage
+ln -s ../../ft-engine/storage/tokudb
+popd
 ```
 
 # Build
