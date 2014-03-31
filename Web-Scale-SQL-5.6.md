@@ -8,7 +8,7 @@ git clone git@github.com:Tokutek/ft-engine
 cd ft-engine/storage/tokudb
 git clone git@github.com:Tokutek/ft-index
 cd ft-index/third_party
-git clone git@github.com:Toktuek/jemalloc
+git clone git@github.com:Tokutek/jemalloc
 ```
 
 # Build
