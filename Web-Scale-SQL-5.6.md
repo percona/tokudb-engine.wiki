@@ -2,9 +2,17 @@
 Build a basic version of TokuDB into Web Scale SQL.
 
 # Checkout the code
+```
+git clone git@github.com:webscalesql/webscalesql-5.6
+git clone git@github.com:Tokutek/ft-engine
+cd ft-engine/storage/tokudb
+git clone git@github.com:Tokutek/ft-index
+cd ft-index/thirdparty
+git clone git@github.com:Toktuek/jemalloc
+```
 
 # Build
-* Enable POSIX CLOCK_REALTIME functionality for TokuDB with the _XOPEN_SOURCE=500 cmake variable.
+* Enable POSIX real time clock functionality for TokuDB with the _XOPEN_SOURCE=500 cmake variable.
 * Turn off the build of TokuDB test programs with the BUILD_TESTING cmake variable.
 * Turn on the TokuDB no patch configuration with the TOKUDB_NOPATCH_CONFIG cmake variable.
 
