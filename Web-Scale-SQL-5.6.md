@@ -16,6 +16,9 @@ ln -s ../../ft-engine/storage/tokudb
 popd
 ```
 
+# Changes
+Add throw() to the madvise declaration in include/my_global.h.  Why not import this function declaration from a system header file?
+
 # Build
 * Enable POSIX real time clock functionality for TokuDB with the _XOPEN_SOURCE=500 cmake variable.
 * Turn off the build of TokuDB test programs with the BUILD_TESTING cmake variable.
@@ -32,11 +35,10 @@ Install the TokuDB plugin.
 install plugin tokudb soname 'ha_tokudb.so';
 ```
 
-# Changes
-Add throw() to the madvise declaration in include/my_global.h.  Why not import this function declaration from a system header file?
-
 # Status
 ```
+mysql> create table t (id int primary key) engine=tokudb;
+mysql> insert into t values (1),(2),(3),(4);
 mysql> show table status\G;
 *************************** 1. row ***************************
            Name: t
