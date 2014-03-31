@@ -1,22 +1,25 @@
 # Goals
 Build a basic version of TokuDB into Web Scale SQL.
 
-# Instructions
-Build webscalesql-5.6.16 since 5.6.17 has what looks like a bison problem.
+# Checkout the code
 
+# Build
+* Enable POSIX CLOCK_REALTIME functionality for TokuDB with the _XOPEN_SOURCE=500 cmake variable.
+* Turn off the build of TokuDB test programs with the BUILD_TESTING cmake variable.
+* Turn on the TokuDB no patch configuration with the TOKUDB_NOPATCH_CONFIG cmake variable.
+
+```
+cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 -DBUILD_TESTING=OFF -DTOKUDB_NOPATCH_CONFIG=1 ...
+```
+
+# Install
+Install the TokuDB plugin.
+```
+install plugin tokudb soname 'ha_tokudb.so';
+```
+
+# Changes
 Add throw() to the madvise declaration in include/my_global.h.  Why not import this function declaration from a system header file?
-
-Hack on storage/tokudb/hatoku_defines.h to define a basic configuration.  Is there a compile time macro that distinguishes MySQL 5.6 from Web Scale SQL 5.6? 
-
-Enable POSIX CLOCK_REALTIME functionality for TokuDB.
-```
-cmake -DCMAKE_C_FLAGS=-D_XOPEN_SOURCE=500 -DBUILD_TESTING=OFF ...
-```
-
-# Questions
-What the heck is -lSystem and why is it causing grief?
-
-How do I configure ```hatoku_defines.h``` for an unpatched ```webscalesql-5.6```?
 
 # Status
 ```
@@ -41,3 +44,13 @@ Max_data_length: 9223372036854775807
  Create_options: 
         Comment: 
 ```
+
+# Missing functionality
+* Zlib compression is supported.  Quicklz, LZMA, and no compression require a patch to mysqld.
+* Clustering keys require a patch to mysqld.
+* Upsert optimizations require a patch to mysqld.
+* SQL bench requires a patch to run the benchmarks.
+* MySQL tests requires a patch to run the TokuDB tests.
+
+# Bugs
+* My tool chain can not build webscalesql-5.6.17 because of an issue with sql_yacc.yy.  Investigate bison.
