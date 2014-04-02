@@ -4,7 +4,7 @@ Attention: Please, note, uint3korr reads 4 bytes (not 3)!
 It means, that you have to provide enough allocated space.                                                                                                                                  
 ```
 
-The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is an example where TokuDB reads beyond the end of a buffer when it uses the 'uint3korr' function.
+The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is an example where valgrind detects TokuDB reading beyond the end of a buffer when it uses the 'uint3korr' function.
 ```
 ==3899== Thread 36:
 ==3899== Invalid read of size 4
