@@ -1,9 +1,9 @@
-The 'uint3korr' function inside of the mysqld server extracts a 3 byte unsigned integer from a memory buffer. One use of this function is used to load the values of 'mediumint' columns.  MySQL 5.6 and MariaDB 10.0 code claims to have optimized this function for x86 and x86_64 processors.  In fact, there is a big comment that says: 
+The 'uint3korr' function inside of the mysqld server extracts a 3 byte unsigned integer from a memory buffer. One use is for 'mediumint' columns which encode their value in 3 bytes.  MySQL 5.6 and MariaDB 10.0 claims to have optimized this function for x86 and x86_64 processors.  There is a big comment that says: 
 ```
 Attention: Please, note, uint3korr reads 4 bytes (not 3)!                                                                                                                                      It means, that you have to provide enough allocated space.
 ```
 
-The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is an example where TokuDB is reading 4 bytes from a malloc'ed buffer of size 3.
+The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is an example where TokuDB reads beyond the end of a buffer when it uses the 'uint3korr' function.
 ```
 ==3899== Thread 36:
 ==3899== Invalid read of size 4
@@ -49,8 +49,8 @@ ps.cc:5053)
 ==3899==    by 0x97FE49: rr_sequential(READ_RECORD*) (records.cc:496)
 ```
 
-In addition, the caller needs to keep track of the memory boundaries.  It is OK to read beyond the end of a malloced buffer since the function throws away the extra byte, as long as the extra byte is mapped into mysqld's address space.  Who can keep track of that?
+It is OK to read beyond the end of a malloc'ed buffer since the 'uint3korr' function throws away the extra byte.  But what if the extra byte is not mapped into mysqld's address space?  If this is the case, then mysqld will crash.
 
-TokuDB no longer uses the 'uint3korr' function.  
+Since 'uint3korr' is not safe unless one does a bunch of memory accounting, TokuDB no longer uses the 'uint3korr' function.  
 
 
