@@ -12,17 +12,7 @@ The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is 
 ==3899==    by 0xB795C5E: cmp_toku_int(unsigned char*, unsigned char*, bool, unsigned int) (hatoku_cmp.cc:431)
 ==3899==    by 0xB797211: compare_toku_field(unsigned char*, unsigned char*, unsigned char*, unsigned int*, unsigned int*, unsigned int*, bool*) (hatoku_cmp.cc:1291)
 ==3899==    by 0xB797D9A: tokudb_compare_two_keys(void const*, unsigned int, void const*, unsigned int, void const*, unsigned int, bool, bool*) (hatoku_cmp.cc:1652)
-==3899==    by 0xB7980E6: tokudb_cmp_dbt_key(__toku_db*, __toku_dbt const*, __toku_dbt const*) (hatoku_cmp.cc:1723)
-==3899==    by 0xB828328: compare_k_x(ft_handle*, __toku_dbt const*, __toku_dbt const*) (ft-ops.cc:5569)
-==3899==    by 0xB8286EC: ft_cursor_compare_next(ft_search const&, __toku_dbt const*) (ft-ops.cc:5643)
-==3899==    by 0xB8251E3: heaviside_from_search_t(__toku_dbt const&, ft_search&) (ft-ops.cc:4304)
-==3899==    by 0xB82C596: int klpair_find_wrapper<ft_search&, &(heaviside_from_search_t(__toku_dbt const&, ft_search&))>(unsigned int, klpair_struct const&, ft_search& const&) (bndata.h:122)
-==3899==    by 0xB82CEAB: int toku::dmt<klpair_struct, klpair_struct*, toku::klpair_dmtwriter>::find_internal_plus_array<ft_search&, &(int klpair_find_wrapper<ft_search&, &(heaviside_from_search_t(__toku\
-_dbt const&, ft_search&))>(unsigned int, klpair_struct const&, ft_search& const&))>(ft_search& const&, unsigned int*, klpair_struct**, unsigned int*) const (dmt.cc:1038)
-==3899==    by 0xB82C687: int toku::dmt<klpair_struct, klpair_struct*, toku::klpair_dmtwriter>::find<ft_search&, &(int klpair_find_wrapper<ft_search&, &(heaviside_from_search_t(__toku_dbt const&, ft_sear\
-ch&))>(unsigned int, klpair_struct const&, ft_search& const&))>(ft_search& const&, int, unsigned int*, klpair_struct**, unsigned int*) const (dmt.cc:555)
-==3899==    by 0xB82C22C: int bn_data::find<ft_search&, &(heaviside_from_search_t(__toku_dbt const&, ft_search&))>(ft_search& const&, int, leafentry**, void**, unsigned int*, unsigned int*) const (bndata\
-.h:242)
+
 ==3899==    by 0xB826B4B: ft_search_basement_node(ftnode_leaf_basement_node*, ft_search*, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, bool*, ft_cursor*, bool) (ft-o\
 ps.cc:4980)
 ==3899==    by 0xB827B0E: ft_search_node(ft_handle*, ftnode*, ft_search*, int, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, bool*, ft_cursor*, unlockers*, ancestors*\
