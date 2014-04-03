@@ -4,15 +4,15 @@ Run a basic version of the TokuDB storage engine inside Web Scale SQL.
 # Checkout the code
 ```
 git clone git@github.com:webscalesql/webscalesql-5.6
-git clone git@github.com:Tokutek/ft-engine
-pushd ft-engine/storage/tokudb
+git clone git@github.com:Tokutek/tokudb-engine
+pushd tokudb-engine/storage/tokudb
 git clone git@github.com:Tokutek/ft-index
 pushd ft-index/third_party
 git clone git@github.com:Tokutek/jemalloc
 popd
 popd
 pushd webscalesql-5.6/storage
-ln -s ../../ft-engine/storage/tokudb
+ln -s ../../tokudb-engine/storage/tokudb
 popd
 ```
 
