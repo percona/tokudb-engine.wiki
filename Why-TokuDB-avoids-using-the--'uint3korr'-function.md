@@ -12,13 +12,14 @@ The 'uint3korr' optimization may be fast, but it is not valgrind safe.  Here is 
 ==3899==    by 0xB795C5E: cmp_toku_int(unsigned char*, unsigned char*, bool, unsigned int) (hatoku_cmp.cc:431)
 ==3899==    by 0xB797211: compare_toku_field(unsigned char*, unsigned char*, unsigned char*, unsigned int*, unsigned int*, unsigned int*, bool*) (hatoku_cmp.cc:1291)
 ==3899==    by 0xB797D9A: tokudb_compare_two_keys(void const*, unsigned int, void const*, unsigned int, void const*, unsigned int, bool, bool*) (hatoku_cmp.cc:1652)
-
+...
 ==3899==    by 0xB826B4B: ft_search_basement_node(ftnode_leaf_basement_node*, ft_search*, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, bool*, ft_cursor*, bool) (ft-o\
 ps.cc:4980)
 ==3899==    by 0xB827B0E: ft_search_node(ft_handle*, ftnode*, ft_search*, int, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, bool*, ft_cursor*, unlockers*, ancestors*\
 , pivot_bounds const*, bool) (ft-ops.cc:5371)
 ==3899==    by 0xB827E75: toku_ft_search(ft_handle*, ft_search*, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, ft_cursor*, bool) (ft-ops.cc:5498)
 ==3899==    by 0xB8282C3: ft_cursor_search(ft_cursor*, ft_search*, int (*)(unsigned int, void const*, unsigned int, void const*, void*, bool), void*, bool) (ft-ops.cc:5563)
+
 ==3899==  Address 0x264c03b1 is 1 bytes inside a block of size 4 alloc'd
 ==3899==    at 0x4A0693D: malloc (vg_replace_malloc.c:271)
 ==3899==    by 0xB8A3BA5: os_malloc(unsigned long) (os_malloc.cc:267)
