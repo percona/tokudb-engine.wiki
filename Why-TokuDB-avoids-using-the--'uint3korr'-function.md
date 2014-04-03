@@ -54,4 +54,32 @@ It is OK to read beyond the end of a malloc'ed buffer since the 'uint3korr' func
 
 Since 'uint3korr' is not safe unless one does a bunch of memory accounting, TokuDB no longer uses the 'uint3korr' function.  
 
+The code generated for the following test program
+```
+#include <stdio.h>
+#include <stdlib.h>
+#include <stdint.h>
+
+#if HAVE_VALGRIND
+#define uint3korr(A)    (uint32_t) (((uint32_t) ((uint8_t) (A)[0])) +\
+    (((uint32_t) ((uint8_t) (A)[1])) << 8) +\
+                                  (((uint32_t) ((uint8_t) (A)[2])) << 16))
+#else
+#define uint3korr(A)    (uint32_t) (*((unsigned int *) (A)) & 0xFFFFFF)
+#endif
+
+int main(void) {
+    uint8_t *p = (uint8_t *) calloc(1, 3);
+    uint32_t x = uint3korr(p);
+    printf("%d\n", x);
+    free(p);
+    return 0;
+}
+```
+consists of a 32 bit mov instruction followed by a 24 bit mask instruction.
+```
+  4005eb:       8b 00                   mov    (%rax),%eax
+  4005ed:       25 ff ff ff 00          and    $0xffffff,%eax
+```
+which demonstrates the problem at the instruction level for x86 processors.
 
