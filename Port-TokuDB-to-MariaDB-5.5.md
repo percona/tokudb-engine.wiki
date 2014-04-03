@@ -3,5 +3,5 @@
 
 ## Status
 * MariaDB 5.5.30 TokuDB 7.1.0 GA
-* MariaDB 5.5.36 TokUDB 7.1.5 GA
+* MariaDB 5.5.36 TokuDB 7.1.5 GA
 
