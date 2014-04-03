@@ -76,7 +76,7 @@ int main(void) {
     return 0;
 }
 ```
-consists of a 32 bit mov instruction followed by a 24 bit mask instruction.
+consists of a 32 bit mov instruction followed by a 24 bit mask instruction
 ```
   4005eb:       8b 00                   mov    (%rax),%eax
   4005ed:       25 ff ff ff 00          and    $0xffffff,%eax
