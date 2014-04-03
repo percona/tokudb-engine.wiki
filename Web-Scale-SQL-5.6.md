@@ -70,4 +70,4 @@ Max_data_length: 9223372036854775807
 * MySQL test requires a Tokutek patch to run the TokuDB tests.
 
 # Bugs
-* My tool chain can not build webscalesql-5.6.17 because of an issue with sql_yacc.yy.  Investigate bison.
+* My tool chain (devtoolset-1.1 on CentOS 6.2) can not build webscalesql-5.6.17 because of an issue with sql_yacc.yy.  Investigate bison.
