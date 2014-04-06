@@ -14,7 +14,7 @@ md5sum --check mysql-5.5.36-tokudb-7.1.5.tar.gz.md5
 md5sum --check mariadb-5.5.36-tokudb-7.1.5.tar.gz.md5
 ```
 
-### Configure 
+### Configure a release build
 ```
 tar xzf mysql-5.5.36-tokudb-7.1.5.tar.gz
 mkdir mysql-5.5.36-tokudb-7.1.5-build-release
