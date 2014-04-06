@@ -1,13 +1,13 @@
-# Build from Tokutek's github repositories
+## Build from Tokutek's github repositories
 ```
 mkdir tokudb-7.1.5-build-release
 cd tokudb-7.1.5-build-release
 ~/github/ft-engine/scripts/make.mysql.bash --mysqlbuild=mysql-5.5.36-tokudb-7.1.5-linux-x86_64
 ```
 
-# Build from Tokutek's source tarball
+## Build from Tokutek's source tarball
 
-## Download the source tarball
+### Download the source tarball
 ```
 wget https://s3.amazonaws.com/tokudb-7.1.5/mysql-5.5.36-tokudb-7.1.5.tar.gz.md5
 wget https://s3.amazonaws.com/tokudb-7.1.5/mysql-5.5.36-tokudb-7.1.5.tar.gz
@@ -15,13 +15,13 @@ wget https://s3.amazonaws.com/tokudb-7.1.5/mariadb-5.5.36-tokudb-7.1.5.tar.gz.md
 wget https://s3.amazonaws.com/tokudb-7.1.5/mariadb-5.5.36-tokudb-7.1.5.tar.gz
 ```
 
-## Check the md5 checksums
+### Check the md5 checksums
 ```
 md5sum --check mysql-5.5.36-tokudb-7.1.5.tar.gz.md5
 md5sum --check mariadb-5.5.36-tokudb-7.1.5.tar.gz.md5
 ```
 
-## Configure 
+### Configure 
 ```
 tar xzf mysql-5.5.36-tokudb-7.1.5.tar.gz
 mkdir mysql-5.5.36-tokudb-7.1.5-build-release
@@ -30,7 +30,7 @@ cd mysql-5.5.36-tokudb-7.1.5-build-release
 cmake -D BUILD_CONFIG=mysql_release -D CMAKE_BUILD_TYPE=RelWithDebInfo -D CMAKE_TOKUDB_REVISION=0 -D BUILD_TESTING=OFF -D USE_VALGRIND=OFF -D TOKU_DEBUG_PARANOID=OFF ../mysql-5.5.36-tokudb-7.1.5
 ```
 
-## Make
+### Make
 ```
 make -j4 package
 ```
