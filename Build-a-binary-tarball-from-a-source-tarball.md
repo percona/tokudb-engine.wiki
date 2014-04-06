@@ -1,11 +1,4 @@
-## Build from Tokutek's github repositories
-```
-mkdir tokudb-7.1.5-build-release
-cd tokudb-7.1.5-build-release
-~/github/ft-engine/scripts/make.mysql.bash --mysqlbuild=mysql-5.5.36-tokudb-7.1.5-linux-x86_64
-```
-
-## Build from Tokutek's source tarball
+## Build a binary tarball from a source tarball
 
 ### Download the source tarball
 ```
