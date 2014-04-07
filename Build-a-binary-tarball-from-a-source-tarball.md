@@ -23,6 +23,15 @@ cd mysql-5.5.36-tokudb-7.1.5-build-release
 cmake -D BUILD_CONFIG=mysql_release -D CMAKE_BUILD_TYPE=RelWithDebInfo -D CMAKE_TOKUDB_REVISION=0 -D BUILD_TESTING=OFF -D USE_VALGRIND=OFF -D TOKU_DEBUG_PARANOID=OFF ../mysql-5.5.36-tokudb-7.1.5
 ```
 
+### Configure a debug build
+```
+tar xzf mysql-5.5.36-tokudb-7.1.5.tar.gz
+mkdir mysql-5.5.36-tokudb-7.1.5-build-debug
+cd mysql-5.5.36-tokudb-7.1.5-build-debug
+
+cmake -D BUILD_CONFIG=mysql_release -D CMAKE_BUILD_TYPE=Debug -D CMAKE_TOKUDB_REVISION=0 -D BUILD_TESTING=OFF -D USE_VALGRIND=ON -D TOKU_DEBUG_PARANOID=ON ../mysql-5.5.36-tokudb-7.1.5
+```
+
 ### Make
 ```
 make -j4 package
