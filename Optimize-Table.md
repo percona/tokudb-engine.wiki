@@ -1,7 +1,7 @@
 # Optimize Table
 
 ## Purpose
-Fractal trees store messages in non-leaf buffers.  Optimize table pushes a broadcast optimize messages into the root of the fractal tree.  When this message is executed on a leaf entry, it cause the leaf entry state to be garbage collected.   Optimize table also flushes messages that are buffered in the non-leaf nodes of the fractal tree to the leaf nodes.  
+Fractal trees store messages in non-leaf buffers.  Optimize table pushes a broadcast optimize messages into the root of the fractal tree.  Optimize table also flushes messages that are buffered in the non-leaf nodes of the fractal tree to the leaf nodes.  When an optimize message is executed on a leaf entry, it cause the leaf entry to be garbage collected.     
 
 When optimize table completes, the fractal tree will have most if not all of the buffered messages pushed down to the leaf nodes where they are applied to the leaf entries.
 
