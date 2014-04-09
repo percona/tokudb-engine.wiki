@@ -62,6 +62,6 @@ apply.bash mysql-5.5.37
 echo $?
 ```
 
-Step 7: Fixup any merge conflicts or build errors.  Goto step 6.
+Step 7: Fixup any merge conflicts or build errors.  Repeat step 6 until all of the commits are applied.
 
 Step 8: Push commits to github.
