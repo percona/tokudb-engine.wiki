@@ -62,6 +62,8 @@ apply.bash mysql-5.5.37
 echo $?
 ```
 
+One might want to squash some of the commits together (like the DB_TYPE_TOKUDB patches, or the backup patches).
+
 Step 7: Fixup any merge conflicts or build errors.  Repeat step 6 until all of the commits are applied.
 
 Step 8: Push commits to github.
