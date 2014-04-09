@@ -1,14 +1,14 @@
 ## Rebase TokuDB Patches
 This wiki describes one method add TokuDB patches to the latest MySQL or MariaDB.
 
-Step 1: Get the reverse commit list from the previous version
+Step 1: Get the reverse commit list from the previous version.
 ```
 git log -—reverse | egrep ^commit | awk '{print $2}' >commits
 ```
 
-Step 2: Edit out the commits that already occurred
+Step 2: Edit out the commits that already occurred.  
 
-Step 3: Build a debug environment
+Step 3: Build a debug environment.
 ```
 make.mysql.debug.env.bash --mysql=mysql-5.5.37
 ```
@@ -16,7 +16,7 @@ make.mysql.debug.env.bash --mysql=mysql-5.5.37
 Step 4: Hack out all build options from ```hatoku_defines.h```.
 
 
-Step 5: Apply commits from the previous MySQL version onto the new MySQL version.
+Step 5: Apply commits from the previous MySQL version onto the new MySQL version.  The follow script cherry picks commit id's from the commit list onto the new MySQL version and runs builds the code.
 ```
 $ cat apply.bash
 #!/usr/bin/env bash
