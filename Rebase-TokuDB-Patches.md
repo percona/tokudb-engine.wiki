@@ -26,7 +26,7 @@ make.mysql.debug.env.bash --mysql=mysql-5.5.37
 ```
 The build probably will fail because the configuration options in ```hatoku_defines.h``` depend on patches that do not exist yet.  
 
-Step 5: Hack on ```hatoku_defines.h``` until TokuDB compiles without any patches.  We may need to add ```#define TOKU_USE_DB_TYPE_UNKNOWN 1``` for MySQL since ```handler.h``` may not know about TokuDB yet.
+Step 5: Hack on ```hatoku_defines.h``` until TokuDB compiles without any patches.  We may need to add ```#define TOKU_USE_DB_TYPE_UNKNOWN 1``` since ```handler.h``` may not know about TokuDB yet.
 
 Step 6: Apply commits from the previous MySQL version onto the new MySQL version.  The follow script cherry picks commit id's from the commit list onto the new MySQL version and runs builds the code.
 ```
