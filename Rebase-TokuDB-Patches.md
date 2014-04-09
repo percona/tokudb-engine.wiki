@@ -1,4 +1,5 @@
 ## Rebase TokuDB Patches
+This wiki describes one method add TokuDB patches to the latest MySQL or MariaDB.
 
 Get the reverse commit list from the previous version
 ```
