@@ -1,22 +1,32 @@
 ## Rebase TokuDB Patches
 This wiki describes one method add TokuDB patches to the latest MySQL or MariaDB.
 
-Step 1: Get the reverse commit list from the previous version.
+Step 1: Import the new MySQL version into our repository.  For example, we import MySQL 5.5.37 into the mysql-5.5 repository.
 ```
+git clone git@github.com:Tokutek/mysql-5.5
+cd mysql-5.5
+git checkout --orphan mysql-5.5.37
+git rm -rf .
+tar xzf ~/mysql-5.5.37.tar.gz
+git add --all
+git commit
+```  T
+
+Step 2: Get the reverse commit id list from the previous version.  This list will be used to apply the commit id's to the new version.
+```
+git log --reverse >../commits.log
 git log -—reverse | egrep ^commit | awk '{print $2}' >commits
 ```
 
-Step 2: Edit out the commits that already occurred.  
+Step 3: Edit out the commit id's that already occurred.  
 
-Step 3: Build a debug environment.
+Step 4: Build a debug environment.
 ```
 make.mysql.debug.env.bash --mysql=mysql-5.5.37
 ```
 
-Step 4: Hack out all build options from ```hatoku_defines.h```.
 
-
-Step 5: Apply commits from the previous MySQL version onto the new MySQL version.  The follow script cherry picks commit id's from the commit list onto the new MySQL version and runs builds the code.
+Step 6: Apply commits from the previous MySQL version onto the new MySQL version.  The follow script cherry picks commit id's from the commit list onto the new MySQL version and runs builds the code.
 ```
 $ cat apply.bash
 #!/usr/bin/env bash
@@ -50,6 +60,6 @@ apply.bash mysql-5.5.37
 echo $?
 ```
 
-Step 6: Fixup any merge conflicts or build errors.  Goto step 5.
+Step 7: Fixup any merge conflicts or build errors.  Goto step 6.
 
-Step 7: Push commits to github.
+Step 8: Push commits to github.
