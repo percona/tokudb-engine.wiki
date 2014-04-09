@@ -2,7 +2,7 @@
 
 Get the reverse commit list from the previous version
 ```
-git log —reverse | egrep ^commit | awk '{print $2}' >commits
+git log -—reverse | egrep ^commit | awk '{print $2}' >commits
 ```
 
 Edit out the commits that already occurred
