@@ -16,8 +16,12 @@
 * Dynamic_array elements API changed (done)
 * HA_OPTION_CREATE_FROM_ENGINE missing (done)
 
-## TODO
-* Merge 10.0.10 tokudb changes
+## 10.0.10 changes
+* merge compression table option
+* build without partition storage engine
+* set covering keys
+* discover table names
+* auto increment
 
 ## Status
 * TokuDB compiles
