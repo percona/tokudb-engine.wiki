@@ -1,5 +1,5 @@
 ## Rebase TokuDB Patches
-This wiki describes one method add TokuDB patches to the latest MySQL or MariaDB.
+This wiki describes one method to add TokuDB patches to the latest MySQL or MariaDB.
 
 Step 1: Import the new MySQL version into our repository.  For example, we import MySQL 5.5.37 into the mysql-5.5 repository.
 ```
