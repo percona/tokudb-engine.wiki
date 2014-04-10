@@ -13,7 +13,7 @@
 * [Run replication tests on TokuDB](https://github.com/Tokutek/mysql-5.6/wiki/Patch-to-run-replication-tests-on-TokuDB)
 * [Run sql bench with TokuDB](https://github.com/Tokutek/mysql-5.6/wiki/Patch-for-running-sql-bench-tests-with-TokuDB)
 * Save frm schema for partitioned TokuDB tables
-* [Set TokuDB as the default storage engine](https://github.com/Tokutek/mysql-5.6/wiki/Patch-for-setting-TokuDB-as-the-default-storage-engine)
 * Set no engine substitution
+* [Set TokuDB as the default storage engine](https://github.com/Tokutek/mysql-5.6/wiki/Patch-for-setting-TokuDB-as-the-default-storage-engine)
 * [TokuDB compression algorithms in row format](https://github.com/Tokutek/mysql-5.6/wiki/Patch-for-TokuDB-compression-algorithms)
 * [Upserts](https://github.com/Tokutek/mysql-5.6/wiki/Patch-to-offload-upserts-to-the-storage-engine)
