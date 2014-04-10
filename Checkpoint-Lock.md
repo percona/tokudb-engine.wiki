@@ -1,5 +1,5 @@
 ## Checkpoint Lock
-The ```tokudb_checkpoint_lock``` session variable allows an application to lock out TokuDB checkpoints.  This mechanism can be used to take consistent snapshots of the TokuDB fractal tree files and recovery log files.  
+The ```tokudb_checkpoint_lock``` session variable allows an application to lock out TokuDB checkpoints.  This mechanism can be used to take consistent snapshots of the TokuDB fractal tree files and recovery log files while TokuDB is running.
 
 ### Grab the checkpoint safe lock
 ```
