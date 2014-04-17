@@ -15,7 +15,7 @@ git commit
 Step 2: Get the reverse commit id list from the previous version.  We will apply the commit id's from this list later.
 ```
 git log --reverse >../commits.log
-git log -—reverse | egrep ^commit | awk '{print $2}' >commits
+cat ../commits.log | egrep ^commit | awk '{print $2}' >../commits
 ```
 
 Step 3: Edit out the commit id's that already occurred.  
