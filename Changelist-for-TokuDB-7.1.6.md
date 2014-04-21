@@ -1,6 +1,6 @@
-[mariadb-5.5 #52 MariaDB 5.5.37 rebase](https://github.com/Tokutek/mariadb-5.5/issues/52)
+[mariadb-5.5    #52 MariaDB 5.5.37 rebase](https://github.com/Tokutek/mariadb-5.5/issues/52)
 
-[mysql-5.5 #29 MySQL 5.5.37 rebase](https://github.com/Tokutek/mysql-5.5/issues/29)
+[mysql-5.5      #29 MySQL 5.5.37 rebase](https://github.com/Tokutek/mysql-5.5/issues/29)
 
 [tokudb-engine #110 replace into replication bug](https://github.com/Tokutek/tokudb-engine/issues/110)
 
@@ -18,4 +18,4 @@
 
 [tokudb-engine #213 i_s_tokudb_lock_waits_released test sometimes fails](https://github.com/Tokutek/tokudb-engine/issues/213)
 
-[ft-index #217 Change table open cost from O(n) to O(log n)](https://github.com/Tokutek/ft-index/issues/217)
+[ft-index      #217 Change table open cost from O(n) to O(log n)](https://github.com/Tokutek/ft-index/issues/217)
