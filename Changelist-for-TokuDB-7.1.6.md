@@ -4,4 +4,4 @@
 
 [tokudb-engine #200 analyze table may crash](https://github.com/Tokutek/tokudb-engine/issues/200)
 
-[tokudb-engine #202 MDEV-5932](https://github.com/Tokutek/tokudb-engine/issues/202)
+[tokudb-engine #202 MDEV-5932 wrong result for create table select](https://github.com/Tokutek/tokudb-engine/issues/202)
