@@ -5,3 +5,11 @@
 [tokudb-engine #200 analyze table may crash](https://github.com/Tokutek/tokudb-engine/issues/200)
 
 [tokudb-engine #202 MDEV-5932 wrong result for create table select](https://github.com/Tokutek/tokudb-engine/issues/202)
+
+[tokudb-engine #209 open table stall due to lots of deletes in the tree](https://github.com/Tokutek/tokudb-engine/issues/209)
+
+[tokudb-engine #210 sql bench test insert performance regression](https://github.com/Tokutek/tokudb-engine/issues/210)
+
+[tokudb-engine #212 MDEV-4533 delete ignore and row replication](https://github.com/Tokutek/tokudb-engine/issues/212)
+
+[tokudb-engine #213 i_s_tokudb_lock_waits_released test sometimes fails](https://github.com/Tokutek/tokudb-engine/issues/213)
