@@ -47,7 +47,7 @@ After mysqld restart, the query takes 5 seconds.
 
 After optimize table, the query takes 5 seconds.
 
-When running the query, gdb captures the code here:
+When running the query, gdb captures the mysqld server thread here:
 ```
 #0  0x00002aaaad13f921 in le_iterate_is_del (le=0x2aad1219092a, f=0x2aaaad10345b <does_txn_read_entry(TXNID, TOKUTXN)>, is_delp=0x2aad102c25bb, context=0x2aace5c26080)
     at /data/prohaska/my5536.sqlbench.rc4/mysql-5.5.36/storage/tokudb/ft-index/ft/ule.cc:2082
