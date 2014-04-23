@@ -16,5 +16,8 @@ This operation releases the session's checkpoint lock if owned by this session.
 ### Client session disconnect
 TokuDB will release the checkpoint lock if it is held by a client session when the client session disconnects.
 
-## Implementation
+### Long checkpoint lock outs should be avoided
+The TokuDB recovery log gets trimmed at the end of a checkpoint. If TokuDB checkpoints are locked out, the TokuDB recovery log can get arbitrarily large.  If the MySQL server crashes, then TokuDB recovery will take time proportional to the size of its recovery log.
+
+### Implementation
 The TokuDB checkpoint safe lock is a fair reader writer lock used to control TokuDB checkpoints.  A write lock on the checkpoint safe lock is held for the duration of a checkpoint.  A read lock on the checkpoint safe lock prohibits any TokuDB checkpoints from occurring.
