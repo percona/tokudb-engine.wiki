@@ -43,3 +43,8 @@ mysql> select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.
 +----------+
 ```
 
+After mysqld restart, the query takes 5 seconds.
+
+After optimize table, the query takes 5 seconds.
+
+
