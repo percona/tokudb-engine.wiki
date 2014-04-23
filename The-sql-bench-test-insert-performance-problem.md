@@ -2,7 +2,7 @@ The ```sql-bench``` ```test-insert``` program builds a small table of about 300,
 
 Why does this query
 ```
-mysql> select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)'
+mysql> select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)
 ```
 take 5 seconds on TokuDB 7.1.0 and 1200 seconds on TokuDB 7.1.5?
 
@@ -25,7 +25,7 @@ mysql> show table status
 ```
 
 ```
-mysql> explain select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)'
+mysql> explain select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)
 +----+-------------+-------+-------+---------------+--------+---------+------------+--------+-------------+
 | id | select_type | table | type  | possible_keys | key    | key_len | ref        | rows   | Extra       |
 +----+-------------+-------+-------+---------------+--------+---------+------------+--------+-------------+
@@ -34,4 +34,12 @@ mysql> explain select count(*) from bench1 as a left outer join bench1 as b on (
 +----+-------------+-------+-------+---------------+--------+---------+------------+--------+-------------+
 ```
 
+```
+mysql> select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)
++----------+
+| count(*) |
++----------+
+|   535000 |
++----------+
+```
 
