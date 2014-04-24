@@ -4,7 +4,7 @@ Why does this query
 ```
 mysql> select count(*) from bench1 as a left outer join bench1 as b on (a.id2=b.id3)
 ```
-take 5 seconds on TokuDB 7.1.0 and 1200 seconds on TokuDB 7.1.5?
+take 5 seconds with TokuDB 7.1.0 and 1200 seconds with TokuDB 7.1.5?
 
 ```
 mysql> show create table bench1
