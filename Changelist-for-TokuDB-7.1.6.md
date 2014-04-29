@@ -24,4 +24,3 @@
 
 [ft-index      #218 Bound point query fractal tree search](https://github.com/Tokutek/ft-index/issues/218)
 
-Enterprise backup with direct I/O
