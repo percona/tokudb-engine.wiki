@@ -18,6 +18,8 @@
 
 [tokudb-engine #213 i_s_tokudb_lock_waits_released test sometimes fails](https://github.com/Tokutek/tokudb-engine/issues/213)
 
+[tokudb-engine #218 Incorrect use of rw locks](https://github.com/Tokutek/tokudb-engine/issues/218)
+
 [ft-index      #217 Change table open cost from O(n) to O(log n)](https://github.com/Tokutek/ft-index/issues/217)
 
 [ft-index      #218 Bound point query fractal tree search](https://github.com/Tokutek/ft-index/issues/218)
