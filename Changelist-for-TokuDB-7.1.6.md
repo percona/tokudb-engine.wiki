@@ -18,7 +18,7 @@
 
 [tokudb-engine #213 i_s_tokudb_lock_waits_released test sometimes fails](https://github.com/Tokutek/tokudb-engine/issues/213)
 
-[tokudb-engine #218 Incorrect use of rw locks](https://github.com/Tokutek/tokudb-engine/issues/218)
+[tokudb-engine #218 MDEV-6162 Incorrect use of rw locks](https://github.com/Tokutek/tokudb-engine/issues/218)
 
 [ft-index      #217 Change table open cost from O(n) to O(log n)](https://github.com/Tokutek/ft-index/issues/217)
 
