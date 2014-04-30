@@ -26,3 +26,6 @@
 [ft-index      #217 Change table open cost from O(n) to O(log n)](https://github.com/Tokutek/ft-index/issues/217)
 
 [ft-index      #218 Bound point query fractal tree search](https://github.com/Tokutek/ft-index/issues/218)
+
+## Compatibility
+TokuDB 7.1.6 uses the same file formats (version 25) as TokuDB 7.1.5. 
