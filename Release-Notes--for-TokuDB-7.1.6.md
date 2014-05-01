@@ -27,6 +27,8 @@
 
 [ft-index      #218 Bound point query fractal tree search](https://github.com/Tokutek/ft-index/issues/218)
 
+[ft-index #232 Fix impossibly long index creation time due to deleted rows at the left edge of the tree](https://github.com/Tokutek/ft-index/issues/232)
+
 ## Compatibility
 TokuDB 7.1.6 uses the same file formats (version 25) as TokuDB 7.1.5. 
 
