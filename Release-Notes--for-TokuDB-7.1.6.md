@@ -32,5 +32,9 @@
 [ft-index      #232 Fix impossibly long index creation time due to deleted rows at the left edge of the tree](https://github.com/Tokutek/ft-index/issues/232)
 
 ## Compatibility
-TokuDB 7.1.6 uses the same file formats (version 25) as TokuDB 7.1.5. 
+TokuDB 7.1.6 uses file format version 25.  Upgrade after a dirty shutdown of TokuDB 7.1.5 is allowed.  Upgrade after a clean shutdown of versions prior to TokuDB 7.1.5 is required.
+
+TokuDB 7.1.5 uses file format version 25.  Upgrade after a clean shutdown of prior versions is required.
+
+TokuDB 7.1.0 uses file format version 24.
 
