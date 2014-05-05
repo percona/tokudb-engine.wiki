@@ -3,7 +3,7 @@
 
 [mysql-5.5      #29 MySQL 5.5.37 rebase](https://github.com/Tokutek/mysql-5.5/issues/29)
 
-[mysql-5.5      #34 RQG temporal replication induced crash in TokuDB](https://github.com/Tokutek/mysql-5.5/issues/34)
+[mysql-5.5      #34 RQG temporal replication caused crash in TokuDB](https://github.com/Tokutek/mysql-5.5/issues/34)
 
 [tokudb-engine #110 replace into replication bug](https://github.com/Tokutek/tokudb-engine/issues/110)
 
