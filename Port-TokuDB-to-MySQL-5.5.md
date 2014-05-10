@@ -4,4 +4,5 @@
 ## Status
 * MySQL 5.5.30 TokuDB 7.1.0 GA
 * MySQL 5.5.36 TokuDB 7.1.5 GA
+* MySQL 5.5.37 TokUDB 7.1.6 GA
 
