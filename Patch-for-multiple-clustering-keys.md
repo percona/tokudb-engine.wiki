@@ -1,0 +1,1 @@
+TokuDB allows a secondary key to be defined as a clustering key. This means that all of the columns in the table are clustered with the secondary key. This patch adds a clustering keyword to the MySQL grammar. This patch adds clustering key capability bits that the storage engine can examine. Finally, this patch adds some knowledge about clustering keys to the query optimizer.
