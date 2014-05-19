@@ -1,0 +1,1 @@
+Some of the RQG test runs against TokuDB cause mysql to crash. For example, we have found several code paths that can not handle errors returned by various TokuDB handler API calls (like tokudb::rnd_init). These broken code paths need to be found and fixed.
