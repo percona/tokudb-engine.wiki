@@ -1,0 +1,1 @@
+This patch allows MySQL tests to run on the TokuDB storage engine. It adds 'mysql-test/include/have_tokudb.inc'.
