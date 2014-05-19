@@ -7,7 +7,7 @@
 * [Link jemalloc into mysqld](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-linking-jemalloc-into-mysqld)
 * [Multiple clustering keys](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
 * [Multiple XA Storage Engines](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-Multiple-XA-Storage-Engines)
-* [Prelock index and range scans](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-prelocking-index-and-range-scans))
+* [Prelock index and range scans](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-prelocking-index-and-range-scans)
 * [Run mysql tests with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-running-mysql-tests-with-TokuDB)
 * [Run partition tests on TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-run-partition-tests-on-TokuDB)
 * [Run replication tests on TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-run-replication-tests-on-TokuDB)
