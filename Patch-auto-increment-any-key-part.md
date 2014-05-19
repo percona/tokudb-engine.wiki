@@ -1,0 +1,1 @@
+The auto increment patch ensures a reasonable behavior for batched inserts when the auto increment field is not the first field in an index.
