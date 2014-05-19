@@ -1,0 +1,1 @@
+TokuDB supports message based upserts and fast updates which avoids the read in a typical read modify write implementation. This improves performance.
