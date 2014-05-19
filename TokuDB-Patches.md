@@ -1,5 +1,5 @@
 * [Patch 32 parts per key](https://github.com/Tokutek/tokudb-engine/wiki/Patch-32-parts-per-key)
-* [Patch Alter table 5.6 in 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Patch-Alter-Table-5.6-on-5.5)
+* [Patch Alter table 5.6 in 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Patch-Alter-Table-5.6-in-5.5)
 * [Auto increment any key part](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-auto-increment-any-key-part)
 * [Automatically install TokuDB plugins](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-automatically-installing-the-TokuDB-plugins)
 * [Define DB_TYPE_TOKUDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-define-DB_TYPE_TOKUDB)
