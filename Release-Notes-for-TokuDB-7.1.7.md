@@ -7,10 +7,10 @@ In progress
 
 [Tokutek/tokudb-engine#228 Use thd_ha_data and thd_ha_set_data functions](https://github.com/Tokutek/tokudb-engine/issues/228)
 
-[Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
+[Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
-[Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
+[Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
 
-[Fix the thread pool assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/240)
+[Tokutek/ft-index#240 Fix the thread pool assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/240)
 
-[Fix a TokuDB loader bug that would unlink the in use fractal tree files](https://github.com/Tokutek/ft-index/issues/242)
+[Tokutek/ft-index#242 Fix a TokuDB loader bug that would unlink the in use fractal tree files](https://github.com/Tokutek/ft-index/issues/242)
