@@ -1,0 +1,1 @@
+This patch installs the TokuDB plugins into the mysql plugin table when mysql_install_db is run.
