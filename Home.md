@@ -2,7 +2,7 @@
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
 * [TokuDB 7.1.7](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.7)
 
-## Downloads
+## Download
 * [Download TokuDB for MySQL or MariaDB](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 
 ## Build
