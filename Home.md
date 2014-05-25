@@ -28,7 +28,9 @@
 ## Blogs
 
 ## Design
+* Alter Table
 * [Analyze Table](https://github.com/Tokutek/tokudb-engine/wiki/Analyze-Table)
+* Bulk Loader
 * [Cardinality](https://github.com/Tokutek/tokudb-engine/wiki/Cardinality)
 * [Check Table](https://github.com/Tokutek/tokudb-engine/wiki/Check-Table)
 * [Checkpoint Lock](https://github.com/Tokutek/tokudb-engine/wiki/Checkpoint-Lock)
