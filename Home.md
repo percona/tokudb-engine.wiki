@@ -32,3 +32,4 @@
 * [Check Table](https://github.com/Tokutek/tokudb-engine/wiki/Check-Table)
 * [Checkpoint Lock](https://github.com/Tokutek/tokudb-engine/wiki/Checkpoint-Lock)
 * [Lock Visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
+* [Optimize Table](https://github.com/Tokutek/tokudb-engine/wiki/Optimize-Table)
