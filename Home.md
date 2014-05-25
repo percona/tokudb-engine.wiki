@@ -35,3 +35,4 @@
 * [Lock Visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 * [Optimize Table](https://github.com/Tokutek/tokudb-engine/wiki/Optimize-Table)
 * [TokuDB Directories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Directories)
+* [TokuDB Files and File Descriptors](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Files-and-File-Descriptors)
