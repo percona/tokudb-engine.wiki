@@ -1,5 +1,5 @@
 ## Status
-GA
+GA May 2014
 
 ## Changes
 [mariadb-5.5    #52 MariaDB 5.5.37 rebase](https://github.com/Tokutek/mariadb-5.5/issues/52)
