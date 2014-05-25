@@ -22,7 +22,7 @@
 * [Port TokuDB to MySQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.6)
 * [Port TokuDB to MySQL 5.7](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.7)
 * [Port TokuDB to Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Percona-Server-5.6)
-* [Port TokuDB to WebScaleSQL-5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
+* [Port TokuDB to WebScaleSQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
 
 ## Blogs
 
