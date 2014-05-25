@@ -2,6 +2,9 @@
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
 * [TokuDB 7.1.7](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.7)
 
+## Downloads
+* [Download TokuDB for MySQL or MariaDB](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
+
 ## Build
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
