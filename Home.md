@@ -27,4 +27,5 @@
 ## Blogs
 
 ## Design
-
+* [Analyze Table](https://github.com/Tokutek/tokudb-engine/wiki/Analyze-Table)
+* [Cardinality](https://github.com/Tokutek/tokudb-engine/wiki/Cardinality)
