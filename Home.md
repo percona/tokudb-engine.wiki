@@ -14,7 +14,7 @@
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
 
 ## Patches
-[Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
+* [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
 
 ## Ports
 * [Port TokuDB to MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.5)
