@@ -7,6 +7,8 @@ In progress
 
 [Tokutek/tokudb-engine#228 Use thd_ha_data and thd_ha_set_data functions](https://github.com/Tokutek/tokudb-engine/issues/228)
 
+[Tokutek/tokudb-engine#241 Speed up unique key check after load](https://github.com/Tokutek/tokudb-engine/issues/241)
+
 [Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
 [Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
