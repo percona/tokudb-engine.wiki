@@ -7,6 +7,7 @@
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
 
 ## Install
+* [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
 ## Build
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
