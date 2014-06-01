@@ -11,6 +11,8 @@ In progress
 
 [Tokutek/tokudb-engine#241 Speed up unique key check after load](https://github.com/Tokutek/tokudb-engine/issues/241)
 
+[Tokutek/tokudb-engine#245 Use row estimate to decide if bulk loader is used to insert rows](https://github.com/Tokutek/tokudb-engine/issues/245)
+
 [Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
 [Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
