@@ -17,8 +17,9 @@ In progress
 
 [Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
 
-[Tokutek/ft-index#247 Fix a file descriptor leak in the bulk loader](https://github.com/Tokutek/ft-index/issues/247)
-
 [Tokutek/ft-index#240 Fix the thread pool assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/240)
 
 [Tokutek/ft-index#242 Fix a TokuDB loader bug that would unlink the in use fractal tree files](https://github.com/Tokutek/ft-index/issues/242)
+
+[Tokutek/ft-index#247 Fix a file descriptor leak in the bulk loader](https://github.com/Tokutek/ft-index/issues/247)
+
