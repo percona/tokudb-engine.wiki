@@ -13,7 +13,7 @@ In progress
 
 [Tokutek/tokudb-engine#245 Use row estimate to decide if bulk loader is used to insert rows](https://github.com/Tokutek/tokudb-engine/issues/245)
 
-[MDEV-6324](https://github.com/Tokutek/tokudb-engine/issues/252)
+[Tokutek/tokudb-engine#252 MDEV-6324 uninitialied var in tokudb discover3 function](https://github.com/Tokutek/tokudb-engine/issues/252)
 
 [Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
