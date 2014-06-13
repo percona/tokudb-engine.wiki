@@ -13,6 +13,8 @@ In progress
 
 [Tokutek/tokudb-engine#245 Use row estimate to decide if bulk loader is used to insert rows](https://github.com/Tokutek/tokudb-engine/issues/245)
 
+[MDEV-6324](https://github.com/Tokutek/tokudb-engine/issues/252)
+
 [Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
 [Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
