@@ -2,6 +2,8 @@
 In progress
 
 ## Changes
+[Tokutek/mariadb-5.5#62 Rebase onto MariaDB 5.5.38](https://github.com/Tokutek/mariadb-5.5/issues/62)
+
 [Tokutek/mysql-5.5#37 Rebase onto MySQL 5.5.38](https://github.com/Tokutek/mysql-5.5/issues/37)
 
 [Tokutek/tokudb-engine#225 Hot optimize for MySQL 5.6 and MariaDB 10.0 using alter recreate](https://github.com/Tokutek/tokudb-engine/issues/225)
