@@ -12,6 +12,8 @@ In progress
 
 [Tokutek/tokudb-engine#232 Fail TokuDB initialization if jemalloc is not loaded](https://github.com/Tokutek/tokudb-engine/issues/232)
 
+[Tokutek/tokudb-engine#234 Hot backup direct I/O fix](https://github.com/Tokutek/tokudb-engine/issues/234)
+
 [Tokutek/tokudb-engine#241 Speed up unique key check after load](https://github.com/Tokutek/tokudb-engine/issues/241)
 
 [Tokutek/tokudb-engine#245 Use row estimate to decide if bulk loader is used to insert rows](https://github.com/Tokutek/tokudb-engine/issues/245)
@@ -29,4 +31,3 @@ In progress
 [Tokutek/ft-index#242 Fix a TokuDB loader bug that would unlink the in use fractal tree files](https://github.com/Tokutek/ft-index/issues/242)
 
 [Tokutek/ft-index#247 Fix a file descriptor leak in the bulk loader](https://github.com/Tokutek/ft-index/issues/247)
-
