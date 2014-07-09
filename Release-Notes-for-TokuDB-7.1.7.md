@@ -24,7 +24,7 @@ GA July 2014
 
 [Tokutek/ft-index#237 Fix some TokuDB loader bugs when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/237)
 
-[Tokutek/ft-index#239 Fix the dbremove assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
+[Tokutek/ft-index#239 Fix the dbremove assert when NOFILE limit exceeded](https://github.com/Tokutek/ft-index/issues/239)
 
 [Tokutek/ft-index#240 Fix the thread pool assert when NPROC limit exceeded](https://github.com/Tokutek/ft-index/issues/240)
 
