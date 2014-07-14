@@ -5,6 +5,7 @@
 ## Download
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
+* [Download TokuDB for Percona Server 5.6](http://www.percona.com/downloads/)
 
 ## Install
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
