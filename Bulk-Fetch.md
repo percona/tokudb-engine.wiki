@@ -2,6 +2,7 @@
 The TokuDB bulk fetch algorithm speeds up fractal tree scans by returning multiple rows per tree search rather than a single row.  This amortizes the cost of a fractal tree search over several rows.  We have observed a speedup of between 2x and 5x when using bulk fetch compared to not using it.
 
 ## Index and range scans
+The MySQL query executor uses an index scan to retrieve all of the rows from an index, and a range scan to retrieve all of the rows within a key range from an index.  TokuDB can use the bulk fetch algorithm for both of these types of scans.  However, it must be notified by the MySQL query executor that an index or range scan will happen.  The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  
 
 ## Use Cases
 Simple select (like ```select ... from s where ...```)
