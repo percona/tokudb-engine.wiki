@@ -4,11 +4,11 @@ The TokuDB bulk fetch algorithm speeds up fractal tree scans by returning multip
 ## Index and range scans
 
 ## Use Cases
-Simple select (like ```select * from s where ...```)
+Simple select (like ```select ... from s where ...```)
 
-Create select (like ```create table t as select * from s where ...```)
+Create select (like ```create table t as select ... from s where ...```)
 
-Insert select (like ```insert into t select * from s where ...```)
+Insert select (like ```insert into t select ... from s where ...```)
 
 Range delete (like ```delete from t where ...```)
 
