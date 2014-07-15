@@ -4,7 +4,7 @@ The TokuDB bulk fetch algorithm speeds up fractal tree scans by returning multip
 ## Index and range scans
 The MySQL query executor uses an index scan to retrieve all of the rows from an index, and a range scan to retrieve all of the rows within a key range from an index.  TokuDB can use the bulk fetch algorithm for both of these types of scans.  However, it must be notified by the MySQL query executor that an index or range scan will happen.  The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  Calls to these methods exist in the appropriate places of the MySQL query executor code.  
 
-## Use Cases
+## SQL queries that can use bulk fetch
 Simple select (like ```select ... from s where ...```)
 
 Create select (like ```create table t as select ... from s where ...```)
@@ -21,5 +21,6 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 ## Current Implementation
 
 ## Alternate Implementation
+Why not start the bulk fetch algorithm when the ```tokudb::index_next``` is called and bulk fetch is not yet started?
 
 
