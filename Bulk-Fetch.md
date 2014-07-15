@@ -16,7 +16,9 @@ Range delete (like ```delete from t where ...```)
 Range update (like ```update t set ... where ...```)
 
 ## Partitioned tables
-Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [The bug is described here.](https://github.com/Tokutek/tokudb-engine/issues/261)
+Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  
+
+We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [The bug is described here.](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```tokudb::prepare_index_scan``` method is not currently called by the partition storage engine.  We will either (1) call it from the partition storage engine, or (2) have the TokuDB storage engine figure out that an index scan is happening and then start bulk fetch.
 
 ## Current Implementation
 
