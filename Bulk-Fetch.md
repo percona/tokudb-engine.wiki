@@ -10,7 +10,8 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
    * Partition bug documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
 1. Create select 
    * ```create table t as select ... from s where ...```
-   * Fixed in [#262](https://github.com/Tokutek/tokudb-engine/issues/262) 
+   * Fixed in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
+   * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
 1. Insert select
    * ```insert into t select ... from s where ...```
    * Fixed in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
