@@ -2,7 +2,7 @@
 The TokuDB bulk fetch algorithm speeds up fractal tree scans by returning multiple rows per tree search rather than a single row.  This amortizes the cost of a fractal tree search over several rows.  We have observed a speedup of between 2x and 5x when using bulk fetch compared to not using it.
 
 ## Index and range scans
-The MySQL query executor uses several table scanning algorithms to read rows from a table.  An index scan to retrieve all of the rows from an index. A range scan to retrieve all of the rows within a key range from an index.  TokuDB can use its bulk fetch algorithm for both of these types of scans.  However, it must be notified by the MySQL query executor that an index or range scan will happen.  The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  We places calls to these methods in the appropriate places of the MySQL query executor code.  
+The MySQL query executor uses several table scanning algorithms to read rows from a table.  An index scan to retrieve all of the rows from an index. A range scan to retrieve all of the rows within a key range from an index.  TokuDB can use its bulk fetch algorithm for both of these types of scans.  However, TokuDB must be notified by the MySQL query executor that an index or range scan will happen.  The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  We placed calls to these methods in the appropriate places of the MySQL query executor code.  
 
 ## Queries that use index or range scans
 1. Simple select
@@ -25,7 +25,7 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  
 
-We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [The bug is described here.](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```tokudb::prepare_index_scan``` method is not currently called by the partition storage engine.  We will either (1) call it from the partition storage engine, or (2) have the TokuDB storage engine figure out that an index scan is happening and then start bulk fetch.
+We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [The bug is described here.](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```tokudb::prepare_index_scan``` method is not currently called by the partition storage engine.  We will either (1) call it from the partition storage engine, or (2) have the TokuDB figure out that an index scan is happening and then start bulk fetch.
 
 ## Current Implementation
 
