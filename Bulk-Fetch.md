@@ -7,19 +7,19 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 ## Queries that use index or range scans
 1. Simple select
    * ```select ... from s where ...```
-   * Partition bug documented in Tokutek/tokudb-engine#261
+   * Partition bug documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
 1. Create select 
    * ```create table t as select ... from s where ...```
-   * Fixed in #262 
+   * Fixed in [#262](https://github.com/Tokutek/tokudb-engine/issues/262) 
 1. Insert select
    * ```insert into t select ... from s where ...```
-   * Fixed in #263
+   * Fixed in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
 1. Range delete
    * ```delete from t where ...```
-   * Documented in #264
+   * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
 1. Range update
    * ```update t set ... where ...```
-   * Documented in #265
+   * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
 
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  
