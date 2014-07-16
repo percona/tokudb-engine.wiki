@@ -7,9 +7,9 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 ## Queries that use index or range scans
 1. Simple select (like ```select ... from s where ...```)
 1. Create select (like ```create table t as select ... from s where ...```)
-   a. Fixed in #262 
+   * Fixed in #262 
 1. Insert select (like ```insert into t select ... from s where ...```)
-   a. Fixed in #263
+   * Fixed in #263
 1. Range delete (like ```delete from t where ...```)
 1. Range update (like ```update t set ... where ...```)
 
