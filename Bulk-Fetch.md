@@ -11,6 +11,7 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 1. Insert select (like ```insert into t select ... from s where ...```)
    * Fixed in #263
 1. Range delete (like ```delete from t where ...```)
+   * Documented in #264
 1. Range update (like ```update t set ... where ...```)
 
 ## Partitioned tables
