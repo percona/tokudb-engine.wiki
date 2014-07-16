@@ -7,7 +7,7 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 ## Queries that use index or range scans
 1. Simple select
    * ```select ... from s where ...```
-   * Partition bug documented in #261
+   * Partition bug documented in Tokutek/tokudb-engine#261
 1. Create select 
    * ```create table t as select ... from s where ...```
    * Fixed in #262 
