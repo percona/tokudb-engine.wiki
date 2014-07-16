@@ -11,6 +11,7 @@ The MySQL query executor uses several table scanning algorithms to read rows fro
 1. Create select 
    * ```create table t as select ... from s where ...```
    * Fixed in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
+   * ```create temporary table t as select ... from s where ...```
    * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
 1. Insert select
    * ```insert into t select ... from s where ...```
