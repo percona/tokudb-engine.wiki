@@ -22,6 +22,8 @@ The MySQL query executor uses one of several table scanning algorithms to read r
 1. Range update
    * ```update t set ... where ...```
    * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
+   * Multiple table update
+   * ```update t1,t2 set t1... where ...```
 
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  
