@@ -35,10 +35,9 @@ When ```tokudb::index_first``` or ```tokudb::index_last``` is called, TokuDB wil
 
 A similar sequence of operations occurs for range scans.
 
-The key point of the current implementation is that TokuDB must be told that an index or range scan is intended.  Som
-
+The key point of the current implementation is that TokuDB must be told that an index or range scan is intended.  Sometimes, this does not occur and the scans run slow.
 
 ## Alternate Implementation
-Why not start the bulk fetch algorithm when the ```tokudb::index_next``` is called and bulk fetch is not yet started?
+What if we could automatically detect that an index scan is occurring?  For example, if ```tokudb::index_first``` and ```tokudb::index_next``` are called, can we then assume that a index scan is in progress?
 
 
