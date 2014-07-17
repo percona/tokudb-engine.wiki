@@ -29,6 +29,14 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
    * ```update t1,t2 set t1... where ...```
 
 ## Current Implementation
+TokuDB enables bulk fetch when MySQL tells it that an index scan will be done by calling the ```tokudb::prepare_index_scan``` method.  This method prelocks the relevant index and starts TokuDB's bulk fetch mechanism.
+
+When ```tokudb::index_first``` or ```tokudb::index_last``` is called, TokuDB will do a fractal tree search for the ```first``` (or ```last```) key in the tree.  When bulk fetch is enabled, the tree search will return multiple rows, which are stored in the bulk fetch buffer.  Subsequent ```tokudb::index_next``` (or ```tokudb::index_prev```) method calls will pull rows out of the bulk fetch, unless there are no more rows buffered up.  In this case, another fractal tree search operation occurs, which fills the bulk fetch buffer.  And we repeat.
+
+A similar sequence of operations occurs for range scans.
+
+The key point of the current implementation is that TokuDB must be told that an index or range scan is intended.  Som
+
 
 ## Alternate Implementation
 Why not start the bulk fetch algorithm when the ```tokudb::index_next``` is called and bulk fetch is not yet started?
