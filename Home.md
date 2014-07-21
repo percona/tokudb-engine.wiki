@@ -1,19 +1,20 @@
 ## TokuDB Releases
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
 * [TokuDB 7.1.7](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.7)
+* [TokuDB 7.1.8](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.8)
 
 ## Download
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
 * [Download TokuDB for Percona Server 5.6](http://www.percona.com/downloads/)
 
-## Install
-* [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
-
 ## Build
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
+
+## Install
+* [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
 ## Patches
 * [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
@@ -32,6 +33,7 @@
 ## Design
 * Alter Table
 * [Analyze Table](https://github.com/Tokutek/tokudb-engine/wiki/Analyze-Table)
+* [Bulk Fetch] (https://github.com/Tokutek/tokudb-engine/wiki/Bulk-Fetch)
 * Bulk Loader
 * [Cardinality](https://github.com/Tokutek/tokudb-engine/wiki/Cardinality)
 * [Check Table](https://github.com/Tokutek/tokudb-engine/wiki/Check-Table)
