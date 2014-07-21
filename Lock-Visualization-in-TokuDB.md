@@ -186,3 +186,16 @@ mysql 2> select @@tokudb_last_lock_timeout;
 | {"mysql_thread_id":2, "dbname":"./test/d-main", "requesting_txnid":529, "blocking_txnid":531, "key":"0001000000"} |
 which shows that mysql 2 would have created a deadlock with mysql 1.
 ```
+
+## Decoding the locks
+As noted previously, we hexdump the lock keys which makes them difficult to decode.  Here is some information that may help. 
+
+The first byte is called the infinity byte and has three valid codes.  'ff' codes minus infinity, '01' codes plus infinity, and '00' codes 0.
+
+The next bytes are the null bytes which code whether or not any of the values for a column in the key is null.  The null bytes are optional.
+
+Finally, the values for all of the columns in the key are concatenated from left to right.  The encoding of each value is dependent on its type.  Integer types are encoded in native byte format, which is little endian for Intel x86 processors.
+
+If the key is a secondary key, the final value is the value for the primary key.  If there is no primary key defined for the table, a hidden big integer value is used for the primary key.
+
+For example, if there is a key of type 'int not null', and a range is described by 'ff0a000000' through '010b000000', then the range (10,-infinity) through (11,+infinity) is locked.
