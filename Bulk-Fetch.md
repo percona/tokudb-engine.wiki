@@ -7,27 +7,6 @@ The MySQL query executor uses one of several table scanning algorithms to read r
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [#261](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```tokudb::prepare_index_scan``` method is not currently called by the partition storage engine. 
 
-## Queries that use index or range scans
-1. Simple select
-   * ```select ... from s where ...```
-   * Partition bug documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
-1. Create select 
-   * ```create table t as select ... from s where ...```
-   * Fixed in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
-   * ```create temporary table t as select ... from s where ...```
-   * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
-1. Insert select
-   * ```insert into t select ... from s where ...```
-   * Fixed in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
-1. Range delete
-   * ```delete from t where ...```
-   * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
-1. Range update
-   * ```update t set ... where ...```
-   * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
-   * Multiple table update
-   * ```update t1,t2 set t1... where ...```
-
 ## Current Implementation
 TokuDB enables bulk fetch when MySQL tells it that an index scan will be done by calling the ```tokudb::prepare_index_scan``` method.  This method prelocks the relevant index and starts TokuDB's bulk fetch mechanism.
 
@@ -37,7 +16,27 @@ A similar sequence of operations occurs for range scans.
 
 The key point of the current implementation is that TokuDB must be told that an index or range scan is intended.  Sometimes, this does not occur and the scans run slow.
 
-## Alternate Implementation
-What if we could automatically detect that an index scan is occurring?  For example, if ```tokudb::index_first``` and ```tokudb::index_next``` are called, can we then assume that a index scan is in progress?
+## Auto detection of an index scan
+Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of a missing Tokutek patch to the MySQL source.  TokuDB can automatically detect an index scan by monitoring the sequence of index calls.  If a call to ```tokudb::index_first``` is followed by a call to ```tokudb::index_next```, then TokuDB can infer that an index scan is being done and setup bulk fetch appropriately.  Similarly, if a call to ```tokudb::index_last``` is followed by a call to ```tokudb::index_prev```, then TokuDB can infer that a reverse index scan is begin done.
 
+## Queries that use index or range scans
+1. Simple select
+   * ```select ... from s where ...```
+   * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
+1. Create select 
+   * ```create table t as select ... from s where ...```
+   * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
+   * ```create temporary table t as select ... from s where ...```
+   * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
+1. Insert select
+   * ```insert into t select ... from s where ...```
+   * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
+1. Range delete
+   * ```delete from t where ...```
+   * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
+1. Range update
+   * ```update t set ... where ...```
+   * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
+   * Multiple table update
+   * ```update t1,t2 set t1... where ...```
 
