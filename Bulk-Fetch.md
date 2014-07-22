@@ -18,17 +18,21 @@ The key point of the current implementation is that TokuDB must be told that an 
 
 ## Auto detection of an index scan
 Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of a missing Tokutek patch to the MySQL source.  TokuDB can automatically detect an index scan by monitoring the sequence of index calls.  If a call to ```tokudb::index_first``` is followed by a call to ```tokudb::index_next```, then TokuDB can infer that an index scan is being done and setup bulk fetch appropriately.  Similarly, if a call to ```tokudb::index_last``` is followed by a call to ```tokudb::index_prev```, then TokuDB can infer that a reverse index scan is begin done.
+
 ## Simple select
 * ```select ... from s where ...```
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
+* Bulk fetch can be used when handling simple select statements since the rows that are cached in the bulk fetch buffer are not updated in the fractal tree by this client's thread.
 
 ## Create select 
 * ```create table t as select ... from s where ...```
 * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
+* Bulk fetch can be used when handling create select statements since the destination table is new and the rules for simple select apply.
 
 ## Create temporary table select
 * ```create temporary table t as select ... from s where ...```
 * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
+* Bulk fetch can be used when handling create temporary table select statements since the destination table is new and the rules for simple select apply.
 
 ## Insert select
 * ```insert into t select ... from s where ...```
@@ -37,8 +41,10 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 ## Insert select on duplicate key update
 
 ## Replace select
+* See insert select.
 
 ## Replace select on duplicate key update
+* See insert select on duplicate key update
 
 ## Delete
 * ```delete from t where ...```
