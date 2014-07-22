@@ -25,6 +25,8 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 ## Create select 
 * ```create table t as select ... from s where ...```
 * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
+
+## Create temporary table select
 * ```create temporary table t as select ... from s where ...```
 * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
 
@@ -36,13 +38,16 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 
 ## Replace select
 
-## Range delete
+## Replace select on duplicate key update
+
+## Delete
 * ```delete from t where ...```
 * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
 
-## Range update
+## Update
 * ```update t set ... where ...```
 * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
-* Multiple table update
+
+## Multiple table update
 * ```update t1,t2 set t1... where ...```
 
