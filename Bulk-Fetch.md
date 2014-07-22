@@ -37,6 +37,7 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 ## Insert select
 * ```insert into t select ... from s where ...```
 * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
+* MySQL will use a temporary table if the destination table 't' is the same as the source table 's'.
 
 ## Insert select on duplicate key update
 
