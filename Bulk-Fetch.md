@@ -21,17 +21,21 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 ## Simple select
 * ```select ... from s where ...```
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
+
 ## Create select 
 * ```create table t as select ... from s where ...```
 * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
 * ```create temporary table t as select ... from s where ...```
 * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
+
 ## Insert select
 * ```insert into t select ... from s where ...```
 * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
+
 ## Range delete
 * ```delete from t where ...```
 * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
+
 ## Range update
 * ```update t set ... where ...```
 * Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
