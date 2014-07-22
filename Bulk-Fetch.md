@@ -32,6 +32,10 @@ Suppose that ```tokudb::prepare_index_scan``` is not called by MySQL because of 
 * ```insert into t select ... from s where ...```
 * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
 
+## Insert select on duplicate key update
+
+## Replace select
+
 ## Range delete
 * ```delete from t where ...```
 * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
