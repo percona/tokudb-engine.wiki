@@ -11,6 +11,9 @@ TokuDB 7.1.5 through 7.1.8 use fractal tree version 25.
 TokuDB 7.5.0 will use fractal tree version 27.
 
 What is the difference between fractal tree version 24 and 25?
+* hash codes removed from the rollinclude log entry.
+* no other log entry changes including the xstillopen log entry.
+* no change to the serialized_rollback_log struct.
 
 What is the difference between fractal tree version 25 and 26?
 
