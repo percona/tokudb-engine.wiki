@@ -37,14 +37,14 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 * MySQL will use a temporary table if the destination table 't' is the same as the source table 's'.
 * Bulk fetch can be used for ```insert select``` operations because the source and destination tables are disjoint.
 
-## Insert select on duplicate key update
-* TODO Can bulk fetch be used?
-
 ## Replace select
 * See insert select.
 
+## Insert select on duplicate key update
+* TODO Can bulk fetch be used?
+
 ## Replace select on duplicate key update
-* See insert select on duplicate key update
+* See insert select on duplicate key update.
 
 ## Delete
 * Like ```delete from t where ...```
