@@ -19,7 +19,7 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 ## Simple select
 * Like ```select ... from s where ...```
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
-* Bulk fetch can be used for ```simple select``` statements since the rows that are fetched into the bulk fetch buffer are not updated by this client.
+* Bulk fetch can be used for ```simple select``` statements since the rows that are retrieved from the bulk fetch buffer are not updated by this client.
 
 ## Create select 
 * Like ```create table t as select ... from s where ...```
