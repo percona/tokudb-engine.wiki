@@ -16,7 +16,7 @@ Suppose that ```prepare_index_scan``` is not called by MySQL because of a missin
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [#261](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```prepare_index_scan``` method is not currently called by the partition storage engine.  We fixed this problem by auto detecting index scans.
 
-## Simple select
+## Simple ... select from s where ...
 * Like ```select ... from s where ...```
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
 * Bulk fetch can be used for ```simple select``` statements since the rows that are retrieved from the bulk fetch buffer are not updated by this client.
