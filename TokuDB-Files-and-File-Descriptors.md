@@ -11,7 +11,7 @@ The TokuDB recovery log stores the transactional state of the active transaction
 
 The TokuDB directory is used to map internal fractal tree names to the file used to store the fractal tree.  The 'tokudb.directory' is opened when the TokuDB storage engine is initialized.
 
-There are a couple other meta data files that are opened when the TokuDB storage engine is initialized, but we won't talk about them here.
+The 'tokudb.environment' file stores version information in a special fractal tree that is used when the fractal tree software is upgraded.
 
 ## TokuDB Tables
 Each TokuDB table is mapped onto multiple fractal trees.  These files are stored in the MySQL data directory unless the 'tokudb_data_dir' MySQL variables says to store them somewhere else.  Each of the fractal tree files is suffixed with '.tokudb'.
