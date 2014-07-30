@@ -10,13 +10,14 @@ MySQL 5.5 schedules optimize table with a shared no read no write meta data lock
 
 TokuDB allows concurrent reads and writes to the table while the table is being optimized.  We added a handler flag (HA_CAN_WRITE_DURING_OPTIMIZE) which TokuDB sets.  This causes MySQL to downgrade the meta data lock from MDL_SHARED_NO_READ_WRITE to MDL_SHARED_WRITE, which allows concurrent reads and writes.
 
+For MySQL 5.6 and MariaDB 10, we translate optimize table to alter table reorganize.  This translation leverages the MDL manipulation built into the inplace alter table code, and this allows use to provide online optimize table without a patch to the MySQL and MariaDB code.
+
 ## Processlist Info
 While optimize table is running, it periodically updates the process info with its progress.
 
-## Cache flushing
+## Blog## Cache flushing
 MySQL 5.5 closes the table when optimize table completes, and this causes the TokuDB cache to be flushed.
 
-## Blog
 Table optimization is a necessary evil; tables sometimes need to be optimized to reclaim space or to improve query performance.  Unfortunately, MySQL blocks writes to a table while it is being optimized.  Because optimization time is proportional to the table size, writes can be blocked for a long time.  Fractal Tree indexes support online optimization; however, the MySQL metadata lock gets in the way of writing while optimizing.  We will describe a simple patch to MySQL that enables online optimization of TokuDB tables.
 
 Why do tables need to be optimized?  Here are some reasons.
