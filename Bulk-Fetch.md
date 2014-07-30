@@ -5,10 +5,9 @@ The TokuDB bulk fetch algorithm speeds up fractal tree scans by returning multip
 MySQL uses handler APIs to fetch one row at a time from TokuDB (and other storage engines).  Unfortunately, a fractal tree search is too heavy to use for each handler call to get the ```next``` or ```previous``` row from a fractal tree.  TokuDB uses a bulk fetch buffer in the handler that is filled by a single fractal tree search.   When MySQL calls the ```next``` or ```previous``` TokuDB handler and the bulk fetch buffer is not empty, then a row is popped from the bulk fetch buffer and returned to MySQL.  Otherwise, the bulk fetch buffer is refilled by a fractal tree search that returns multiple rows.  Sometimes, the bulk fetch buffer contents must be invalidated when its contents may have become inconsistent with the fractal tree. 
 
 ## Index and range scans
-The MySQL query executor uses one of several table scanning algorithms to read rows from a table.  An index scan is used to retrieve all of the rows from an index.  A range scan is used to retrieve all of the rows from an index within a key range.  TokuDB can use its bulk fetch algorithm for both of these types of scans.  However, TokuDB must be notified by the MySQL query executor that an index or range scan will happen.  The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  We placed calls to these methods in the appropriate places of the MySQL query executor code.
+The MySQL query executor uses one of several table scanning algorithms to read rows from a table.  An index scan is used to retrieve all of the rows from an index.  A range scan is used to retrieve all of the rows from an index within a key range.  TokuDB can use its bulk fetch algorithm for both of these types of scans.  However, TokuDB must be notified by the MySQL query executor that an index or range scan will happen. Sometimes, this does not occur and the scans run slow.
 
-TokuDB must be told that an index or range scan is intended.
-Sometimes, this does not occur and the scans run slow.
+The ```prepare_index_scan``` handler method informs the storage engine that an index scan will happen.  Similarly, the ```prepare_range_scan``` handler method informs the storage engine that a range scan will happen.  We placed calls to these methods in the appropriate places of the MySQL query executor code.
 
 ## Auto detection of an index scan
 Suppose that ```prepare_index_scan``` is not called by MySQL because of a missing Tokutek patch to the MySQL source.  TokuDB can automatically detect an index scan by monitoring the sequence of index calls.  If a call to ```index_first``` is followed by a call to ```index_next```, then TokuDB can infer that an index scan is being done and setup bulk fetch appropriately.  Similarly, if a call to ```index_last``` is followed by a call to ```index_prev```, then TokuDB can infer that a reverse index scan is begin done.
@@ -19,23 +18,31 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 ## Simple select
 * Like ```select ... from s where ...```
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
-* Bulk fetch can be used for ```simple select``` statements since the rows that are retrieved from the bulk fetch buffer are not updated by this client.
+* Bulk fetch can be used for ```simple select``` statements because 
+  * rows are only read and never changed in the fractal tree
+  * and the bulk fetch buffer is explicitly invalidated whenever the scan changes.
 
 ## Create select 
 * Like ```create table t as select ... from s where ...```
 * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
-* Bulk fetch can be used for ```create select``` statements since the destination table is new and the rules for ```simple select``` apply.
+* Bulk fetch can be used sincefor ```create select``` statements because
+  * the destination table is new
+  * and the rules for ```simple select``` apply.
 
 ## Create temporary table select
 * Like ```create temporary table t as select ... from s where ...```
 * Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
-* Bulk fetch can be used for ```create temporary table select``` statements since the destination table is new and the rules for ```simple select``` apply.
+* Bulk fetch can be used for ```create temporary table select``` statements because
+  * the destination table is new
+  * and the rules for ```simple select``` apply.
 
 ## Insert select
 * Like ```insert into t select ... from s where ...```
 * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
 * MySQL will use a temporary table if the destination table 't' is the same as the source table 's'.
-* Bulk fetch can be used for ```insert select``` operations because the source and destination tables are disjoint.
+* Bulk fetch can be used for ```insert select``` operations because 
+  * the source and destination tables are disjoint
+  * and the rules for ```simple select``` apply.
 
 ## Replace select
 * See insert select.
