@@ -20,12 +20,12 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 * Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
 * Bulk fetch can be used for ```simple select``` statements because 
   * rows are only read and never changed in the fractal tree
-  * and the bulk fetch buffer is explicitly invalidated whenever the scan changes.
+  * and the bulk fetch buffer is explicitly invalidated whenever the scan completes.
 
 ## Create select 
 * Like ```create table t as select ... from s where ...```
 * Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
-* Bulk fetch can be used sincefor ```create select``` statements because
+* Bulk fetch can be used for ```create select``` statements because
   * the destination table is new
   * and the rules for ```simple select``` apply.
 
@@ -41,7 +41,7 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 * Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
 * MySQL will use a temporary table if the destination table 't' is the same as the source table 's'.
 * Bulk fetch can be used for ```insert select``` operations because 
-  * the source and destination tables are disjoint
+  * the source and destination tables are disjoint and 
   * and the rules for ```simple select``` apply.
 
 ## Replace select
