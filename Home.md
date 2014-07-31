@@ -46,3 +46,4 @@
 * [A Bug in TokuDB's Hot Expansion of Text and Blob Columns](https://github.com/Tokutek/tokudb-engine/wiki/A-Bug-in-TokuDB's-Hot-Expansion-of-Text-and-Blob-Columns)
 * [A Stall Caused by Conflicting Transactions When Opening a TokuDB Table](https://github.com/Tokutek/tokudb-engine/wiki/A-Stall-Caused-by-Conflicting-Transactions-When-Opening-a-TokuDB-Table)
 * [Big trouble with zero length character columns in TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Big-trouble-with-zero-length-character-columns-in-TokuDB)
+[Interactive Debugging of Transaction Conflicts with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Interactive-Debugging-of-Transaction-Conflicts-with-TokuDB)
