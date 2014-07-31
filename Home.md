@@ -43,3 +43,4 @@
 * [TokuDB Files and File Descriptors](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Files-and-File-Descriptors)
 
 ## Blogs
+* [A Bug in TokuDB's Hot Expansion of Text and Blob Columns](https://github.com/Tokutek/tokudb-engine/wiki/A-Bug-in-TokuDB's-Hot-Expansion-of-Text-and-Blob-Columns)
