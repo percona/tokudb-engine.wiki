@@ -41,6 +41,7 @@
 * [Optimize Table](https://github.com/Tokutek/tokudb-engine/wiki/Optimize-Table)
 * [TokuDB Directories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Directories)
 * [TokuDB Files and File Descriptors](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Files-and-File-Descriptors)
+* [Upgrade after a dirty shutdown](https://github.com/Tokutek/tokudb-engine/wiki/Upgrade-after-a-dirty-shutdown)
 
 ## Blogs
 * [A Bug in TokuDB's Hot Expansion of Text and Blob Columns](https://github.com/Tokutek/tokudb-engine/wiki/A-Bug-in-TokuDB's-Hot-Expansion-of-Text-and-Blob-Columns)
