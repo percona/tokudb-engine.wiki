@@ -18,6 +18,7 @@
 
 ## Patches
 * [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
+* [How to rebase TokuDB patches onto new versions of MySQL and MariaDB](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
 
 ## Ports
 * [Port TokuDB to MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.5)
@@ -27,8 +28,6 @@
 * [Port TokuDB to MySQL 5.7](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MySQL-5.7)
 * [Port TokuDB to Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Percona-Server-5.6)
 * [Port TokuDB to WebScaleSQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
-
-## Blogs
 
 ## Design
 * Alter Table
@@ -42,3 +41,5 @@
 * [Optimize Table](https://github.com/Tokutek/tokudb-engine/wiki/Optimize-Table)
 * [TokuDB Directories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Directories)
 * [TokuDB Files and File Descriptors](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Files-and-File-Descriptors)
+
+## Blogs
