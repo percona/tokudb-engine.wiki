@@ -48,3 +48,4 @@
 * [Big trouble with zero length character columns in TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Big-trouble-with-zero-length-character-columns-in-TokuDB)
 * [Interactive Debugging of Transaction Conflicts with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Interactive-Debugging-of-Transaction-Conflicts-with-TokuDB)
 * [Uninitialized data in the TokuDB recovery log](https://github.com/Tokutek/tokudb-engine/wiki/Uninitialized-data-in-the-TokuDB-recovery-log)
+* [What does the 'Incorrect key file for table' error mean?](https://github.com/Tokutek/tokudb-engine/wiki/What-does-the-'Incorrect-key-file-for-table'-error-mean%3F)
