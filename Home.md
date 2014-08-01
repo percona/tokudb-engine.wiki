@@ -11,6 +11,7 @@
 * Replace and insert speedups
 * Upsert speedups
 * Fast bulk loading
+* MVCC
 * XA
 
 ## Future Features
