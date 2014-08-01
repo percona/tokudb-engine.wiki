@@ -1,5 +1,4 @@
 ## Status
 In progress
 
-## Closed issues
-https://github.com/Tokutek/tokudb-engine/issues?milestone=12&page=1&state=closed
+https://github.com/Tokutek/tokudb-engine/milestones/tokudb%207.1.8
