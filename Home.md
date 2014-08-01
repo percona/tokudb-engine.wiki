@@ -1,15 +1,13 @@
-## Primary Features
+## Features
 * Write optimized fractal tree storage
 * Multiple compression algorithms
 * Multiple clustering keys
 * Hot schema change
 * Hot backup
-
-## Other Features
 * Progress tracking
 * Hot table optimization
-* Replace and insert speedups
-* Upsert speedups
+* Replace and insert ignore speedups
+* Upsert speedup
 * Fast bulk loading
 * MVCC
 * XA
