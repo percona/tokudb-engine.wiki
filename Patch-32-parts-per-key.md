@@ -4,4 +4,4 @@ MySQL 5.5 - 16 key parts per key without the patch, 32 with the patch.
 
 MySQL 5.6, Percona Server 5.6 - 16 key parts per key, no patch made.
 
-MariaDB 5.5, MariaDB 10 - 32 key parts per key without any patches.
+MariaDB 5.5, MariaDB 10 - 32 key parts per key supported without any patches.
