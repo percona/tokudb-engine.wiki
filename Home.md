@@ -19,6 +19,7 @@
 * Foreign keys
 * Full text indexing
 * Geospacial indexing
+* NoSQL access to TokuDB tables with memcached protocol
 
 ## TokuDB Releases
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
