@@ -3,6 +3,27 @@
 * [TokuDB 7.1.7](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.7)
 * [TokuDB 7.1.8](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.8)
 
+## Primary Features
+* Write optimized fractal tree storage
+* Multiple compression algorithms
+* Multiple clustering keys
+* Hot schema change
+* Hot backup
+
+## Other Features
+* Fragmentation
+* Aging
+* Progress tracking
+* Hot table optimization
+* Replace and insert speedups
+* Upsert speedups
+* Fast bulk loading
+
+## Future Features
+* Foreign keys
+* Full text indexing
+* Geospacial indexing
+
 ## Download
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
