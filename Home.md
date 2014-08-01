@@ -6,8 +6,6 @@
 * Hot backup
 
 ## Other Features
-* Fragmentation
-* Aging
 * Progress tracking
 * Hot table optimization
 * Replace and insert speedups
