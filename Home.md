@@ -4,7 +4,7 @@
 * Transactions with MVCC
 * Multiple clustering keys
 * Hot schema change
-* Hot backup
+* [Hot Backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Progress tracking
 * Hot table optimization
 * Replace and insert ignore speedups
