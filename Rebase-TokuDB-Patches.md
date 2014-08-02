@@ -8,7 +8,7 @@ cd mysql-5.5
 git checkout --orphan mysql-5.5.37
 git rm -rf .
 tar xzf ~/mysql-5.5.37.tar.gz
-git add --all
+git add --all --force
 git commit
 ```
 
