@@ -5,9 +5,9 @@ Step 1: Import the new MySQL version into our repository.  For example, we impor
 ```
 git clone git@github.com:Tokutek/mysql-5.5
 cd mysql-5.5
-git checkout --orphan mysql-5.5.37
+git checkout --orphan mysql-5.5.39
 git rm -rf .
-tar xzf ~/mysql-5.5.37.tar.gz
+tar xzf ~/mysql-5.5.39.tar.gz
 git add --all --force
 git commit
 ```
@@ -22,7 +22,7 @@ Step 3: Edit out the commit id's that already occurred.
 
 Step 4: Build a debug environment.
 ```
-make.mysql.debug.env.bash --mysql=mysql-5.5.37
+make.mysql.debug.env.bash --mysql=mysql-5.5.39
 ```
 The build probably will fail because the configuration options in ```hatoku_defines.h``` depend on patches that do not exist yet.  
 
@@ -62,7 +62,7 @@ apply.bash mysql-5.5.37
 echo $?
 ```
 
-One might want to squash some of the commits together (like the DB_TYPE_TOKUDB patches, or the backup patches).
+Sometimes, there are commits that fix bugs in some previous commit.  These related commits should be squashed together.
 
 Step 7: Fixup any merge conflicts or build errors.  ```mv new.commits commits``` and repeat step 6 until all of the commits are applied.
 
