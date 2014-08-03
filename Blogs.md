@@ -1,4 +1,9 @@
 * http://www.tokutek.com/2009/04/tokudb_storage_engine_for_mysql
+* http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
+* http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements
+* http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes
+* http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance
+* http://www.tokutek.com/2009/06/mysql_51_grammar_changes_to_support_clustering_indexes
 * http://www.tokutek.com/2009/08/announcing_tokudb_210
 * http://www.tokutek.com/2009/08/better_primary_keys_a_benefit_to_tokudbs_auto_increment_semantics
 * http://www.tokutek.com/2009/10/announcing_tokudb_220
@@ -25,6 +30,7 @@
 * http://www.tokutek.com/2011/03/tokuteks-chief-scientist-discusses-tokudb-v5-0
 * http://www.tokutek.com/2011/04/tokudb-tames-huge-logfile-processing-workload-for-jawa
 * http://www.tokutek.com/2011/04/tokutek%e2%80%99s-chief-scientist-discusses-tokudb-v5-0-part-2
+* http://www.tokutek.com/2011/05/covering-indexes-how-many-indexes-do-you-need
 * http://www.tokutek.com/2011/06/speeding-up-tpcc-table-loads-by-8x-with-tokudb-v5-0
 * http://www.tokutek.com/2011/09/online-advertiser-intent-media-selects-tokudb-over-innodb-and-nosql-for-big-data-ad-hoc-analysis
 * http://www.tokutek.com/2011/10/tokudb-stats
@@ -67,6 +73,7 @@
 * http://www.tokutek.com/2013/09/tokudb-hot-backup-part-2
 * http://www.tokutek.com/2013/10/announcing-tokudb-v7-1
 * http://www.tokutek.com/2013/10/interactive-debugging-of-transaction-conflicts-with-tokudb
+* http://www.tokutek.com/2013/10/introducing-tokumx-clustering-indexes-for-mongodb
 * http://www.tokutek.com/2014/01/january-28-webinar-get-more-out-of-mysql-with-tokudb
 * http://www.tokutek.com/2014/03/announcing-tokudb-v7-1-5
 * http://www.tokutek.com/2014/03/big-trouble-with-zero-length-character-columns-in-tokudb
