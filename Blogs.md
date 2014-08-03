@@ -1,77 +1,77 @@
-http://www.tokutek.com/2009/04/tokudb_storage_engine_for_mysql
-http://www.tokutek.com/2009/08/announcing_tokudb_210
-http://www.tokutek.com/2009/08/better_primary_keys_a_benefit_to_tokudbs_auto_increment_semantics
-http://www.tokutek.com/2009/10/announcing_tokudb_220
-http://www.tokutek.com/2009/10/tokudb-for-mysql-evaluation-guide
-http://www.tokutek.com/2009/10/tokudb-for-mysql-pricing
-http://www.tokutek.com/2009/11/new-tokudb-2-2-0-feature-more-query-progress-information
-http://www.tokutek.com/2009/12/announcing-tokudb-v3-0-beta-acid-transactions
-http://www.tokutek.com/2009/12/recovery-time-for-tokudb
-http://www.tokutek.com/2010/01/high-insertion-rates-into-a-tokudb-table-with-durable-transactions
-http://www.tokutek.com/2010/02/announcing-general-availability-of-tokudb-v3-0-with-acid-support
-http://www.tokutek.com/2010/03/announcing-tokudb-v3-1
-http://www.tokutek.com/2010/03/the-451-group-reports-on-tokudb-v3-0-for-mysql
-http://www.tokutek.com/2010/04/tokudb-indexes-are-not-in-memory-and-not-hash-tables-either
-http://www.tokutek.com/2010/07/announcing-tokudb-v4-0
-http://www.tokutek.com/2010/08/announcing-tokudb-v4-1
-http://www.tokutek.com/2010/08/announcing-tokudb-v4-1-1
-http://www.tokutek.com/2010/08/loading-air-traffic-control-data-with-tokudb-4-1-1
-http://www.tokutek.com/2010/09/loading-tables-with-tokudb-4-0
-http://www.tokutek.com/2010/09/scenarios-where-tokudbs-loader-is-used
-http://www.tokutek.com/2010/12/announcing-tokudb-for-mariadb
-http://www.tokutek.com/2011/03/announcing-tokudb-v5-0-making-big-data-agile
-http://www.tokutek.com/2011/03/customer-analysts-press-on-tokudb-v5-0
-http://www.tokutek.com/2011/03/overview-presentation-tokudb-v5-0
-http://www.tokutek.com/2011/03/tokuteks-chief-scientist-discusses-tokudb-v5-0
-http://www.tokutek.com/2011/04/tokudb-tames-huge-logfile-processing-workload-for-jawa
-http://www.tokutek.com/2011/04/tokutek%e2%80%99s-chief-scientist-discusses-tokudb-v5-0-part-2
-http://www.tokutek.com/2011/06/speeding-up-tpcc-table-loads-by-8x-with-tokudb-v5-0
-http://www.tokutek.com/2011/09/online-advertiser-intent-media-selects-tokudb-over-innodb-and-nosql-for-big-data-ad-hoc-analysis
-http://www.tokutek.com/2011/10/tokudb-stats
-http://www.tokutek.com/2011/11/scaling-mysql-with-tokudb-webinar-video-and-slides-now-available
-http://www.tokutek.com/2011/11/tokudb-v5-0-6-is-now-available
-http://www.tokutek.com/2011/11/tokudb-v5-2-beta-program
-http://www.tokutek.com/2011/11/webinar-scaling-mysql-with-tokudb
-http://www.tokutek.com/2011/12/limelight-networks-chooses-tokudb-for-new-cloud-storage-service
-http://www.tokutek.com/2012/01/announcing-tokudb-v5-2-improved-multi-client-scaling-and-faster-queries
-http://www.tokutek.com/2012/01/fictionpress-selects-tokudb-for-consistent-performance-and-fast-disaster-recovery
-http://www.tokutek.com/2012/02/evidenzia-upgrades-to-tokudb-v5-2-to-address-storage-growth-and-scale-performance
-http://www.tokutek.com/2012/04/announcing-tokudb-v6-0-less-slave-lag-and-more-compression
-http://www.tokutek.com/2012/04/tokudb-v6-0-download-available
-http://www.tokutek.com/2012/04/tokudb-v6-0-even-better-compression
-http://www.tokutek.com/2012/04/tokudb-v6-0-frequent-checkpoints-with-no-performance-hit
-http://www.tokutek.com/2012/04/tokudb-v6-0-getting-rid-of-slave-lag
-http://www.tokutek.com/2012/05/swri-chooses-tokudb-to-tackle-machine-data-for-an-800m-record-database
-http://www.tokutek.com/2012/05/webinar-tokudb-v6-replication-performance
-http://www.tokutek.com/2012/06/how-to-stop-playing-hop-and-seek-mysql-cluster-and-tokudb
-http://www.tokutek.com/2012/07/announcing-tokudb-v6-1
-http://www.tokutek.com/2012/07/how-to-stop-playing-%e2%80%9chop-and-seek%e2%80%9d-mysql-cluster-and-tokudb-part-2
-http://www.tokutek.com/2012/08/webinar-introduction-to-tokudb
-http://www.tokutek.com/2012/09/announcing-tokudb-v6-5-optimized-for-flash
-http://www.tokutek.com/2012/10/webinar-introduction-to-tokudb-v6-5
-http://www.tokutek.com/2012/11/webinar-best-practices-for-a-successful-tokudb-evaluation
-http://www.tokutek.com/2013/01/announcing-tokudb-v6-6-performance-improvements
-http://www.tokutek.com/2013/01/concurrency-improvements-in-tokudb-v6-6-part-1
-http://www.tokutek.com/2013/01/webinar-introduction-to-tokudb-v6-6
-http://www.tokutek.com/2013/02/concurrency-improvements-in-tokudb-v6-6-part-2
-http://www.tokutek.com/2013/02/fast-updates-with-tokudb
-http://www.tokutek.com/2013/03/tokudb-fast-update-benchmark
-http://www.tokutek.com/2013/04/announcing-tokudb-v7-open-source-and-more
-http://www.tokutek.com/2013/04/may-2nd-webinar-introduction-to-tokudb-v7-community-enterprise-editions
-http://www.tokutek.com/2013/04/opening-week-for-tokudb
-http://www.tokutek.com/2013/04/open-source-tokudb-resources
-http://www.tokutek.com/2013/06/announcing-tokudb-v7-enterprise-edition
-http://www.tokutek.com/2013/08/building-tokumx-and-tokudb-for-production
-http://www.tokutek.com/2013/09/a-tokudb-stall-caused-by-abig-transactions-and-how-it-was-fixed
-http://www.tokutek.com/2013/09/tokudb-hot-backup-part-1
-http://www.tokutek.com/2013/09/tokudb-hot-backup-part-2
-http://www.tokutek.com/2013/10/announcing-tokudb-v7-1
-http://www.tokutek.com/2013/10/interactive-debugging-of-transaction-conflicts-with-tokudb
-http://www.tokutek.com/2014/01/january-28-webinar-get-more-out-of-mysql-with-tokudb
-http://www.tokutek.com/2014/03/announcing-tokudb-v7-1-5
-http://www.tokutek.com/2014/03/big-trouble-with-zero-length-character-columns-in-tokudb
-http://www.tokutek.com/2014/03/lock-escalation-and-big-transactions-in-tokudb-and-tokumx
-http://www.tokutek.com/2014/04/how-tokutek-uses-the-random-query-generator-framework-to-test-tokudb
-http://www.tokutek.com/2014/04/uninitialized-data-in-the-tokudb-recovery-log
-http://www.tokutek.com/2014/04/why-tokudb-does-not-use-the-uint3korr-function
-http://www.tokutek.com/2014/06/best-practices-for-partitioned-collections-and-tables-in-tokudb-and-tokumx
+* http://www.tokutek.com/2009/04/tokudb_storage_engine_for_mysql
+* http://www.tokutek.com/2009/08/announcing_tokudb_210
+* http://www.tokutek.com/2009/08/better_primary_keys_a_benefit_to_tokudbs_auto_increment_semantics
+* http://www.tokutek.com/2009/10/announcing_tokudb_220
+* http://www.tokutek.com/2009/10/tokudb-for-mysql-evaluation-guide
+* http://www.tokutek.com/2009/10/tokudb-for-mysql-pricing
+* http://www.tokutek.com/2009/11/new-tokudb-2-2-0-feature-more-query-progress-information
+* http://www.tokutek.com/2009/12/announcing-tokudb-v3-0-beta-acid-transactions
+* http://www.tokutek.com/2009/12/recovery-time-for-tokudb
+* http://www.tokutek.com/2010/01/high-insertion-rates-into-a-tokudb-table-with-durable-transactions
+* http://www.tokutek.com/2010/02/announcing-general-availability-of-tokudb-v3-0-with-acid-support
+* http://www.tokutek.com/2010/03/announcing-tokudb-v3-1
+* http://www.tokutek.com/2010/03/the-451-group-reports-on-tokudb-v3-0-for-mysql
+* http://www.tokutek.com/2010/04/tokudb-indexes-are-not-in-memory-and-not-hash-tables-either
+* http://www.tokutek.com/2010/07/announcing-tokudb-v4-0
+* http://www.tokutek.com/2010/08/announcing-tokudb-v4-1
+* http://www.tokutek.com/2010/08/announcing-tokudb-v4-1-1
+* http://www.tokutek.com/2010/08/loading-air-traffic-control-data-with-tokudb-4-1-1
+* http://www.tokutek.com/2010/09/loading-tables-with-tokudb-4-0
+* http://www.tokutek.com/2010/09/scenarios-where-tokudbs-loader-is-used
+* http://www.tokutek.com/2010/12/announcing-tokudb-for-mariadb
+* http://www.tokutek.com/2011/03/announcing-tokudb-v5-0-making-big-data-agile
+* http://www.tokutek.com/2011/03/customer-analysts-press-on-tokudb-v5-0
+* http://www.tokutek.com/2011/03/overview-presentation-tokudb-v5-0
+* http://www.tokutek.com/2011/03/tokuteks-chief-scientist-discusses-tokudb-v5-0
+* http://www.tokutek.com/2011/04/tokudb-tames-huge-logfile-processing-workload-for-jawa
+* http://www.tokutek.com/2011/04/tokutek%e2%80%99s-chief-scientist-discusses-tokudb-v5-0-part-2
+* http://www.tokutek.com/2011/06/speeding-up-tpcc-table-loads-by-8x-with-tokudb-v5-0
+* http://www.tokutek.com/2011/09/online-advertiser-intent-media-selects-tokudb-over-innodb-and-nosql-for-big-data-ad-hoc-analysis
+* http://www.tokutek.com/2011/10/tokudb-stats
+* http://www.tokutek.com/2011/11/scaling-mysql-with-tokudb-webinar-video-and-slides-now-available
+* http://www.tokutek.com/2011/11/tokudb-v5-0-6-is-now-available
+* http://www.tokutek.com/2011/11/tokudb-v5-2-beta-program
+* http://www.tokutek.com/2011/11/webinar-scaling-mysql-with-tokudb
+* http://www.tokutek.com/2011/12/limelight-networks-chooses-tokudb-for-new-cloud-storage-service
+* http://www.tokutek.com/2012/01/announcing-tokudb-v5-2-improved-multi-client-scaling-and-faster-queries
+* http://www.tokutek.com/2012/01/fictionpress-selects-tokudb-for-consistent-performance-and-fast-disaster-recovery
+* http://www.tokutek.com/2012/02/evidenzia-upgrades-to-tokudb-v5-2-to-address-storage-growth-and-scale-performance
+* http://www.tokutek.com/2012/04/announcing-tokudb-v6-0-less-slave-lag-and-more-compression
+* http://www.tokutek.com/2012/04/tokudb-v6-0-download-available
+* http://www.tokutek.com/2012/04/tokudb-v6-0-even-better-compression
+* http://www.tokutek.com/2012/04/tokudb-v6-0-frequent-checkpoints-with-no-performance-hit
+* http://www.tokutek.com/2012/04/tokudb-v6-0-getting-rid-of-slave-lag
+* http://www.tokutek.com/2012/05/swri-chooses-tokudb-to-tackle-machine-data-for-an-800m-record-database
+* http://www.tokutek.com/2012/05/webinar-tokudb-v6-replication-performance
+* http://www.tokutek.com/2012/06/how-to-stop-playing-hop-and-seek-mysql-cluster-and-tokudb
+* http://www.tokutek.com/2012/07/announcing-tokudb-v6-1
+* http://www.tokutek.com/2012/07/how-to-stop-playing-%e2%80%9chop-and-seek%e2%80%9d-mysql-cluster-and-tokudb-part-2
+* http://www.tokutek.com/2012/08/webinar-introduction-to-tokudb
+* http://www.tokutek.com/2012/09/announcing-tokudb-v6-5-optimized-for-flash
+* http://www.tokutek.com/2012/10/webinar-introduction-to-tokudb-v6-5
+* http://www.tokutek.com/2012/11/webinar-best-practices-for-a-successful-tokudb-evaluation
+* http://www.tokutek.com/2013/01/announcing-tokudb-v6-6-performance-improvements
+* http://www.tokutek.com/2013/01/concurrency-improvements-in-tokudb-v6-6-part-1
+* http://www.tokutek.com/2013/01/webinar-introduction-to-tokudb-v6-6
+* http://www.tokutek.com/2013/02/concurrency-improvements-in-tokudb-v6-6-part-2
+* http://www.tokutek.com/2013/02/fast-updates-with-tokudb
+* http://www.tokutek.com/2013/03/tokudb-fast-update-benchmark
+* http://www.tokutek.com/2013/04/announcing-tokudb-v7-open-source-and-more
+* http://www.tokutek.com/2013/04/may-2nd-webinar-introduction-to-tokudb-v7-community-enterprise-editions
+* http://www.tokutek.com/2013/04/opening-week-for-tokudb
+* http://www.tokutek.com/2013/04/open-source-tokudb-resources
+* http://www.tokutek.com/2013/06/announcing-tokudb-v7-enterprise-edition
+* http://www.tokutek.com/2013/08/building-tokumx-and-tokudb-for-production
+* http://www.tokutek.com/2013/09/a-tokudb-stall-caused-by-abig-transactions-and-how-it-was-fixed
+* http://www.tokutek.com/2013/09/tokudb-hot-backup-part-1
+* http://www.tokutek.com/2013/09/tokudb-hot-backup-part-2
+* http://www.tokutek.com/2013/10/announcing-tokudb-v7-1
+* http://www.tokutek.com/2013/10/interactive-debugging-of-transaction-conflicts-with-tokudb
+* http://www.tokutek.com/2014/01/january-28-webinar-get-more-out-of-mysql-with-tokudb
+* http://www.tokutek.com/2014/03/announcing-tokudb-v7-1-5
+* http://www.tokutek.com/2014/03/big-trouble-with-zero-length-character-columns-in-tokudb
+* http://www.tokutek.com/2014/03/lock-escalation-and-big-transactions-in-tokudb-and-tokumx
+* http://www.tokutek.com/2014/04/how-tokutek-uses-the-random-query-generator-framework-to-test-tokudb
+* http://www.tokutek.com/2014/04/uninitialized-data-in-the-tokudb-recovery-log
+* http://www.tokutek.com/2014/04/why-tokudb-does-not-use-the-uint3korr-function
+* http://www.tokutek.com/2014/06/best-practices-for-partitioned-collections-and-tables-in-tokudb-and-tokumx
