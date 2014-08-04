@@ -39,15 +39,15 @@ mysql> show create table t;
 ```
 
 ## Percona Server's user interface to clustering indexes
-The clustering key user interface in Percona Server has the same grammar as Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. 
+The clustering key user interface in Percona Server has the same grammar as Tokutek's so the user interface is the same as Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. In fact the examples in the previous section were captured on Percona Server 5.6.
 
-Percona Server will not create an InnoDB table with a secondary clustering index.  Works for TokuDB.
+Percona Server will not create an InnoDB table with a secondary clustering index.
 ```
 mysql> create table t (x int, y int, z int, clustering key(x)) engine=innodb;
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
-Percona Server will not add a secondary clustering index for InnoDB.  Works for TokuDB.
+Percona Server will not add a secondary clustering index for InnoDB.
 ```
 mysql> create table t (x int, y int, z int, key(x)) engine=innodb;
 Query OK, 0 rows affected (0.13 sec)
