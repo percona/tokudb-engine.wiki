@@ -52,11 +52,13 @@ select * from information_schema.tokudb_lock_waits;
 
 The 'tokudb_lock_timeout_debug' session variable controls how lock timeouts and lock deadlocks seen by the database client are reported.
 
-When 0, no lock timeouts or lock deadlocks are reported.
+When 'tokudb_lock_timeout_debug=0', no lock timeouts or lock deadlocks are reported.
 
-When bit 0 is set, a JSON document that describes the lock conflict is stored in the 'tokudb_last_lock_timeout' session variable.
+When 'tokudb_lock_timeout_debug=1' (or bit 0 is set), a JSON document that describes the lock conflict is stored in the 'tokudb_last_lock_timeout' session variable.
 
-When bit 1 is set, a JSON document that describes the lock conflict is printed to the MySQL error log.
+When 'tokudb_lock_timeout_debug=2' (or bit 1 is set), a JSON document that describes the lock conflict is printed to the MySQL error log.
+
+When 'tokudb_lock_timoue_debug=3', the 'tokudb_last_lock_timeout' variable is updated and the lock timeout is printed to the MySQL error log.
 
 ## The 'tokudb_last_lock_timeout' session variable
 
