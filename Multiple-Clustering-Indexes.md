@@ -88,4 +88,42 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
+```
+MariaDB [test]> create index z on t(z) clustering=y;
+ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
+```
+
+```
+MariaDB [test]> create index z on t(z) clustering=1;
+
+MariaDB [test]> show create table t;
+| t     | CREATE TABLE `t` (
+  `x` int(11) DEFAULT NULL,
+  `y` int(11) DEFAULT NULL,
+  `z` int(11) DEFAULT NULL,
+  KEY `x` (`x`),
+  KEY `y` (`y`) `clustering`=yes,
+  KEY `z` (`z`) `clustering`=1
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
+```
+
+```
+MariaDB [test]> create index z on t(z) clustering=y;
+ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
+```
+
+```
+MariaDB [test]> create index z on t(z) clustering=no;
+
+MariaDB [test]> show create table t;
+| t     | CREATE TABLE `t` (
+  `x` int(11) DEFAULT NULL,
+  `y` int(11) DEFAULT NULL,
+  `z` int(11) DEFAULT NULL,
+  KEY `x` (`x`),
+  KEY `y` (`y`) `clustering`=yes,
+  KEY `z` (`z`) `clustering`=no
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
+```
+
 ## Portability
