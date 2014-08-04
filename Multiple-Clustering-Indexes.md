@@ -1,22 +1,13 @@
 ## Introduction
-Covering indexes can result in orders of magnitude performance improvements for queries.
-http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements/
+Covering indexes can result in orders of magnitude performance improvements for queries. [Bradley's presentation](http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements/) describes what a covering key is, how it can effect performance, and why it works.  However, the definition of covering indexes can get cumbersome since MySQL limits the number of columns in a key to 16 (32 on MariaDB).  Tokutek introduced multiple clustering indexes into MySQL to address these problems.
 
-However, the definition of complex covering indexes can get cumbersome.  
-In addition, MySQL limits the number of columns in a key to 16 (32 on MariaDB).
-Tokutek introduced multiple clustering indexes into MySQL to address these problems.
 http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes
 http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
 
-TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. 
-Multiple clustering indexes are supported on all of these platforms.
-However, the user interface to multiple clustering indexes is slightly different.
-We describe the differences here.
+TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. Multiple clustering indexes are supported on all of these platforms.  However, the user interface to multiple clustering indexes is slightly different.  We describe the differences here.
 
 ## Tokutek's user interface for clustering indexes
-Tokutek added the clustering attribute to the key definition and extended the MySQL and MariaDB
-grammar to use it.  We also tweaked the query optimizer to understand that clustering indexes cover
-all of the columns defined in the table.
+Tokutek added the clustering attribute to the key definition and extended the MySQL and MariaDB grammar to use it.  We also tweaked the query optimizer to understand that clustering indexes cover all of the columns defined in the table.
 
 One can create a TokuDB table with a secondary clustering index.
 ```
@@ -48,10 +39,7 @@ mysql> show create table t;
 ```
 
 ## Percona Server's user interface to clustering indexes
-The clustering key user interface in Percona Server has the same grammar as
-Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be
-created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation
-silently ignores the clustering keywords for InnoDB. 
+The clustering key user interface in Percona Server has the same grammar as Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. 
 
 Percona Server will not create an InnoDB table with a secondary clustering index.  Works for TokuDB.
 ```
