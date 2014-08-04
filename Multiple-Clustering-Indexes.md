@@ -9,7 +9,7 @@ TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. M
 ## Tokutek's user interface for clustering indexes
 Tokutek added the clustering attribute to the key definition and extended the MySQL and MariaDB grammar to use it.  We also tweaked the query optimizer to understand that clustering indexes cover all of the columns defined in the table.
 
-One can create a TokuDB table with a secondary clustering index.
+Create a TokuDB table with a secondary clustering index.
 ```
 mysql> create table t (x int, y int, z int, key(x), clustering key(y));
 
@@ -23,7 +23,7 @@ mysql> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 |
 ```
 
-One can add a clustering index to an existing TokuDB table.
+Add a clustering index to an existing TokuDB table.
 ```
 mysql> create clustering index z on t(z);
 
@@ -59,10 +59,12 @@ ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create op
 ## MariaDB's user interface to clustering indexes
 When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
+Create a TokuDB table with a clustering index on ```y```.
 ```
 MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
 ```
 
+Note that the clustering attribute is stored for the index on ```y```.
 ```
 MariaDB [test]> show create table t;
 | t     | CREATE TABLE `t` (
@@ -74,6 +76,7 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
+Add a clustering index on ```z```.
 ```
 MariaDB [test]> create index z on t(z) clustering=yes;
 
@@ -88,11 +91,13 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
+Interesting, ```y``` does not work
 ```
 MariaDB [test]> create index z on t(z) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
 ```
 
+but ```1``` does.
 ```
 MariaDB [test]> create index z on t(z) clustering=1;
 
@@ -107,11 +112,7 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-```
-MariaDB [test]> create index z on t(z) clustering=y;
-ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
-```
-
+In addition, MariaDB always stores the clustering attribute if it is included when the table is defined or altered.
 ```
 MariaDB [test]> create index z on t(z) clustering=no;
 
