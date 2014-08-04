@@ -47,7 +47,7 @@ mysql> create table t (x int, y int, z int, clustering key(x)) engine=innodb;
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
-Percona Server will not add a secondary clustering index for InnoDB.
+Percona Server will not add a secondary clustering index to an InnoDB table because InnoDB does not support it.
 ```
 mysql> create table t (x int, y int, z int, key(x)) engine=innodb;
 Query OK, 0 rows affected (0.13 sec)
