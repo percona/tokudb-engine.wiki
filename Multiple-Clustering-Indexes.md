@@ -14,13 +14,13 @@ Create a TokuDB table with a secondary clustering index.
 mysql> create table t (x int, y int, z int, key(x), clustering key(y));
 
 mysql> show create table t;
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
   KEY `x` (`x`),
   CLUSTERING KEY `y` (`y`)
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 |
+) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
 Add a clustering index to an existing TokuDB table.
@@ -28,14 +28,14 @@ Add a clustering index to an existing TokuDB table.
 mysql> create clustering index z on t(z);
 
 mysql> show create table t;
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
   KEY `x` (`x`),
   CLUSTERING KEY `y` (`y`),
   CLUSTERING KEY `z` (`z`)
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 |
+) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
 ## Percona Server's user interface for clustering indexes
@@ -67,7 +67,7 @@ MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=y
 Note that the clustering attribute is stored for the index on 'y'.
 ```
 MariaDB [test]> show create table t;
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
@@ -81,7 +81,7 @@ Add a clustering index on 'z'.
 MariaDB [test]> create index z on t(z) clustering=yes;
 
 MariaDB [test]> show create table t;                                                                                                                                                                                                                              
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
@@ -102,7 +102,7 @@ and '1' works.
 MariaDB [test]> create index z on t(z) clustering=1;
 
 MariaDB [test]> show create table t;
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
@@ -117,7 +117,7 @@ In addition, MariaDB always stores the clustering attribute if it is included wh
 MariaDB [test]> create index z on t(z) clustering=no;
 
 MariaDB [test]> show create table t;
-| t     | CREATE TABLE `t` (
+CREATE TABLE `t` (
   `x` int(11) DEFAULT NULL,
   `y` int(11) DEFAULT NULL,
   `z` int(11) DEFAULT NULL,
