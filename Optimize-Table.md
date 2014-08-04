@@ -18,8 +18,6 @@ While optimize table is running, it periodically updates the process info with i
 ## Blog
 [Hot Table Optimization](http://www.tokutek.com/2012/06/hot-table-optimization-with-mysql/)
 
-MySQL 5.5 closes the table when optimize table completes, and this causes the TokuDB cache to be flushed.
-
 Table optimization is a necessary evil; tables sometimes need to be optimized to reclaim space or to improve query performance.  Unfortunately, MySQL blocks writes to a table while it is being optimized.  Because optimization time is proportional to the table size, writes can be blocked for a long time.  Fractal Tree indexes support online optimization; however, the MySQL metadata lock gets in the way of writing while optimizing.  We will describe a simple patch to MySQL that enables online optimization of TokuDB tables.
 
 Why do tables need to be optimized?  Here are some reasons.
