@@ -1,7 +1,7 @@
 ## Introduction
 Covering indexes can result in orders of magnitude performance improvements for queries. [Bradley's presentation](http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements/) describes what a covering key is, how it can effect performance, and why it works.  However, the definition of covering indexes can get cumbersome since MySQL limits the number of columns in a key to 16 (32 on MariaDB).  
 
-Tokutek introduced multiple clustering indexes into MySQL to address these problems.  Zardosht describes the [multiple clusting indexes](http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes) feature and
+Tokutek introduced multiple clustering indexes into MySQL to address these problems.  Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes) feature and
 [how clustering indexes differ from covering indexes](http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes).
 
 TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. Multiple clustering indexes are supported on all of these platforms.  However, the user interface to multiple clustering indexes is slightly different.  We describe the differences here.
@@ -56,8 +56,8 @@ mysql> create clustering index z on t(z);
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
-## MariaDB's user interface to clustering keys
-When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering keys in MariaDB's port of TokuDB is different than Tokutek's.
+## MariaDB's user interface to clustering indexes
+When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
 ```
 MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
