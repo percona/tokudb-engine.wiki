@@ -38,7 +38,7 @@ mysql> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 |
 ```
 
-## Percona Server's user interface to clustering indexes
+## Percona Server's user interface for clustering indexes
 The clustering key user interface in Percona Server has the same grammar as Tokutek's so the user interface is the same as Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. In fact the examples in the previous section were captured on Percona Server 5.6.
 
 Percona Server will not create an InnoDB table with a secondary clustering index.
@@ -56,7 +56,7 @@ mysql> create clustering index z on t(z);
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
-## MariaDB's user interface to clustering indexes
+## MariaDB's user interface for clustering indexes
 When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
 Create a TokuDB table with a clustering index on 'y'.
