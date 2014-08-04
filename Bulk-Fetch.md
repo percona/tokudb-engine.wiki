@@ -48,7 +48,8 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 * See insert select.
 
 ## Insert select on duplicate key update
-* TODO Can bulk fetch be used?
+* Bulk fetch can be used here because
+  * the duplicate key update can only update the target table.
 
 ## Replace select on duplicate key update
 * See insert select on duplicate key update.
@@ -57,6 +58,8 @@ Bulk fetch should be used for index and range scans on simple tables as well as 
 * Like ```delete from t where ...```
 * Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
 * TODO Can bulk fetch be used?
+
+## Multiple table delete
 
 ## Update
 * Like ```update t set ... where ...```
