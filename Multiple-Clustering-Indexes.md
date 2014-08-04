@@ -57,10 +57,21 @@ ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create op
 ```
 
 ## MariaDB's user interface to clustering keys
-When MariaDB ported TokuDB, they decided to not extended the grammar to support the clustering attribute, but
-rather to have TokUDB define a clustering table option.
-https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/
-As a consequence, the user interface for clustering keys in MariaDB's port of TokuDB is different than
-Tokutek's. 
+When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering keys in MariaDB's port of TokuDB is different than Tokutek's.
+
+```
+MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
+```
+
+```
+MariaDB [test]> show create table t;
+| t     | CREATE TABLE `t` (
+  `x` int(11) DEFAULT NULL,
+  `y` int(11) DEFAULT NULL,
+  `z` int(11) DEFAULT NULL,
+  KEY `x` (`x`),
+  KEY `y` (`y`) `clustering`=yes
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
+```
 
 ## Portability
