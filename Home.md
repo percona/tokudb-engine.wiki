@@ -2,7 +2,7 @@
 * Write optimized fractal tree storage
 * Multiple compression algorithms
 * Transactions with MVCC
-* Multiple clustering keys
+* [Multiple Clustering Indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
 * Hot schema change
 * [Hot Backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Progress tracking
