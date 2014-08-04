@@ -35,6 +35,7 @@
 * http://www.tokutek.com/2011/04/tokutek%e2%80%99s-chief-scientist-discusses-tokudb-v5-0-part-2
 * http://www.tokutek.com/2011/05/covering-indexes-how-many-indexes-do-you-need
 * http://www.tokutek.com/2011/06/speeding-up-tpcc-table-loads-by-8x-with-tokudb-v5-0
+* http://www.tokutek.com/2011/09/compression-benchmarking-size-vs-speed-i-want-both
 * http://www.tokutek.com/2011/09/online-advertiser-intent-media-selects-tokudb-over-innodb-and-nosql-for-big-data-ad-hoc-analysis
 * http://www.tokutek.com/2011/10/tokudb-stats
 * http://www.tokutek.com/2011/11/scaling-mysql-with-tokudb-webinar-video-and-slides-now-available
@@ -57,6 +58,7 @@
 * http://www.tokutek.com/2012/06/how-to-stop-playing-hop-and-seek-mysql-cluster-and-tokudb
 * http://www.tokutek.com/2012/07/announcing-tokudb-v6-1
 * http://www.tokutek.com/2012/07/how-to-stop-playing-%e2%80%9chop-and-seek%e2%80%9d-mysql-cluster-and-tokudb-part-2
+* http://www.tokutek.com/2012/08/real-world-compression
 * http://www.tokutek.com/2012/08/webinar-introduction-to-tokudb
 * http://www.tokutek.com/2012/09/announcing-tokudb-v6-5-optimized-for-flash
 * http://www.tokutek.com/2012/10/webinar-introduction-to-tokudb-v6-5
