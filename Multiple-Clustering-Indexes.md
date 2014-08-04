@@ -91,13 +91,13 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-Interesting, 'y' does not work
+In what I consider a quick of the implementation, 'yes' works, but 'y' does not work
 ```
 MariaDB [test]> create index z on t(z) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
 ```
 
-but '1' does.
+and '1' works.
 ```
 MariaDB [test]> create index z on t(z) clustering=1;
 
