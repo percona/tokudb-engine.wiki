@@ -59,12 +59,12 @@ ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create op
 ## MariaDB's user interface to clustering indexes
 When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering table option using [an clustering index attribute](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/).  Index attributes is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
-Create a TokuDB table with a clustering index on ```y```.
+Create a TokuDB table with a clustering index on 'y'.
 ```
 MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
 ```
 
-Note that the clustering attribute is stored for the index on ```y```.
+Note that the clustering attribute is stored for the index on 'y'.
 ```
 MariaDB [test]> show create table t;
 | t     | CREATE TABLE `t` (
@@ -76,7 +76,7 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-Add a clustering index on ```z```.
+Add a clustering index on 'z'.
 ```
 MariaDB [test]> create index z on t(z) clustering=yes;
 
@@ -91,13 +91,13 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-Interesting, ```y``` does not work
+Interesting, 'y' does not work
 ```
 MariaDB [test]> create index z on t(z) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
 ```
 
-but ```1``` does.
+but '1' does.
 ```
 MariaDB [test]> create index z on t(z) clustering=1;
 
