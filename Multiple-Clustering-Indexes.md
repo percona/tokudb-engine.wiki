@@ -127,4 +127,5 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-## Portability
+## Portability issues
+The meta-data to store Tokutek's implementation of multiple clustering indexes and Maria's implementation is different.  This makes portability between the two systems problematic without a conversion tool. I like Maria's implementation of index and table options as it allows the storage engine to define new capabilities with hacks to the common MySQL or MariaDB code.  It would be nice if MySQL would also support this feature.
