@@ -1,10 +1,10 @@
 ## Features
 * Write optimized fractal tree storage
-* Multiple compression algorithms
+* Compression
 * Transactions with MVCC
-* [Multiple Clustering Indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
+* [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
 * Hot schema change
-* [Hot Backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
+* [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Progress tracking
 * Hot table optimization
 * Replace and insert ignore speedups
