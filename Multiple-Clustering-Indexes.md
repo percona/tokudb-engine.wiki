@@ -74,4 +74,18 @@ MariaDB [test]> show create table t;
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
+```
+MariaDB [test]> create index z on t(z) clustering=yes;
+
+MariaDB [test]> show create table t;                                                                                                                                                                                                                              
+| t     | CREATE TABLE `t` (
+  `x` int(11) DEFAULT NULL,
+  `y` int(11) DEFAULT NULL,
+  `z` int(11) DEFAULT NULL,
+  KEY `x` (`x`),
+  KEY `y` (`y`) `clustering`=yes,
+  KEY `z` (`z`) `clustering`=yes
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
+```
+
 ## Portability
