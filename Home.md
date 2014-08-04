@@ -11,6 +11,7 @@
 * Upsert speedup
 * Fast bulk loader
 * XA
+* [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 
 ## Future Features
 * Foreign keys
