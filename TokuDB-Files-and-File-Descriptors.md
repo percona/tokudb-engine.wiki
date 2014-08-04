@@ -24,9 +24,13 @@ Each secondary key is stored in its 'key' fractal tree.
 
 The current TokuDB software stores each fractal tree in its own file.  One can imagine storing multiple fractal trees in the same file, or storing a single fractal tree in multiple files.  We might do something more complicated than storing a single fractal tree in a single file someday, but for today's discussion, there is one file for each fractal tree.
 
+For a table with a primary key and no other secondary keys, 2 file descriptors are used when the table is opened.  For a table with 'F' keys including the primary key, 'F+1' file descriptors are used when the table is opened; 'F 'file descriptors for the key fractal tree files including the primary key and 1 file descriptor for the status fractal tree.
+
 When MySQL opens a table, all of the fractal tree files that store the fractal trees for the table plus the status fractal tree file are opened.  All of the MySQL clients that open the same table share these open file descriptors. 
 
-For a table with a primary key and no other secondary keys, 2 file descriptors are used when the table is opened.  For a table with 'F' keys including the primary key, 'F+1' file descriptors are used when the table is opened; 'F 'file descriptors for the key fractal tree files including the primary key and 1 file descriptor for the status fractal tree.
+When the last MySQL client closes a table, TokuDB closes the fractal tree files for that table.
+
+When MySQL reaches the limit of the number of open tables, it picks one to close.
 
 ## Partitioned TokuDB Tables
 A partitioned TokuDB table consists of a TokuDB table for each partition.  If there are 'P' partitions, then 'P' times 'F+1' files are needed to store the partition.  Since MySQL opens all of the partitions when the table is opened, 'P' times 'F+1' file descriptors are used.  
