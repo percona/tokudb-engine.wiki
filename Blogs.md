@@ -26,8 +26,11 @@
 * http://www.tokutek.com/2010/12/announcing-tokudb-for-mariadb
 * http://www.tokutek.com/2011/03/announcing-tokudb-v5-0-making-big-data-agile
 * http://www.tokutek.com/2011/03/customer-analysts-press-on-tokudb-v5-0
+* http://www.tokutek.com/2011/03/hot-column-addition-and-deletion-part-i-performance
+* http://www.tokutek.com/2011/04/hot-column-addition-and-deletion-part-ii-how-it-works
 * http://www.tokutek.com/2011/03/overview-presentation-tokudb-v5-0
 * http://www.tokutek.com/2011/03/tokuteks-chief-scientist-discusses-tokudb-v5-0
+* http://www.tokutek.com/2011/04/hot-indexing-part-i-new-feature
 * http://www.tokutek.com/2011/04/tokudb-tames-huge-logfile-processing-workload-for-jawa
 * http://www.tokutek.com/2011/04/tokutek%e2%80%99s-chief-scientist-discusses-tokudb-v5-0-part-2
 * http://www.tokutek.com/2011/05/covering-indexes-how-many-indexes-do-you-need
@@ -49,6 +52,8 @@
 * http://www.tokutek.com/2012/04/tokudb-v6-0-getting-rid-of-slave-lag
 * http://www.tokutek.com/2012/05/swri-chooses-tokudb-to-tackle-machine-data-for-an-800m-record-database
 * http://www.tokutek.com/2012/05/webinar-tokudb-v6-replication-performance
+* http://www.tokutek.com/2012/06/addressing-hot-schema-changes-in-mysql
+* http://www.tokutek.com/2012/06/hot-table-optimization-with-mysql
 * http://www.tokutek.com/2012/06/how-to-stop-playing-hop-and-seek-mysql-cluster-and-tokudb
 * http://www.tokutek.com/2012/07/announcing-tokudb-v6-1
 * http://www.tokutek.com/2012/07/how-to-stop-playing-%e2%80%9chop-and-seek%e2%80%9d-mysql-cluster-and-tokudb-part-2
@@ -82,3 +87,5 @@
 * http://www.tokutek.com/2014/04/uninitialized-data-in-the-tokudb-recovery-log
 * http://www.tokutek.com/2014/04/why-tokudb-does-not-use-the-uint3korr-function
 * http://www.tokutek.com/2014/06/best-practices-for-partitioned-collections-and-tables-in-tokudb-and-tokumx
+
+
