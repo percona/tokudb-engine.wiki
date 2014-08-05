@@ -9,7 +9,7 @@ TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. M
 ## Tokutek's user interface for clustering indexes
 Tokutek added the clustering attribute to the key definition and [extended the MySQL grammar](http://www.tokutek.com/2009/06/mysql_51_grammar_changes_to_support_clustering_indexes/) to use it.  We also tweaked the query optimizer to understand that clustering indexes cover all of the columns defined in the table.
 
-Create a TokuDB table with a secondary clustering index.
+Here is how a TokuDB table is created with a secondary clustering index.
 ```
 mysql> create table t (x int, y int, z int, key(x), clustering key(y));
 
@@ -23,7 +23,7 @@ CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
-Add a clustering index to an existing TokuDB table.
+Here is how a clustering index is added to an existing TokuDB table.
 ```
 mysql> create clustering index z on t(z);
 
@@ -59,12 +59,12 @@ ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create op
 ## MariaDB's user interface for clustering indexes
 When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering index attribute. [Index attributes](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/) is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
-Create a TokuDB table with a clustering index on 'y'.
+Here is how a TokuDB table is created with a clustering index on 'y'.
 ```
 MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
 ```
 
-Note that the clustering attribute is stored for the index on 'y'.
+Note that the clustering attribute for the index on 'y'.
 ```
 MariaDB [test]> show create table t;
 CREATE TABLE `t` (
@@ -76,7 +76,7 @@ CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-Add a clustering index on 'z'.
+Here is how a clustering index on 'z' is added to an existing table.
 ```
 MariaDB [test]> create index z on t(z) clustering=yes;
 
