@@ -39,7 +39,7 @@ CREATE TABLE `t` (
 ```
 
 ## Percona Server's user interface for clustering indexes
-The clustering key user interface in Percona Server has the same grammar as Tokutek's so the user interface is the same as Tokutek's.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. In fact the examples in the previous section were captured on Percona Server 5.6.
+The clustering key user interface in Percona Server has the same grammar as Tokutek's so the user interface is the same.  However, Percona decided to not allow secondary clustering indexes to be created on InnoDB, which does not support them yet.  In contrast, Tokutek's implementation silently ignores the clustering keywords for InnoDB. In fact the examples in the previous section were captured on Percona Server 5.6.
 
 Percona Server will not create an InnoDB table with a secondary clustering index.
 ```
@@ -91,7 +91,7 @@ CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-In what I consider a quick of the implementation, 'yes' works, but 'y' does not work
+In what I consider a quirk of the implementation, 'yes' works, but 'y' does not work
 ```
 MariaDB [test]> create index z on t(z) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
