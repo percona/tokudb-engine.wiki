@@ -7,7 +7,7 @@ Tokutek introduced multiple clustering indexes into MySQL to address these probl
 TokuDB now runs in MySQL 5.5, MariaDB 5.5, Percona Server 5.6, and MariaDB 10. Multiple clustering indexes are supported on all of these platforms.  However, the user interface for clustering indexes is slightly different.  We describe the differences here.
 
 ## Tokutek's user interface for clustering indexes
-Tokutek added the clustering attribute to the key definition and [extended the MySQL and MariaDB grammar](http://www.tokutek.com/2009/06/mysql_51_grammar_changes_to_support_clustering_indexes/) to use it.  We also tweaked the query optimizer to understand that clustering indexes cover all of the columns defined in the table.
+Tokutek added the clustering attribute to the key definition and [extended the MySQL grammar](http://www.tokutek.com/2009/06/mysql_51_grammar_changes_to_support_clustering_indexes/) to use it.  We also tweaked the query optimizer to understand that clustering indexes cover all of the columns defined in the table.
 
 Create a TokuDB table with a secondary clustering index.
 ```
@@ -128,4 +128,4 @@ CREATE TABLE `t` (
 ```
 
 ## Portability issues
-The meta-data to store Tokutek's implementation of multiple clustering indexes and Maria's implementation is different.  This makes portability between the two systems problematic without a conversion tool. I like Maria's implementation of index and table options as it allows the storage engine to define new capabilities with hacks to the common MySQL or MariaDB code.  It would be nice if MySQL would also support this feature.
+The meta-data to store Tokutek's implementation of multiple clustering indexes and Maria's implementation is different.  This makes portability between the two systems problematic without a conversion tool. I like Maria's implementation of index and table options as it allows the storage engine to define new capabilities without hacks to the common MySQL or MariaDB code.  It would be nice if MySQL would also support this feature.
