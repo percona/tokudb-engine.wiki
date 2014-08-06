@@ -73,7 +73,8 @@ CREATE TABLE `t` (
   `c` int(11) DEFAULT NULL,
   KEY `a` (`a`),
   KEY `b` (`b`) `clustering`=yes
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
+) ENGINE=TokuDB DEFAULT CHARSET=latin1 `
+The parser accepts 'clustering=yes|no|1|0', but does not accept 'clustering=y|n|true|false'.compression`='tokudb_zlib'
 ```
 
 Here is how a clustering index on 'c' is added to an existing table.
@@ -91,40 +92,10 @@ CREATE TABLE `t` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-In what I consider a quirk of the implementation, 'yes' works, but 'y' does not work
+The parser accepts 'clustering=yes|no|1|0', but does not accept 'clustering=y|n|true|false'.
 ```
 MariaDB [test]> create index c on t(c) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
-```
-
-and '1' works.
-```
-MariaDB [test]> create index c on t(c) clustering=1;
-
-MariaDB [test]> show create table t;
-CREATE TABLE `t` (
-  `a` int(11) DEFAULT NULL,
-  `b` int(11) DEFAULT NULL,
-  `c` int(11) DEFAULT NULL,
-  KEY `a` (`a`),
-  KEY `b` (`b`) `clustering`=yes,
-  KEY `c` (`c`) `clustering`=1
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
-```
-
-In addition, MariaDB always stores the clustering attribute if it is included when the table is defined or altered.
-```
-MariaDB [test]> create index c on t(c) clustering=no;
-
-MariaDB [test]> show create table t;
-CREATE TABLE `t` (
-  `a` int(11) DEFAULT NULL,
-  `b` int(11) DEFAULT NULL,
-  `c` int(11) DEFAULT NULL,
-  KEY `a` (`a`),
-  KEY `b` (`b`) `clustering`=yes,
-  KEY `c` (`c`) `clustering`=no
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
 ## Portability issues
