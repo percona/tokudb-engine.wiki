@@ -73,8 +73,7 @@ CREATE TABLE `t` (
   `c` int(11) DEFAULT NULL,
   KEY `a` (`a`),
   KEY `b` (`b`) `clustering`=yes
-) ENGINE=TokuDB DEFAULT CHARSET=latin1 `
-The parser accepts 'clustering=yes|no|1|0', but does not accept 'clustering=y|n|true|false'.compression`='tokudb_zlib'
+) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
 Here is how a clustering index on 'c' is added to an existing table.
