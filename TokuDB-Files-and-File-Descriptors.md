@@ -30,7 +30,7 @@ When MySQL opens a table, all of the fractal tree files that store the fractal t
 
 When the last MySQL client closes a table, TokuDB closes the fractal tree files for that table.
 
-When MySQL reaches the limit of the number of open tables, it picks one to close.
+When [MySQL reaches it limit on the number of open tables](http://dev.mysql.com/doc/refman/5.6/en/table-cache.html), it picks one to close.
 
 ## Partitioned TokuDB Tables
 A partitioned TokuDB table consists of a TokuDB table for each partition.  If there are 'P' partitions, then 'P' times 'F+1' files are needed to store the partition.  Since MySQL opens all of the partitions when the table is opened, 'P' times 'F+1' file descriptors are used.  
