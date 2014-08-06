@@ -11,30 +11,30 @@ Tokutek added the clustering attribute to the key definition and [extended the M
 
 Here is how a TokuDB table is created with a secondary clustering index.
 ```
-mysql> create table t (x int, y int, z int, key(x), clustering key(y));
+mysql> create table t (a int, b int, c int, key(a), clustering key(b)) engine=tokudb;
 
 mysql> show create table t;
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  CLUSTERING KEY `y` (`y`)
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  CLUSTERING KEY `b` (`b`)
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
 Here is how a clustering index is added to an existing TokuDB table.
 ```
-mysql> create clustering index z on t(z);
+mysql> create clustering index 'c' on t(c);
 
 mysql> show create table t;
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  CLUSTERING KEY `y` (`y`),
-  CLUSTERING KEY `z` (`z`)
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  CLUSTERING KEY `b` (`b`),
+  CLUSTERING KEY `c` (`c`)
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1
 ```
 
@@ -43,87 +43,87 @@ The clustering key user interface in Percona Server has the same grammar as Toku
 
 Percona Server will not create an InnoDB table with a secondary clustering index.
 ```
-mysql> create table t (x int, y int, z int, clustering key(x)) engine=innodb;
+mysql> create table t (a int, b int, c int, key(a), clustering key(b)) engine=innodb;
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
 Percona Server will not add a secondary clustering index to an InnoDB table because InnoDB does not support it.
 ```
-mysql> create table t (x int, y int, z int, key(x)) engine=innodb;
+mysql> create table t (a int, b int, c int, key(a)) engine=innodb;
 Query OK, 0 rows affected (0.13 sec)
 
-mysql> create clustering index z on t(z);
+mysql> create clustering index b on t(b);
 ERROR 1478 (HY000): Table storage engine 'InnoDB' does not support the create option 'CLUSTERING'
 ```
 
 ## MariaDB's user interface for clustering indexes
 When the MariaDB engineers ported TokuDB to MariaDB, they decided to not extended the grammar to support the clustering attribute, but rather to have TokUDB define a clustering index attribute. [Index attributes](https://mariadb.com/kb/en/mariadb/mariadb-documentation/mariadb-storage-engines/storage-engines-storage-engine-development/engine-defined-new-tablefieldindex-attributes/) is a feature specific to MariaDB.  As a consequence, the user interface for clustering indexes in MariaDB's port of TokuDB is different than Tokutek's.
 
-Here is how a TokuDB table is created with a clustering index on 'y'.
+Here is how a TokuDB table is created with a clustering index on 'b'.
 ```
-MariaDB [test]> create table t (x int, y int, z int, key(x), key(y) clustering=yes);
+MariaDB [test]> create table t (a int, b int, c int, key(a), key(b) clustering=yes) engine=tokudb;
 ```
 
-Note that the clustering attribute for the index on 'y'.
+Note that the clustering attribute for the index on 'b'.
 ```
 MariaDB [test]> show create table t;
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  KEY `y` (`y`) `clustering`=yes
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  KEY `b` (`b`) `clustering`=yes
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
-Here is how a clustering index on 'z' is added to an existing table.
+Here is how a clustering index on 'c' is added to an existing table.
 ```
-MariaDB [test]> create index z on t(z) clustering=yes;
+MariaDB [test]> create index c on t(c) clustering=yes;
 
 MariaDB [test]> show create table t;                                                                                                                                                                                                                              
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  KEY `y` (`y`) `clustering`=yes,
-  KEY `z` (`z`) `clustering`=yes
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  KEY `b` (`b`) `clustering`=yes,
+  KEY `c` (`c`) `clustering`=yes
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
 In what I consider a quirk of the implementation, 'yes' works, but 'y' does not work
 ```
-MariaDB [test]> create index z on t(z) clustering=y;
+MariaDB [test]> create index c on t(c) clustering=y;
 ERROR 1912 (HY000): Incorrect value 'y' for option 'clustering'
 ```
 
 and '1' works.
 ```
-MariaDB [test]> create index z on t(z) clustering=1;
+MariaDB [test]> create index c on t(c) clustering=1;
 
 MariaDB [test]> show create table t;
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  KEY `y` (`y`) `clustering`=yes,
-  KEY `z` (`z`) `clustering`=1
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  KEY `b` (`b`) `clustering`=yes,
+  KEY `c` (`c`) `clustering`=1
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
 In addition, MariaDB always stores the clustering attribute if it is included when the table is defined or altered.
 ```
-MariaDB [test]> create index z on t(z) clustering=no;
+MariaDB [test]> create index c on t(c) clustering=no;
 
 MariaDB [test]> show create table t;
 CREATE TABLE `t` (
-  `x` int(11) DEFAULT NULL,
-  `y` int(11) DEFAULT NULL,
-  `z` int(11) DEFAULT NULL,
-  KEY `x` (`x`),
-  KEY `y` (`y`) `clustering`=yes,
-  KEY `z` (`z`) `clustering`=no
+  `a` int(11) DEFAULT NULL,
+  `b` int(11) DEFAULT NULL,
+  `c` int(11) DEFAULT NULL,
+  KEY `a` (`a`),
+  KEY `b` (`b`) `clustering`=yes,
+  KEY `c` (`c`) `clustering`=no
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`='tokudb_zlib'
 ```
 
