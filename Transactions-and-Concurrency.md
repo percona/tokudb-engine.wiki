@@ -8,7 +8,7 @@ provide serializability, which is a nice property to have.
 
 ## Lock types
 TokuDB use two types of locks.
-* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.  Read locks could be shared locks with some lock tree work. 
+* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases. 
 * Write locks are exclusive locks.
 
 ## Lock tree
@@ -37,6 +37,9 @@ memory limit.  Small transactions continue to run while lock escalation is runni
 ## Transaction isolation levels
 http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html
 
+## Locking in InnoDB
+http://dev.mysql.com/doc/refman/5.5/en/innodb-locks-set.html
+
 ## Examples
 
 ### Select
@@ -46,31 +49,36 @@ http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html
   * Snapshot read, no locks
 * Read committed
   * Snapshot read, no locks
+* Read uncommitted
 
 ### Insert into t values
-* All
-  * Write lock points written
+* All isolation levels
+  * Write lock points when written
 
 ### Insert into t select from s
+* Serializable
 * Repeatable read
   * Read lock ranges read
   * Write lock points written
 * Read committed
   * Write lock points written
+* Read uncommitted
 
 ### Create select
+* Serializable
 * Repeatable read
   * Read lock ranges read
   * Write lock target table
 * Read committed
   * Write lock target table
+* Read uncommitted
 
 ### Update
-* All
+* All isolation levels
   * Read lock ranges read
   * Write lock points written 
 
 ### Delete
-* All
+* All isolation levels
   * Read lock ranges read
   * Write lock points written
