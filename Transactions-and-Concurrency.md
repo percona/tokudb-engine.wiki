@@ -15,7 +15,7 @@ TokuDB implements locking strategies similar to
 
 ## Lock types
 TokuDB use two types of locks.
-* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.
+* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.  Read locks were shared locks in previous versions of TokuDB, but we simplified and sped up the TokuDB lock tree by not implementing shared locks.  This can be reexamined.
 * Write locks are exclusive locks.
 
 ## Lock tree
@@ -28,6 +28,9 @@ transaction.
 Each range lock includes a transaction id, a lock type, 
 and a copy of the left and right edges of the range being locked.
 A point lock is a range lock where the left and right edges are the same.
+
+A lock consists of some overhead bytes, some length fields, and a copy of the key
+for a point lock, or a copy of the left and right ends of the key range for a range lock.
 
 ## Lock tree escalation
 Since the lock tree is an in memory data structure with a limit on its size, what happens
@@ -50,6 +53,11 @@ A big transaction is a transaction with a rollback log that got too big and spil
 rollback file.  The rollback log for a small transaction still fits in memory.
 
 ## Locks taken for various database operations
+Write locks are taken on all keys that were written while executing the transaction.
+
+Read locks are taken on all keys that were read while executing the transaction.  Sometimes,
+TokuDB will prelock key ranges that match the range that is expected to be traversed since
+taking prelocking the range has less overhead than locking each key that is iterated over.
 
 ### Insert
 * All isolation levels
@@ -57,35 +65,37 @@ rollback file.  The rollback log for a small transaction still fits in memory.
 
 ### Insert select
 * Serializable
-  * TODO
+  * Read lock ranges read
+  * Write lock points written
 * Repeatable read
   * Read lock ranges read
   * Write lock points written
 * Read committed
   * Write lock points written
 * Read uncommitted
-  * TODO
+  * Write lock points written
 
 ### Create select
 * Serializable
-  * TODO
+  * Read lock ranges read
+  * Write lock target table
 * Repeatable read
   * Read lock ranges read
   * Write lock target table
 * Read committed
   * Write lock target table
 * Read uncommitted
-  * TODO
+  * Write lock target table
 
 ### Select
 * Serializable
   * Read lock ranges read
 * Repeatable read
-  * Snapshot read, no locks
+  * Snapshot read, no locks taken
 * Read committed
-  * Snapshot read, no locks
+  * Snapshot read, no locks taken
 * Read uncommitted
-  * TODO
+  * No locks taken
 
 ### Update
 * All isolation levels
@@ -98,6 +108,7 @@ rollback file.  The rollback log for a small transaction still fits in memory.
   * Write lock points written
 
 ## Examples
+The keys are just hex dumps of the key memory. Sorry that we don't nicely decode the memory.
 
 ### Locks taken for inserts into a table with a primary key
 When two rows are inserted into a table with a primary key, 
