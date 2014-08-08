@@ -4,7 +4,7 @@ transactional concurrency control algorihm. A transaction acquires locks while i
 executes.  This is the lock expansion phase.  A transaction releases its locks when 
 it commits or aborts.  This is the retiring phase.  Within a single transaction, 
 the phases never overlap.  This algorithm and its variants have been proven to
-provide serializability, which is a nice property to have.
+provide [serializability](http://en.wikipedia.org/wiki/Serializability), which is a nice property to have.
 
 ## Lock types
 TokuDB use two types of locks.
@@ -31,8 +31,17 @@ adjacent range locks that are owned by the same transaction into a single larger
 lock. The merge will include the gap space between the original range locks in the merged
 lock.
 
-The lock tree tries to run lock escalation when a big transactions hits the lock tree 
-memory limit.  Small transactions continue to run while lock escalation is running.
+The lock tree runs lock escalation when the size of the locks in the lock tree exceeds one
+of two limits.  The first limit applies to a big transaction and is 1/2 of the lock memory.
+When this limit is hit and a big transaction is trying to acquire a lock, lock escalation is
+run on this client thread.  Other client threads that also own a big transaction wait for
+this lock escalation to complete.  Other client threads that own a small transaction continue
+to run.  This algorithm assigns the cost of lock escalation to the clients that own a lot 
+of locks, and allows the small transactions to not be stalled by the escalation activity 
+caused by big transactions.
+
+A big transaction is a transaction with a rollback log that got too big and spilled to the
+'tokudb.rollback' file.  A small transaction still fits in memory.
 
 ## Transaction isolation levels
 MySQL supports several [transaction isolation levels](http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html).  Each of these transaction isolation levels use different locking strategies.
