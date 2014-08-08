@@ -35,10 +35,9 @@ The lock tree tries to run lock escalation when a big transactions hits the lock
 memory limit.  Small transactions continue to run while lock escalation is running.
 
 ## Transaction isolation levels
-http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html
+MySQL supports several [transaction isolation levels](http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html).  Each of these transaction isolation levels use different locking strategies.
 
-## Locking in InnoDB
-http://dev.mysql.com/doc/refman/5.5/en/innodb-locks-set.html
+TokuDB implements locking strategies similar to [InnoDB's locking strategies](http://dev.mysql.com/doc/refman/5.5/en/innodb-locks-set.html).
 
 ## Examples
 
