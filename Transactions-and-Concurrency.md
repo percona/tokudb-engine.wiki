@@ -1,4 +1,4 @@
-# Transactional Concurrency Control
+## Transactions and Concurrency
 TokuDB uses [two-phase locking](http://en.wikipedia.org/wiki/Two-phase_locking) in its 
 transactional concurrency control algorihm. A transaction acquires locks while it
 executes.  This is the lock expansion phase.  A transaction releases its locks When 
@@ -6,24 +6,24 @@ it commits or aborts.  This is the retiring phase.  Within a single transaction,
 the phases never overlap.  This algorithm and its variants have been proven to
 provide serializability, which is a nice property to have.
 
-# Lock types
+## Lock types
 TokuDB use two types of locks.
 * Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.  Read locks could be shared locks with some lock tree work. 
 * Write locks are exclusive locks.
 
-# Lock tree
+## Lock tree
 TokuDB stores locks in an in memory data structure called the lock tree.  The lock tree
 contains the set of locks currently owned by each live transaction.  In addition, the
 lock tree contains the set of transactions that are waiting for a lock owned by another
 transaction.
 
-# Lock ranges
+## Lock ranges
 The lock tree stores lock ranges which have a left and right edge.  All of the space
 between these edges is locked.
 
 A point lock is a range lock where the left and right edges are the same.
 
-# Lock tree escalation
+## Lock tree escalation
 Since the lock tree is an in memory data structure with a limit on its size, what happens
 when the limit is reached?  When this happens, lock escalation runs.  The goal of lock
 escalation is to shrink the memory footprint of the locks.  It does this by merging
@@ -34,11 +34,11 @@ lock.
 The lock tree tries to run lock escalation when a big transactions hits the lock tree 
 memory limit.  Small transactions continue to run while lock escalation is running.
 
-# Transaction isolation levels
+## Transaction isolation levels
 
-# Examples
+## Examples
 
-## Select
+### Select
 * Serializable
   * Read lock ranges read
 * Repeatable read
@@ -46,30 +46,30 @@ memory limit.  Small transactions continue to run while lock escalation is runni
 * Read committed
   * Snapshot read, no locks
 
-## Insert into t values
+### Insert into t values
 * All
   * Write lock points written
 
-## Insert into t select from s
+### Insert into t select from s
 * Repeatable read
   * Read lock ranges read
   * Write lock points written
 * Read committed
   * Write lock points written
 
-## Create select
+### Create select
 * Repeatable read
   * Read lock ranges read
   * Write lock target table
 * Read committed
   * Write lock target table
 
-## Update
+### Update
 * All
   * Read lock ranges read
   * Write lock points written 
 
-## Delete
+### Delete
 * All
   * Read lock ranges read
   * Write lock points written
