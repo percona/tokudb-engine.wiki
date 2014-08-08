@@ -35,6 +35,7 @@ The lock tree tries to run lock escalation when a big transactions hits the lock
 memory limit.  Small transactions continue to run while lock escalation is running.
 
 ## Transaction isolation levels
+http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html\
 
 ## Examples
 
