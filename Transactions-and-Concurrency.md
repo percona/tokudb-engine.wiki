@@ -6,9 +6,16 @@ it commits or aborts.  This is the retiring phase.  Within a single transaction,
 the phases never overlap.  This algorithm and its variants have been proven to
 provide [serializability](http://en.wikipedia.org/wiki/Serializability), which is a nice property to have.
 
+## Transaction isolation levels
+MySQL supports several [transaction isolation levels](http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html).
+Each of these transaction isolation levels use different locking strategies.
+
+TokuDB implements locking strategies similar to 
+[InnoDB's locking strategies](http://dev.mysql.com/doc/refman/5.5/en/innodb-locks-set.html).
+
 ## Lock types
 TokuDB use two types of locks.
-* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases. 
+* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.
 * Write locks are exclusive locks.
 
 ## Lock tree
@@ -18,9 +25,8 @@ lock tree contains the set of transactions that are waiting for a lock owned by 
 transaction.
 
 ## Lock ranges
-The lock tree stores lock ranges which have a left and right edge.  All of the space
-between these edges is locked.
-
+Each range lock includes a transaction id, a lock type, 
+and a copy of the left and right edges of the range being locked.
 A point lock is a range lock where the left and right edges are the same.
 
 ## Lock tree escalation
@@ -41,14 +47,9 @@ of locks, and allows the small transactions to not be stalled by the escalation 
 caused by big transactions.
 
 A big transaction is a transaction with a rollback log that got too big and spilled to the
-'tokudb.rollback' file.  A small transaction still fits in memory.
+rollback file.  The rollback log for a small transaction still fits in memory.
 
-## Transaction isolation levels
-MySQL supports several [transaction isolation levels](http://dev.mysql.com/doc/refman/5.5/en/set-transaction.html).  Each of these transaction isolation levels use different locking strategies.
-
-TokuDB implements locking strategies similar to [InnoDB's locking strategies](http://dev.mysql.com/doc/refman/5.5/en/innodb-locks-set.html).
-
-## Examples
+## Locks taken for various database operations
 
 ### Insert
 * All isolation levels
@@ -56,21 +57,25 @@ TokuDB implements locking strategies similar to [InnoDB's locking strategies](ht
 
 ### Insert select
 * Serializable
+  * TODO
 * Repeatable read
   * Read lock ranges read
   * Write lock points written
 * Read committed
   * Write lock points written
 * Read uncommitted
+  * TODO
 
 ### Create select
 * Serializable
+  * TODO
 * Repeatable read
   * Read lock ranges read
   * Write lock target table
 * Read committed
   * Write lock target table
 * Read uncommitted
+  * TODO
 
 ### Select
 * Serializable
@@ -80,6 +85,7 @@ TokuDB implements locking strategies similar to [InnoDB's locking strategies](ht
 * Read committed
   * Snapshot read, no locks
 * Read uncommitted
+  * TODO
 
 ### Update
 * All isolation levels
@@ -90,3 +96,44 @@ TokuDB implements locking strategies similar to [InnoDB's locking strategies](ht
 * All isolation levels
   * Read lock ranges read
   * Write lock points written
+
+## Examples
+
+### Locks taken for inserts into a table with a primary key
+When two rows are inserted into a table with a primary key, 
+TokuDB takes point locks of the primary keys in the primary key's fractal tree index. 
+```
+create table t (x bigint not null, y bigint not null, primary key(x)) engine=tokudb
+```
+
+```
+insert into t values (1,2),(3,4)
+```
+
+```
+select * from information_schema.tokudb_locks
+
+| locks_trx_id | locks_mysql_thread_id | locks_dname   | locks_key_left     | locks_key_right    |
+|       146928 |                     2 | ./test/t-main | 000100000000000000 | 000100000000000000 |
+|       146928 |                     2 | ./test/t-main | 000300000000000000 | 000300000000000000 |
+```
+
+### Locks taken for inserts into a table with a primary and clustering key
+When two rows are inserted into a table with a primary key and a clustering secondary key, 
+TokuDB takes point locks of the primary keys in the primary key's fractal tree index, and
+TokuDB takes point locks of the secondary keys in the secondary clustering key's fractal tree index.
+```
+create table t (x bigint not null, y bigint not null, primary key(x), clustering key(y)) engine=tokudb
+```
+
+```
+insert into t values (1,2),(3,4)
+```
+
+```
+| locks_trx_id | locks_mysql_thread_id | locks_dname    | locks_key_left                     | locks_key_right                    |
+|       146934 |                     2 | ./test/t-main  | 000100000000000000                 | 000100000000000000                 |
+|       146934 |                     2 | ./test/t-main  | 000300000000000000                 | 000300000000000000                 |
+|       146934 |                     2 | ./test/t-key-y | 0002000000000000000100000000000000 | 0002000000000000000100000000000000 |
+|       146934 |                     2 | ./test/t-key-y | 0004000000000000000300000000000000 | 0004000000000000000300000000000000 |
+```
