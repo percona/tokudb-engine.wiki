@@ -41,20 +41,11 @@ TokuDB implements locking strategies similar to [InnoDB's locking strategies](ht
 
 ## Examples
 
-### Select
-* Serializable
-  * Read lock ranges read
-* Repeatable read
-  * Snapshot read, no locks
-* Read committed
-  * Snapshot read, no locks
-* Read uncommitted
-
-### Insert into t values
+### Insert
 * All isolation levels
-  * Write lock points when written
+  * Write lock points written
 
-### Insert into t select from s
+### Insert select
 * Serializable
 * Repeatable read
   * Read lock ranges read
@@ -70,6 +61,15 @@ TokuDB implements locking strategies similar to [InnoDB's locking strategies](ht
   * Write lock target table
 * Read committed
   * Write lock target table
+* Read uncommitted
+
+### Select
+* Serializable
+  * Read lock ranges read
+* Repeatable read
+  * Snapshot read, no locks
+* Read committed
+  * Snapshot read, no locks
 * Read uncommitted
 
 ### Update
