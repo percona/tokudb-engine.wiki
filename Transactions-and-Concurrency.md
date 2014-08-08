@@ -1,7 +1,7 @@
 ## Transactions and Concurrency
 TokuDB uses [two-phase locking](http://en.wikipedia.org/wiki/Two-phase_locking) in its 
 transactional concurrency control algorihm. A transaction acquires locks while it
-executes.  This is the lock expansion phase.  A transaction releases its locks When 
+executes.  This is the lock expansion phase.  A transaction releases its locks when 
 it commits or aborts.  This is the retiring phase.  Within a single transaction, 
 the phases never overlap.  This algorithm and its variants have been proven to
 provide serializability, which is a nice property to have.
