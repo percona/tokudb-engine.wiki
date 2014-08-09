@@ -3,9 +3,9 @@
 * Compression
 * Transactions with MVCC
 * [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
+* Progress tracking
 * Hot schema change
 * [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
-* Progress tracking
 * Hot table optimization
 * Replace and insert ignore speedups
 * Upsert speedup
