@@ -15,7 +15,7 @@ TokuDB implements locking strategies similar to
 
 ## Lock types
 TokuDB use two types of locks.
-* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.  Read locks were shared locks in previous versions of TokuDB, but we simplified and sped up the TokuDB lock tree by not implementing shared locks.  This can be reexamined.
+* Read locks are exclusive locks (yes, exclusive locks). This may limit concurrency in some cases.  Read locks were shared locks in previous versions of TokuDB, but we simplified and sped up the TokuDB lock tree by not implementing shared locks.  The cost is less concurrency.  This can be reexamined.
 * Write locks are exclusive locks.
 
 ## Lock tree
@@ -58,7 +58,7 @@ Write locks are taken on all keys that were written while executing the transact
 
 Read locks are taken on all keys that were read while executing the transaction.  Sometimes,
 TokuDB will prelock key ranges that match the range that is expected to be traversed since
-taking prelocking the range has less overhead than locking each key that is iterated over.
+prelocking the range has less overhead than locking each key that is iterated over.
 
 ### Insert
 * All isolation levels
