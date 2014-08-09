@@ -31,6 +31,7 @@ A point lock is a range lock where the left and right edges are the same.
 
 A lock consists of some overhead bytes, some length fields, and a copy of the key
 for a point lock, or a copy of the left and right ends of the key range for a range lock.
+An estimate on the lock size is about two times the size of the key.
 
 ## Lock tree escalation
 Since the lock tree is an in memory data structure with a limit on its size, what happens
