@@ -32,7 +32,7 @@ A point lock is a range lock where the left and right edges are the same.
 A lock consists of some overhead bytes, some length fields, and a copy of the key
 for a point lock, or a copy of the left and right ends of the key range for a range lock.
 An estimate on the lock size is about two times the size of the key.
-arstechnica.comarstechnica.com
+
 ## Lock tree escalation
 Since the lock tree is an in memory data structure with a limit on its size, what happens
 when the limit is reached?  When this happens, lock escalation runs.  The goal of lock
@@ -41,17 +41,22 @@ adjacent range locks that are owned by the same transaction into a single larger
 lock. The merge will include the gap space between the original range locks in the merged
 lock.
 
+A big transaction is a transaction with a rollback log that got too big and spilled to the
+rollback file.  The rollback log for a small transaction still fits in memory.
+
 The lock tree runs lock escalation when the size of the locks in the lock tree exceeds one
 of two limits.  The first limit applies to a big transaction and is 1/2 of the lock memory.
 When this limit is hit and a big transaction is trying to acquire a lock, lock escalation is
-run on this client thread.  Other client threads that also own a big transaction wait for
-this lock escalation to complete.  Other client threads that own a small transaction continue
+run on this client thread.  Other big transactions that try to acquire a lock wait for
+lock escalation to complete.  Other small transaction that try to acquire a lock continue
 to run.  This algorithm assigns the cost of lock escalation to the clients that own a lot 
 of locks, and allows the small transactions to not be stalled by the escalation activity 
 caused by big transactions.
 
-A big transaction is a transaction with a rollback log that got too big and spilled to the
-rollback file.  The rollback log for a small transaction still fits in memory.
+The second limit applies to all transactions and is hit when the lock memory limit is reached.
+In this case, all transactions get stalled until lock escalation completes.
+
+Lock escalation runs on all of the fractal trees in no particular order.
 
 ## Locks taken for various database operations
 Write locks are taken on all keys that were written while executing the transaction.
