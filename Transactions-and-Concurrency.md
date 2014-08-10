@@ -98,6 +98,10 @@ prelocking the range has less overhead than locking each key that is iterated ov
 * Read uncommitted
   * No locks taken
 
+### Select for update
+* All
+  * Write lock ranges read
+
 ### Update
 * All isolation levels
   * Read lock ranges read
