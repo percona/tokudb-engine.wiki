@@ -13,11 +13,12 @@
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 
-## Future Features
+## Possible Future Features
 * Foreign keys
 * Full text indexing
 * Geospacial indexing
 * Access to TokuDB tables with memcached protocol
+* Blobs bigger than 32MB
 
 ## Releases
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
