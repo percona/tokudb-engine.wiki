@@ -58,6 +58,10 @@ In this case, all transactions get stalled until lock escalation completes.
 
 Lock escalation runs on all of the fractal trees in no particular order.
 
+If the locks are interleaved, then lock escalation has no way to merge adjacent locks since they
+are owned by different transactions.  In this case, lock escalation fails and the transaction 
+must be aborted.
+
 ## Locks taken for various database operations
 Write locks are taken on all keys that were written while executing the transaction.
 
