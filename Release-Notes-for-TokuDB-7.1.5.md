@@ -1,9 +1,2 @@
-## Under construction
-
-## Changes
-
-[mysql-5.5 #17 Rebase onto MySQL 5.5.36](https://github.com/Tokutek/mysql-5.5/issues/17)
-
-[mariadb-5.5 #47 Rebase onto MariaDB 5.5.36](https://github.com/Tokutek/mariadb-5.5/issues/47)
-
-## Compatibility
+## 7.1.5 Milestones
+https://github.com/Tokutek/tokudb-engine/issues?q=milestone%3A%22tokudb+7.1.5%22
