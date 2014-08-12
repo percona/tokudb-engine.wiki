@@ -16,7 +16,7 @@
 ## Possible Future Features
 * Foreign keys
 * Full text indexing
-* Geospacial indexing
+* Geospatial indexing
 * Access to TokuDB tables with memcached protocol
 * Blobs bigger than 32MB
 
