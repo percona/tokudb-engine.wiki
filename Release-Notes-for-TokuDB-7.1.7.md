@@ -8,7 +8,7 @@ https://github.com/Tokutek/mysql-5.5/issues?q=milestone%3A%22tokudb+7.1.7%22+is%
 
 https://github.com/Tokutek/mariadb-5.5/issues?q=milestone%3A%22tokudb+7.1.7%22+is%3Aclosed
 
-https://github.com/Tokutek/percona-server-5.6/issues?q=milestone%3A%22tokudb+7.1.7%22+is%3Aclosed
+https://github.com/Tokutek/percona-server-5.6/issues?q=milestone%3A%22PS+5.6.19+67.0+%2B+TokuDB+7.1.7%22+is%3Aclosed
 
 https://github.com/Tokutek/ft-index/issues?q=milestone%3A%22tokudb+7.1.7%22+is%3Aclosed
 
