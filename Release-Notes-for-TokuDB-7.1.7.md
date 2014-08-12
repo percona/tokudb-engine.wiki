@@ -9,7 +9,7 @@ https://github.com/Tokutek/mysql-5.5/issues?q=milestone%3A%22tokudb+7.1.7%22+
 
 https://github.com/Tokutek/mariadb-5.5/issues?q=milestone%3A%22tokudb+7.1.7%22+
 
-https://github.com/Tokutek/ft-index/issues?q=milestone%3Atokudb-7.1.7
+https://github.com/Tokutek/ft-index/issues?q=milestone%3A%22tokudb+7.1.7%22
 
 ## Changes
 [Tokutek/mariadb-5.5#62 Rebase onto MariaDB 5.5.38](https://github.com/Tokutek/mariadb-5.5/issues/62)
