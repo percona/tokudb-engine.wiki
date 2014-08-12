@@ -1,8 +1,8 @@
 ## Status
 GA May 2014
 
-## 7.1.6 Milestone
-https://github.com/Tokutek/tokudb-engine/issues?q=milestone%3A%22tokudb+7.1.6%22
+## Milestones
+https://github.com/Tokutek/tokudb-engine/issues?q=milestone%3A%22tokudb+7.1.6%22+
 
 ## Changes
 [mariadb-5.5    #52 MariaDB 5.5.37 rebase](https://github.com/Tokutek/mariadb-5.5/issues/52)
