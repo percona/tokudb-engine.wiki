@@ -3,6 +3,8 @@ Covering indexes can result in orders of magnitude performance improvements for 
 
 Tokutek introduced multiple clustering indexes into MySQL to address these problems. A secondary index in
 MySQL typically include the key columns and the primary key columns.  A query that uses a secondary index of this type is a covering query if all of the columns needed by the query are in the secondary or primary key.
+Otherwise, it is an uncovered query.  The performance of covered queries is much better than uncovered queries
+because covered queries never need to do hidden lookups on the primary index to get the uncovered columns.
 
 Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes) feature and
 [how clustering indexes differ from covering indexes](http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes).  Zardosht also describes the [query versus update tradeoffs](http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance/) that exist with clustering indexes.
