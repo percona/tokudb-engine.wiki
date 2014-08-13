@@ -10,13 +10,13 @@ Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009
 ## User Interface
 [User interface](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes-User-Interface)
 
+## Patch to MySQL
+* [Patch for Multiple Clustering Indexes in MySQL](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
 ## Blogs
 * http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
 * http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements
 * http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes
 * http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance
 * http://www.tokutek.com/2009/06/mysql_51_grammar_changes_to_support_clustering_indexes
-
-# Patches to MySQL
 
 ## Implementation
