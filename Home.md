@@ -1,6 +1,6 @@
 ## Features
 * Write optimized fractal tree storage
-* Compression
+* [Compression](https://github.com/Tokutek/tokudb-engine/wiki/Compression)
 * Transactions with MVCC
 * [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
 * Progress tracking
