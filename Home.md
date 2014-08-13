@@ -19,6 +19,7 @@
 * Geospatial indexing
 * Access to TokuDB tables with memcached protocol
 * Blobs bigger than 32MB
+* Galera multi-master clustering with TokuDB
 
 ## Releases
 * [TokuDB 7.1.0](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.0)
