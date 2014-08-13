@@ -8,10 +8,11 @@ Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009
 [how clustering indexes differ from covering indexes](http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes).  Zardosht also describes the [query versus update tradeoffs](http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance/) that exist with clustering indexes.
 
 ## User Interface
-[User interface](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes-User-Interface)
+The [user interface for multiple clustering keys](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes-User-Interface) is different on MySQL and MariaDB.
 
 ## Patch to MySQL
 * [Patch for Multiple Clustering Indexes in MySQL](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
+
 ## Blogs
 * http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
 * http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements
