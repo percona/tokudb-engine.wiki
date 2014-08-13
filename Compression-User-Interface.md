@@ -1,6 +1,4 @@
 ## Tokutek
-
-## Percona Server
 ```
 mysql> show variables like 'tokudb_row_format';
 tokudb_zlib
@@ -58,6 +56,9 @@ CREATE TABLE `t_lzma` (
   `y` int(11) DEFAULT NULL
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 ROW_FORMAT=TOKUDB_LZMA
 ```
+
+## Percona Server
+The user interface for TokuDB compression is the same as Tokutek's as it also uses the 'row_format' table option.
 
 ## MariaDB 10
 ```
