@@ -7,8 +7,8 @@
 * Hot schema change
 * [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Hot table optimization
-* Replace and insert ignore speedupshttps://github.com/Tokutek/tokudb-engine/issues?q=milestone%3A%22tokudb+7.1.0%22+is%3Aclosed
-* Upsert speedup
+* Replace and insert ignore speedups
+* Upsert speedups
 * Fast bulk loader
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
