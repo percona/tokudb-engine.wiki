@@ -6,11 +6,11 @@ The definition of covering indexes can get cumbersome since MySQL limits the num
 Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes) feature and
 [how clustering indexes differ from covering indexes](http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes).  Zardosht also describes the [query versus update tradeoffs](http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance/) that exist with clustering indexes.
 
-## [User interface for multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes-User-Interface)
+## [User interface](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes-User-Interface)
 
-## [MySQL patch for multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
+## [MySQL clustering keys patch](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
 
-## Blogs
+## Blogs about clustering indexes
 * http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
 * http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements
 * http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes
