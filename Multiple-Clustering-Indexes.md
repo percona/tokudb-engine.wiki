@@ -13,9 +13,9 @@ Zardosht describes the [multiple clustering indexes](http://www.tokutek.com/2009
 ## Blogs about clustering indexes
 http://www.tokutek.com/2009/05/covering_indexes_orders_of_magnitude_improvements
 
-http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
-
 http://www.tokutek.com/2009/05/introducing_multiple_clustering_indexes
+
+http://www.tokutek.com/2009/05/clustering_indexes_vs_covering_indexes
 
 http://www.tokutek.com/2009/06/how_clustering_indexes_sometimes_help_update_and_delete_performance
 
