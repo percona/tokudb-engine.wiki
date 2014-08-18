@@ -25,6 +25,7 @@ The bulk fetch buffer is invalidated at
 * in get_next when the buffer has been emptied
 
 ## Bulk fetch can be used for various SQL operations
+* A select handler in the trigger is different than the handlers used to scan the source tables.  Therefore, there is no interference on the bulk fetch buffers with select statements.
 
 ### Simple select
 * Rows are only read from the source tables and never changed.
@@ -41,7 +42,6 @@ The bulk fetch buffer is invalidated at
 * MySQL will use a temporary table if the destination table and source tables are the same.
 * Insert trigger
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
-  * The select handler in the trigger is different than the handlers used to scan the source tables.  Therefore, there is no interference on the bulk fetch buffers.
 
 ### Insert select on duplicate key update
 * Same as insert select.
@@ -50,12 +50,11 @@ The bulk fetch buffer is invalidated at
 
 ### Replace select
 * MySQL will use a temporary table if the destination table and source tables are the same
-* Insert trigger
-  * TODO
+* Insert trigger like insert select.
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
 * Delete trigger
-  * TODO
-* Update trigger
-  * TODO
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
+* Update trigger does not apply.
 
 ### Replace select on duplicate key update
 * Same as replace select.
@@ -66,7 +65,6 @@ The bulk fetch buffer is invalidated at
 ### Delete
 * Delete trigger
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
-  * The select handler in the trigger is different than the handlers used to scan the source tables.  Therefore, there is no interference on the bulk fetch buffers.
 
 ### Multiple table delete
 * Same as delete.
