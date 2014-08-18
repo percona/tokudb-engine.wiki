@@ -15,57 +15,63 @@ Suppose that ```prepare_index_scan``` is not called by MySQL because of a missin
 ## Partitioned tables
 Bulk fetch should be used for index and range scans on simple tables as well as partitioned tables.  We recently found that bulk fetch is NOT being used for index scans on partitioned TokuDB tables.  [#261](https://github.com/Tokutek/tokudb-engine/issues/261)  Index scans on partitions do not use bulk fetch because the ```prepare_index_scan``` method is not currently called by the partition storage engine.  We fixed this problem by auto detecting index scans.
 
-## Simple select
-* Like ```select ... from s where ...```
-* Documented in [#261](https://github.com/Tokutek/tokudb-engine/issues/261)
-* Bulk fetch can be used for ```simple select``` statements because 
-  * rows are only read and never changed in the fractal tree
-  * and the bulk fetch buffer is explicitly invalidated whenever the scan completes.
+## Bulk fetch buffer invalidation
+The bulk fetch buffer is invalidated at
+* index_init
+* index_first
+* index_last
+* index_read
+* index_end
+* in get_next when the buffer has been emptied
 
-## Create select 
-* Like ```create table t as select ... from s where ...```
-* Documented in [#262](https://github.com/Tokutek/tokudb-engine/issues/262)
-* Bulk fetch can be used for ```create select``` statements because
-  * the destination table is new
-  * and the rules for ```simple select``` apply.
+## Bulk fetch can be used for various SQL operations
 
-## Create temporary table select
-* Like ```create temporary table t as select ... from s where ...```
-* Create temporary table documented in [#143](https://github.com/Tokutek/tokudb-engine/issues/143)
-* Bulk fetch can be used for ```create temporary table select``` statements because
-  * the destination table is new
-  * and the rules for ```simple select``` apply.
+### Simple select
+* Rows are only read from the source tables and never changed.
+* Insert, delete, and update triggers can not fire since none of these operations ocurrs with a simple select.
 
-## Insert select
-* Like ```insert into t select ... from s where ...```
-* Documented in [#263](https://github.com/Tokutek/tokudb-engine/issues/263)
-* MySQL will use a temporary table if the destination table 't' is the same as the source table 's'.
-* Bulk fetch can be used for ```insert select``` operations because 
-  * the source and destination tables are disjoint and 
-  * and the rules for ```simple select``` apply.
+### Create select
+* Rows are only read from the source tables and never changed.
+* Since the destination table is new, no triggers exist in the created table.
 
-## Replace select
-* See insert select.
+### Create temporary table select
+* Same as create select.
 
-## Insert select on duplicate key update
-* Bulk fetch can be used here because
-  * the duplicate key update can only update the target table.
+### Insert select
+* MySQL will use a temporary table if the destination table and source tables are the same.
+* Insert trigger
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
+  * Selects 
+    * TODO
 
-## Replace select on duplicate key update
-* See insert select on duplicate key update.
+### Replace select
+* MySQL will use a temporary table if the destination table and source tables are the same
+* Insert trigger
+  * TODO
+* Delete trigger
+  * TODO
+* Update trigger
+  * TODO
 
-## Delete
-* Like ```delete from t where ...```
-* Documented in [#264](https://github.com/Tokutek/tokudb-engine/issues/264)
-* TODO Can bulk fetch be used?
+### Insert select on duplicate key update
+* The update can only change columns in the target row.
+* Triggers
+  * TODO
 
-## Multiple table delete
+### Replace select on duplicate key update
+* Triggers
+  * TODO
 
-## Update
-* Like ```update t set ... where ...```
-* Documented in [#265](https://github.com/Tokutek/tokudb-engine/issues/265)
-* TODO Can bulk fetch be used?
+### Delete
+* Delete trigger
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
+  * Selects on the target table of the delete use a different handler than the handler used for the deletes.  Therefore, there is no interference on the bulk fetch buffers.
 
-## Multiple table update
-* Like ```update t1,t2 set t1... where ...```
-* TODO Can bulk fetch be used?
+### Multiple table delete
+* TODO
+
+### Update
+* TODO
+
+### Multiple table update
+* TODO
