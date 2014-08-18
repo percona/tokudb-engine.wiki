@@ -57,16 +57,10 @@ The bulk fetch buffer is invalidated at
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
 * Update trigger does not apply.
 
-### Replace select on duplicate key update
-* MySQL will use a temporary table if the destination table and source tables are the same
-* The update can onlky change columns in the target row.
-* Triggers
-  * TODO
-
 ### Delete, Multiple table delete
 * Delete trigger
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
-* Insert and delete triggers do not apply.
+* Insert and update triggers do not apply.
 
 ### Update, Multiple table update
 * TODO
