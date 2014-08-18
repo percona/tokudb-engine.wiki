@@ -46,8 +46,7 @@ The bulk fetch buffer is invalidated at
 ### Insert select on duplicate key update
 * Same as insert select.
 * The update can only change columns in the target row.
-* Triggers
-  * TODO
+* Insert trigger and update trigger are the same as insert select.
 
 ### Replace select
 * MySQL will use a temporary table if the destination table and source tables are the same
