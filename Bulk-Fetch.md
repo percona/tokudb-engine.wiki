@@ -31,12 +31,9 @@ The bulk fetch buffer is invalidated at
 * Rows are only read from the source tables and never changed.
 * Insert, delete, and update triggers can not fire since none of these operations ocurrs with a simple select.
 
-### Create select
+### Create select, Create temporary table select
 * Rows are only read from the source tables and never changed.
 * Since the destination table is new, no triggers exist in the created table.
-
-### Create temporary table select
-* Same as create select.
 
 ### Insert select
 * MySQL will use a temporary table if the destination table and source tables are the same.
@@ -44,9 +41,13 @@ The bulk fetch buffer is invalidated at
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
 
 ### Insert select on duplicate key update
-* Same as insert select.
+* MySQL will use a temporary table if the destination table and source tables are the same.
 * The update can only change columns in the target row.
-* Insert trigger and update trigger are the same as insert select.
+* Insert trigger
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
+* Delete trigger does not apply.
+* Update trigger
+  * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
 
 ### Replace select
 * MySQL will use a temporary table if the destination table and source tables are the same
@@ -57,20 +58,15 @@ The bulk fetch buffer is invalidated at
 * Update trigger does not apply.
 
 ### Replace select on duplicate key update
-* Same as replace select.
+* MySQL will use a temporary table if the destination table and source tables are the same
 * The update can onlky change columns in the target row.
 * Triggers
   * TODO
 
-### Delete
+### Delete, Multiple table delete
 * Delete trigger
   * Inserts, deletes, and updates on the source table are NOT allowed in the trigger by MySQL.
+* Insert and delete triggers do not apply.
 
-### Multiple table delete
-* Same as delete.
-
-### Update
-* TODO
-
-### Multiple table update
+### Update, Multiple table update
 * TODO
