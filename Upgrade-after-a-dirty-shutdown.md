@@ -1,6 +1,6 @@
 TokuDB runs recovery when TokuDB starts up and its recovery log does not end with a clean shutdown log entry.  The version of the recovery log must be the same as the version of the recovery software.  When these versions are different, TokuDB recovery does not run and TokuDB initialization fails. 
 
-Unfortunately, many MySQL users expect that new MySQL versions can run recovery on older versions of the database files.  If there is a version mismatch, the MySQL user must install the correct older version, run recovery with it, do a clean shutdown, and then install and the new version of the software.  This is a pain.  We describe how TokuDB can support several versions of its recovery log and other files so that upgrade is much simpler.
+Unfortunately, many MySQL users expect that new MySQL versions can run recovery on older versions of the database files.  If there is a version mismatch, the MySQL user must install the correct older version, run recovery with it, do a clean shutdown, and then install the new version of the software.  This is a pain.  We describe how TokuDB can support several versions of its recovery log and other files so that upgrade is much simpler.
 
 Lets limit the scope of versions to those >= fractal tree version 24, or >= TokuDB 7.0.0.  Older versions will require a clean shutdown prior to upgrade.
 
@@ -16,7 +16,8 @@ What is the difference between fractal tree version 24 and 25?
 * no change to the serialized_rollback_log struct.
 
 How to support version 24 logs?
-* Need to be able to decode version 24 rollinclude log entries.
+* Need to be able to accept version 24 through LATEST log files.
+* Need to be able to decode version 24 rollinclude log entries and LATEST rollinclude log entries.
 
 What is the difference between fractal tree version 25 and 26?
 
