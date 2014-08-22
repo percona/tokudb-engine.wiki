@@ -13,7 +13,7 @@
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 
-## Possible Future Features
+## Future Features
 * Foreign keys
 * Full text indexing
 * Geospatial indexing
