@@ -18,7 +18,7 @@ command gets a summary of the test results.
 ***
 ## MySQL tests for TokuDB with Valgrind
 
-The [run.mysql.tokudb.tests.with.valgrind.bash](https://github.com/Tokutek/tokudb-percona-server-5.6/blob/master/run.mysql.tokudb.tests.with.valgrind.bash) script runs all of the TokuDB tests on a Percona Server build with mysqld running under valgrind.  The Percona Server build should be compiled with the debug and valgrind flags.  The big tests are not run since they take too long.
+The [run.mysql.tokudb.tests.with.valgrind.bash](https://github.com/Tokutek/tokudb-percona-server-5.6/blob/master/run.mysql.tokudb.tests.with.valgrind.bash) script runs all of the TokuDB tests on a Percona Server build with mysqld running under valgrind.  The Percona Server build should be compiled with the debug and valgrind flags.  The big tests are not run since they take too long.  Without the big tests, this script takes about 8 hours to run.
 
 The mysql test run results are stored in a bunch of files suffixed with '.valgrind.out'.  The
 ```
