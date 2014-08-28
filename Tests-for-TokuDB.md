@@ -82,6 +82,12 @@ The test results are stored in Tokutek's subversion source control system.
 
 See the [tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/tpch.readme) for more details.
 
+There are a set of data warehouse like queries that can be run on the TPC-H database.  We do not run these queries because
+* the MySQL query optimizer does not always generate a good plan for the query,
+* MySQL does no query parallelization, so the execution time is huge.
+
+We may want to run the queries on small scale TPC-H databases and compare the results to the expected result set.
+
 ***
 ## Air traffic ontime test
 
