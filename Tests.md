@@ -1,5 +1,6 @@
 ## MySQL tests for TokuDB
 
+[run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash)
 
 ***
 ## MySQL tests for TokuDB on Percona Server 5.6
@@ -26,6 +27,9 @@ The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/maste
 ***
 ## TPCH load and check test
 
+[run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash)
+
+[tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/tpch.readme)
 
 ***
 ## Air traffic ontime test
