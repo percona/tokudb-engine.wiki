@@ -1,4 +1,4 @@
-## MySQL tests for TokuDB
+## MySQL tests for TokuDB on MySQL and MariaDB 5.5
 
 The [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash) script runs all of the mysql test suites including the TokuDB test suites.  This script only works for MySQL 5.5 and MariaDB 5.5.
 
