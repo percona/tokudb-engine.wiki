@@ -72,7 +72,7 @@ The test results are stored in Tokutek's subversion source control system.
 
 The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a TPC-H database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.
 
-The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that can change
+The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that control
 * whether or not the loader is used to load the data (tokudb_prelock_empty),
 * whether or not the loader compresses intermediate files (tokudb_load_save_space),
 * the compression algorithm used for the table (tokudb_row_format),
