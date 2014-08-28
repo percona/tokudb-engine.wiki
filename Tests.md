@@ -1,6 +1,6 @@
 ## MySQL tests for TokuDB
 
-[run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash)
+The [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash) script runs all of the mysql test suites including the TokuDB test suites.  This script only works for MySQL 5.5 and MariaDB 5.5.
 
 The test results are stored in Tokutek's subversion source control system.
 
@@ -24,12 +24,26 @@ The mysql test run results are stored in a bunch of files suffixed with '.valgri
 ```
 egrep 'Completed:|valgrind_report' *.valgrind.out
 ```
+command gets a summary of the test results.The mysql test run results are stored in a bunch of files suffixed with '.out'.  The 
+```
+egrep 'Completed:' *.out
+``` 
+command gets a summary of the test results.The mysql test run results are stored in a bunch of files suffixed with '.out'.  The 
+```
+egrep 'Completed:' *.out
+``` 
 command gets a summary of the test results.
 
 ***
 ## MySQL tests for TokuDB on Maria 10
 
 The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-mariadb-10.0/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokUDB tests on a MariaDB 10.0 build.
+
+The mysql test run results are stored in a bunch of files suffixed with '.out'.  The 
+```
+egrep 'Completed:' *.out
+``` 
+command gets a summary of the test results.
 
 ***
 ## Sqlbench tests
