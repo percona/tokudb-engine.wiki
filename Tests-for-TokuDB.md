@@ -76,6 +76,8 @@ The test results are stored in Tokutek's subversion source control system.
 ***
 ## Hot backup
 
+***
+## Upgrade
 
 ***
 ## Automation
