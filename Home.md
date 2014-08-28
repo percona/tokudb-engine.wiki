@@ -38,6 +38,9 @@
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
 
+## Test
+* [Tests for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Tests-for-TokuDB)
+
 ## Install
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
@@ -62,9 +65,8 @@
 * [Cardinality](https://github.com/Tokutek/tokudb-engine/wiki/Cardinality)
 * [Check Table](https://github.com/Tokutek/tokudb-engine/wiki/Check-Table)
 * [Checkpoint Lock](https://github.com/Tokutek/tokudb-engine/wiki/Checkpoint-Lock)
-* [Lock Visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
+* [Lock Visualization](https://github.com/Tokutek/tokud* [Tests for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Tests-for-TokuDB)b-engine/wiki/Lock-Visualization-in-TokuDB)
 * [Optimize Table](https://github.com/Tokutek/tokudb-engine/wiki/Optimize-Table)
-* [Tests for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Tests-for-TokuDB)
 * Transactions
 * [Transactions and Concurrency](https://github.com/Tokutek/tokudb-engine/wiki/Transactions-and-Concurrency)
 * [TokuDB Directories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Directories)
