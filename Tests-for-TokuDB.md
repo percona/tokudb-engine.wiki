@@ -63,6 +63,8 @@ The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/maste
 
 The primary reason for running these tests with TokuDB is to expose TokuDB to a wThe test results are stored in Tokutek's subversion source control system.The test results are stored in Tokutek's subversion source control system.The test results are stored in Tokutek's subversion source control system.ide range of SQL statements.  Historically, running these tests have exposed several bugs in the TokuDB storage engine.  Another reason for running these tests with TokuDB is to find performance changes between different versions of TokuDB software.
 
+The test expects that a mysql build is installed in '/usr/local'.  This location can be overridden by a command line argument.  The test runs all of the tests that it finds in the 'sql-bench' directory.
+
 The test results are stored in Tokutek's subversion source control system.
 
 ***
