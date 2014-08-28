@@ -67,10 +67,13 @@ The test expects that a mysql build is installed in '/usr/local' and that mysqld
 
 The test results are stored in Tokutek's subversion source control system.
 
+Future work
+* The sql bench test times could be compared with other releases.
+
 ***
 ## TPC-H load and check test
 
-The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a TPC-H database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.
+The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a TPC-H database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.  The test also builds a clustering index on the 'lineitem' table.
 
 The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that control
 * whether or not the loader is used to load the data (tokudb_prelock_empty),
@@ -82,11 +85,12 @@ The test results are stored in Tokutek's subversion source control system.
 
 See the [tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/tpch.readme) for more details.
 
-There are a set of data warehouse like queries that can be run on the TPC-H database.  We do not run these queries because
-* the MySQL query optimizer does not always generate a good plan for the query,
-* MySQL does no query parallelization, so the execution time is huge.
-
-We may want to run the queries on small scale TPC-H databases and compare the results to the expected result set.
+Future work
+* There are a set of data warehouse like queries that can be run on the TPC-H database.  We do not run these queries because
+  * the MySQL query optimizer does not always generate a good plan for the query,
+  * MySQL does no query parallelization, so the execution time is huge.
+* We can run the queries on small scale TPC-H databases and compare the results to the expected result set.
+* We can compare the table load times with the load times of previous test runs.
 
 ***
 ## Air traffic ontime test
@@ -94,6 +98,8 @@ We may want to run the queries on small scale TPC-H databases and compare the re
 The [run.atc.ontime.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.atc.ontime.bash) script loads air traffic onetime data into a MySQL database, checks the tables for correctness after the load, runs some queries on the data, and compares the result sets to the expected result sets.
 
 See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme) for more details.
+
+Future work
 
 ***
 ## Iibench and check test
