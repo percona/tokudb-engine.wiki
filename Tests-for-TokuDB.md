@@ -73,7 +73,7 @@ Future work
 ***
 ## TPC-H load and check test
 
-The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a TPC-H database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.  The test also builds a clustering index on the 'lineitem' table.
+The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a [TPC-H](http://www.tpc.org/tpch/default.asp) database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.  The test also builds a clustering index on the 'lineitem' table.
 
 The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that control
 * whether or not the loader is used to load the data (tokudb_prelock_empty),
@@ -117,7 +117,7 @@ Future work
 ## RQG
 
 ***
-## TPCC
+## [TPC-C](http://www.tpc.org/tpcc/default.asp)
 
 ***
 ## Sysbench
