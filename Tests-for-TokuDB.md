@@ -68,11 +68,15 @@ The test expects that a mysql build is installed in '/usr/local' and that mysqld
 The test results are stored in Tokutek's subversion source control system.
 
 ***
-## TPCH load and check test
+## TPC-H load and check test
 
-[run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash)
+The [run.tpch.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.tpch.bash) script loads a TPC-H database of a given scale factor, checks the table for correctness, dumps the table, and compares the dump to a dump of the same database that was stored in InnoDB.
 
-[tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/tpch.readme)
+The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  The install location and socket name can be overridden by a command line argument.
+
+The test results are stored in Tokutek's subversion source control system.
+
+See the [tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/tpch.readme) for more details.
 
 ***
 ## Air traffic ontime test
