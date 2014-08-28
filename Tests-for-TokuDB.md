@@ -26,7 +26,7 @@ egrep 'Completed:|valgrind_report' *.valgrind.out
 ```
 command gets a summary of the test results.
 
-***
+***[run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
 ## MySQL TokuDB tests on Maria 10
 
 The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-mariadb-10.0/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokUDB tests on a MariaDB 10.0 build.
@@ -38,7 +38,7 @@ egrep 'Completed:' *.out
 command gets a summary of the test results.
 
 ***
-## Sqlbench tests
+## Sqlbench
 
 The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.sql.bench.bash) script runs all of the sql bench tests with TokuDB.  
 
@@ -61,7 +61,9 @@ The test results are stored in Tokutek's subversion source control system.
 [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme)
 
 ***
-## Iibench
+## Iibench and check test
+
+[run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
 
 ***
 ## RQG
