@@ -5,8 +5,7 @@
 ***
 ## MySQL tests for TokuDB on Percona Server 5.6
 
-The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-percona-server-5.6/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokuDB tests on a Percona Server build.
-
+The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-percona-server-5.6/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokuDB tests on a Percona Server build.  The mysql test run results are stored in a bunch of files suffixed with '.out'.  ```egrep 'Completed:' *.out``` summarizes the test results.
 
 ***
 ## MySQL tests for TokuDB with Valgrind
