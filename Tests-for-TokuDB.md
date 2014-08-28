@@ -91,9 +91,9 @@ We may want to run the queries on small scale TPC-H databases and compare the re
 ***
 ## Air traffic ontime test
 
-[run.atc.ontime.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.atc.ontime.bash)
+The [run.atc.ontime.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.atc.ontime.bash) script loads air traffic onetime data into a MySQL database, checks the tables for correctness after the load, runs some queries on the data, and compares the result sets to the expected result sets.
 
-[atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme)
+See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme) for more details.
 
 ***
 ## Iibench and check test
