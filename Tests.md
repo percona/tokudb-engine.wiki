@@ -2,6 +2,8 @@
 
 [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash)
 
+The test results are stored in Tokutek's subversion source control system.
+
 ***
 ## MySQL tests for TokuDB on Percona Server 5.6
 
@@ -32,7 +34,11 @@ The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-mariadb-10.0
 ***
 ## Sqlbench tests
 
-The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.sql.bench.bash) script runs all of the sql bench tests with TokuDB.  The primary reason for running these tests with TokuDB is to expose TokuDB to a wide range of SQL statements.  Historically, running these tests have exposed several bugs in the TokuDB storage engine.  Another reason for running these tests with TokuDB is to find performance changes between different versions of TokuDB software.
+The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.sql.bench.bash) script runs all of the sql bench tests with TokuDB.  
+
+The primary reason for running these tests with TokuDB is to expose TokuDB to a wThe test results are stored in Tokutek's subversion source control system.The test results are stored in Tokutek's subversion source control system.The test results are stored in Tokutek's subversion source control system.ide range of SQL statements.  Historically, running these tests have exposed several bugs in the TokuDB storage engine.  Another reason for running these tests with TokuDB is to find performance changes between different versions of TokuDB software.
+
+The test results are stored in Tokutek's subversion source control system.
 
 ***
 ## TPCH load and check test
