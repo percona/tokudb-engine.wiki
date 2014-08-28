@@ -28,7 +28,7 @@ command gets a summary of the test results.
 
 The [run.mysql.tokudb.tests.with.valgrind.bash](https://github.com/Tokutek/tokudb-percona-server-5.6/blob/master/run.mysql.tokudb.tests.with.valgrind.bash) script runs all of the TokuDB tests on a Percona Server build with mysqld running under valgrind.  The Percona Server build should be compiled with the debug and valgrind flags.  The big tests are not run since they take too long.  Without the big tests, this script takes about 8 hours to run.
 
-The script is run from the mysql test directory.
+The script is run from the mysql test directory.https://code.launchpad.net/sysbench
 ```
 cd mysql-test
 run.mysql.tokudb.tests.with.valgrind.bash
@@ -116,6 +116,8 @@ Future work
 ***
 ## RQG
 
+[RQG](https://launchpad.net/randgen)
+
 ***
 ## TPC-C
 
@@ -126,6 +128,7 @@ Future work
 ***
 ## Sysbench
 
+[sysbench](https://code.launchpad.net/sysbench)
 
 ***
 ## Hot Backup
