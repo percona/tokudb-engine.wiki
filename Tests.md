@@ -24,14 +24,6 @@ The mysql test run results are stored in a bunch of files suffixed with '.valgri
 ```
 egrep 'Completed:|valgrind_report' *.valgrind.out
 ```
-command gets a summary of the test results.The mysql test run results are stored in a bunch of files suffixed with '.out'.  The 
-```
-egrep 'Completed:' *.out
-``` 
-command gets a summary of the test results.The mysql test run results are stored in a bunch of files suffixed with '.out'.  The 
-```
-egrep 'Completed:' *.out
-``` 
 command gets a summary of the test results.
 
 ***
