@@ -42,7 +42,7 @@ command gets a summary of the test results.
 
 ## MySQL TokuDB tests on Maria 10
 
-The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-mariadb-10.0/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokUDB tests on a MariaDB 10.0 build.
+The [run.mysql.tokudb.tests.bash](https://github.com/Tokutek/tokudb-mariadb-10.0/blob/master/run.mysql.tokudb.tests.bash) script runs all of the TokuDB tests on a MariaDB 10.0 build.
 
 The script is run from the mysql test directory.
 ```
