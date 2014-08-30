@@ -1,5 +1,5 @@
 ## Status
-In progress
+GA for Percona Server 5.6
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10305/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
