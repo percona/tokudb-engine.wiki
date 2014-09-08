@@ -4,20 +4,20 @@ Slave lag.
 Caused by the slave hitting CPU	and I/O	bottlenecks.
 
 ## Objectives
-### No disk read cost.
+No disk read cost.
 
-### Amortized disk write cost.
+Amortized disk write cost.
 
-### Reduced number of fsyncs.
+Reduced number of fsyncs.
 
-### Amortized fsync cost.
+Amortized fsync cost.
 
 ## Replication events
-### Write rows log event.
+Write rows log event.
 
-### Delete rows log event.
+Delete rows log event.
 
-### Update rows log event.
+Update rows log event.
 
 ## Fsyncs
 Durability
