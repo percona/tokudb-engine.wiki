@@ -1,10 +1,9 @@
-
-== Replication Slave Performance ==
+## Replication Slave Performance
 Slave lag.
 
 Caused by the slave hitting CPU	and I/O	bottlenecks.
 
-== Objectives ==
+## Objectives
 No disk read cost.
 
 Amortized disk write cost.
@@ -13,14 +12,14 @@ Reduced number of fsyncs.
 
 Amortized fsync cost.
 
-== Replication events ==
+## Replication events
 Write rows log event.
 
 Delete rows log event.
 
 Update rows log event.
 
-== Fsyncs ==
+## Fsyncs
 Durability
 
 2PC transactions
@@ -29,19 +28,19 @@ master.info
 
 relay.info
 
-== Parallel replication ==
+## Parallel replication
 Per database parallelism in MySQL 5.6.
 
 GTID based parallelism in MariaDB 10.0.
 
-== MySQL master configuration ==
+## MySQL master configuration
 binlog_format=ROW (default STATEMENT)
 Put the row image into the binary log.
 
 binlog_row_image=FULL (default FULL)
 Put the full row image into the binary log.
 
-== MySQL slave configuration ==
+## MySQL slave configuration
 read_only=ON (default OFF)
 Run the slave in read only mode.
 
