@@ -35,9 +35,11 @@ GTID based parallelism in MariaDB 10.0.
 
 ## MySQL master configuration
 binlog_format=ROW (default STATEMENT)
+
 Put the row image into the binary log.
 
 binlog_row_image=FULL (default FULL)
+
 Put the full row image into the binary log.
 
 ## MySQL slave configuration
