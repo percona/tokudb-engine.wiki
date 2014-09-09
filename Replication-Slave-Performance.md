@@ -6,7 +6,7 @@ Caused by the slave hitting CPU	and I/O	bottlenecks.
 ## Objectives for slave replication
 No fractal tree reads for write, delete, and update replication events.
 
-Amortized fractal tree write costs for write, delete, and update replication events.
+Amortized fractal tree write cost for write, delete, and update replication events.
 
 Reduced number of fsyncs.
 
