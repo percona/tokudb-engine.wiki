@@ -70,7 +70,7 @@ Turn off row lookups for a delete row log event or an update row log event.
 
 tokudb_rpl_lookup_row_delay=MILLISECONDS (default 0).   Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
-== MySQL Tests ==
+## MySQL Tests
 table t(a) no pk;
 
 table t(a, pk(a));
@@ -79,10 +79,10 @@ table t(a, b, pk(b));
 
 table t(a, b, pk(a), unique(b));
 
-=== Write rows ===
+### Write rows
 
-=== Delete rows ===
+### Delete rows
 
-=== Update rows ===
+### Update rows
 
 
