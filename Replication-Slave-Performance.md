@@ -86,8 +86,20 @@ table t(a, b, pk(b));
 table t(a, b, pk(a), unique(b));
 
 ### Write rows
+Read only slave ON/OFF.
+
+tokudb_rpl_unique_checks ON/OFF.
+
+Primary key uniqueness checks delay.
+
+Secondary key uniqueness checks delay.
 
 ### Delete rows
+Read only slave ON/OFF.
+
+tokudb_rpl_looks_rows ON/OFF.
+
+binlog_row_images FULL, !=FULL.
 
 ### Update rows
 
