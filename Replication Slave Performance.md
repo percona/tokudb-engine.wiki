@@ -94,6 +94,8 @@ Primary key uniqueness checks delay.
 
 Secondary key uniqueness checks delay.
 
+Client on master unique_checks ON/OFF.
+
 ### Delete rows
 Read only slave ON/OFF.
 
