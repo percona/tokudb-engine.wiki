@@ -45,7 +45,7 @@ sync_binlog=ON
 binlog_format=ROW (default STATEMENT).
 Put the row image into the binary log.
 
-binlog_row_image=FULL (default FULL, > 5.5).
+binlog_row_image=FULL (default FULL, MySQL 5.6).
 Put the full row image into the binary log.
 
 ## MySQL slave configuration
