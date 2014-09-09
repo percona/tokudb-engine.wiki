@@ -3,8 +3,8 @@ Slave lag.
 
 Caused by the slave hitting CPU	and I/O	bottlenecks.
 
-## Objectives
-No disk read cost.
+## Objectives for slave replication
+No disk read cost for writes, deletes, and updates.
 
 Amortized disk write cost.
 
