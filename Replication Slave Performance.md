@@ -34,9 +34,9 @@ Per database parallelism in MySQL 5.6.
 GTID based parallelism in MariaDB 10.0.
 
 ## MySQL master configuration
-server-id=N
+server-id=
 
-log-bin=mysql-bin
+log-bin=
 
 sync_binlog=ON
 
@@ -47,18 +47,18 @@ binlog_row_image=FULL (default FULL).
 Put the full row image into the binary log.
 
 ## MySQL slave configuration
-server-id=N
+server-id=
 
 read_only=ON (default OFF).
 Run the slave in read only mode.
 
 master_info_repository=TABLE
 
-sync_master_info
+sync_master_info=1
 
 relay_log_info_repository=TABLE
 
-sync_relay_log_info
+sync_relay_log_info=1
 
 tokudb_rpl_unique_checks=OFF (default ON).
 Turn off tokudb unique checks for a write row log event or an update row log event.
