@@ -4,9 +4,9 @@ Slave lag.
 Caused by the slave hitting CPU	and I/O	bottlenecks.
 
 ## Objectives for slave replication
-No disk read cost for writes, deletes, and updates.
+No fractal tree reads for write, delete, and update replication events.
 
-Amortized disk write cost.
+Amortized fractal tree write costs for write, delete, and update replication events.
 
 Reduced number of fsyncs.
 
