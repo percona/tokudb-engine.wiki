@@ -34,6 +34,12 @@ Per database parallelism in MySQL 5.6.
 GTID based parallelism in MariaDB 10.0.
 
 ## MySQL master configuration
+server-id=N
+
+log-bin=mysql-bin
+
+sync_binlog=ON
+
 binlog_format=ROW (default STATEMENT).
 Put the row image into the binary log.
 
@@ -41,6 +47,12 @@ binlog_row_image=FULL (default FULL).
 Put the full row image into the binary log.
 
 ## MySQL slave configuration
+server-id=N
+
+master_info_repository=TABLE
+
+relay_log_info_repository=TABLE
+
 read_only=ON (default OFF).
 Run the slave in read only mode.
 
