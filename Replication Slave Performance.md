@@ -14,6 +14,8 @@ Amortized fsync cost.
 
 ## Replication events
 Write rows log event.
+Turn off write row unique checks on the primary key and any secondary unique keys.
+Since the master replicated this event, there were no uniqueness violations on the master.  If the master and slave tables are in sync, then the slave does not need to redo the uniqueness checks.
 
 Delete rows log event.
 
