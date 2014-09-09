@@ -49,12 +49,16 @@ Put the full row image into the binary log.
 ## MySQL slave configuration
 server-id=N
 
+read_only=ON (default OFF).
+Run the slave in read only mode.
+
 master_info_repository=TABLE
+
+sync_master_info
 
 relay_log_info_repository=TABLE
 
-read_only=ON (default OFF).
-Run the slave in read only mode.
+sync_relay_log_info
 
 tokudb_rpl_unique_checks=OFF (default ON).
 Turn off tokudb unique checks for a write row log event or an update row log event.
