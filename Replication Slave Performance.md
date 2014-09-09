@@ -45,7 +45,7 @@ sync_binlog=ON
 binlog_format=ROW (default STATEMENT).
 Put the row image into the binary log.
 
-binlog_row_image=FULL (default FULL).
+binlog_row_image=FULL (default FULL, > 5.5).
 Put the full row image into the binary log.
 
 ## MySQL slave configuration
@@ -54,13 +54,17 @@ server-id=
 read_only=ON (default OFF).
 Run the slave in read only mode.
 
-master_info_repository=TABLE
+master_info_repository=TABLE (MySQL 5.6)
 
 sync_master_info=1
 
-relay_log_info_repository=TABLE
+relay_log_info_repository=TABLE (MySQL 5.6)
 
 sync_relay_log_info=1
+
+slave_parallel_workers (MySQL 5.6)
+
+slave_parallel_threads (MariaDB 10)
 
 tokudb_rpl_unique_checks=OFF (default ON).
 Turn off tokudb unique checks for a write row log event or an update row log event.
