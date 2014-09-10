@@ -77,32 +77,28 @@ Turn off row lookups for a delete row log event or an update row log event.
 tokudb_rpl_lookup_row_delay=MILLISECONDS (default 0).   Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
 ## MySQL Tests
-table t(a) no pk;
+Tables
+* table t(a) no pk;
+* table t(a, pk(a));
+* table t(a, b, pk(b));
+* table t(a, b, pk(a), unique(b));
 
-table t(a, pk(a));
-
-table t(a, b, pk(b));
-
-table t(a, b, pk(a), unique(b));
+Global config
+* Read only slave ON/OFF
+* Client on master unique_checks ON/OFF
+* binlog_row_images FULL/!FULL
 
 ### Write rows
-Read only slave ON/OFF.
-
-tokudb_rpl_unique_checks ON/OFF.
-
-Primary key uniqueness checks delay.
-
-Secondary key uniqueness checks delay.
-
-Client on master unique_checks ON/OFF.
+* tokudb_rpl_unique_checks ON/OFF
+* Primary key
+* Unique secondary key
 
 ### Delete rows
-Read only slave ON/OFF.
-
-tokudb_rpl_looks_rows ON/OFF.
-
-binlog_row_images FULL, !=FULL.
+* tokudb_rpl_lookup_rows ON/OFF
 
 ### Update rows
-
+* tokudb_rpl_unique_checks ON/OFF
+* Primary key
+* Unique secondary key
+* tokudb_rpl_lookup_rows ON/OFF
 
