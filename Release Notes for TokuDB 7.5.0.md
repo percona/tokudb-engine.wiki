@@ -46,7 +46,7 @@ TODO
 ### Use jemalloc 3.6.0
 * https://tokutek.atlassian.net/browse/DB-716
 
-### Add tokudb_support_xa control variable
+### Add tokudb_support_xa system variable
 * https://tokutek.atlassian.net/browse/DB-310
 * https://tokutek.atlassian.net/browse/DB-594
 
