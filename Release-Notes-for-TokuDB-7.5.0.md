@@ -34,6 +34,7 @@ In progress
   * https://mariadb.atlassian.net/browse/MDEV-6455
 
 ### Dirty upgrade
+* [Dirty Upgrade Feature Wiki](https://github.com/Tokutek/tokudb-engine/wiki/Dirty-Upgrade)
 * https://tokutek.atlassian.net/browse/DB-702
   * https://mariadb.atlassian.net/browse/MDEV-6173
 
