@@ -33,7 +33,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-485
 * https://tokutek.atlassian.net/browse/FT-312
 * https://tokutek.atlassian.net/browse/FT-584
-* https://tokutek.atlassian.net/browse/FT-590
+* https://tokutek.atlassian.net/browse/FT-590 (https://mariadb.atlassian.net/browse/MDEV-6455)
 
 ### Use jemalloc 3.6.0
 * https://tokutek.atlassian.net/browse/DB-716
