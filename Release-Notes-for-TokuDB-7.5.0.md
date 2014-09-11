@@ -11,11 +11,13 @@ In progress
 
 ### Speed up compound SQL statements using bulk fetch
 * https://mariadb.atlassian.net/browse/MDEV-5255
-* https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
-* https://tokutek.atlassian.net/browse/DB-500
 * https://tokutek.atlassian.net/browse/DB-505
+
+### Speed up large deletes
+* https://tokutek.atlassian.net/browse/DB-311
+* https://tokutek.atlassian.net/browse/DB-500
 
 ### Dirty upgrade
 * https://tokutek.atlassian.net/browse/DB-702
