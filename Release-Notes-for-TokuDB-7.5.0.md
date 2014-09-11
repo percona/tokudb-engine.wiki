@@ -34,12 +34,12 @@ In progress
   * https://mariadb.atlassian.net/browse/MDEV-6455
 
 ### Dirty upgrade
-* [Dirty Upgrade Feature Wiki](https://github.com/Tokutek/tokudb-engine/wiki/Dirty-Upgrade)
+* [Dirty upgrade feature description](https://github.com/Tokutek/tokudb-engine/wiki/Dirty-Upgrade)
 * https://tokutek.atlassian.net/browse/DB-702
   * https://mariadb.atlassian.net/browse/MDEV-6173
 
 ### Read free replication
-* [Read free replication feature](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
+* [Read free replication feature description](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
 * https://tokutek.atlassian.net/browse/DB-714
 
 ### Multiple directory hot backup
@@ -51,7 +51,6 @@ TODO
 ### Add tokudb_support_xa system variable
 * https://tokutek.atlassian.net/browse/DB-310
 * https://tokutek.atlassian.net/browse/DB-594
-
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
