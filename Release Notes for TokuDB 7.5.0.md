@@ -39,6 +39,7 @@ In progress
   * https://mariadb.atlassian.net/browse/MDEV-6173
 
 ### Read free replication
+* [Read free replication feature](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
 * https://tokutek.atlassian.net/browse/DB-714
 
 ### Multiple directory hot backup
