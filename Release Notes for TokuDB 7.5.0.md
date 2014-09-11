@@ -9,7 +9,7 @@ In progress
 ### Rebase MariaDB 5.5.39
 * https://tokutek.atlassian.net/browse/DB-574
 
-### Bulk fetch
+### Speed up compound SQL statements using bulk fetch
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
@@ -28,7 +28,12 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-712
 
 ### Fractal tree improvements
-Lots.
+* https://tokutek.atlassian.net/browse/DB-471
+* https://tokutek.atlassian.net/browse/DB-474
+* https://tokutek.atlassian.net/browse/DB-485
+* https://tokutek.atlassian.net/browse/FT-312
+* https://tokutek.atlassian.net/browse/FT-584
+* https://tokutek.atlassian.net/browse/FT-590
 
 ### Use jemalloc 3.6.0
 * https://tokutek.atlassian.net/browse/DB-716
@@ -38,6 +43,7 @@ Lots.
 * https://tokutek.atlassian.net/browse/DB-594
 
 ### Multiple directory hot backup
+TODO
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
