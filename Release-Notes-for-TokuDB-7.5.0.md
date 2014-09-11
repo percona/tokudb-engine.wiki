@@ -3,6 +3,12 @@ In progress
 
 ## Release notes
 
+### Rebase MySQL 5.5.39
+* https://tokutek.atlassian.net/browse/DB-621
+
+### Rebase MariaDB 5.5.39
+* https://tokutek.atlassian.net/browse/DB-574
+
 ### Bulk fetch
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-498
