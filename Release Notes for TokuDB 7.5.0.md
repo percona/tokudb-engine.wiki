@@ -10,6 +10,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-574
 
 ### Speed up compound SQL statements using bulk fetch
+* https://mariadb.atlassian.net/browse/MDEV-5255
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
@@ -18,6 +19,7 @@ In progress
 
 ### Dirty upgrade
 * https://tokutek.atlassian.net/browse/DB-702
+  * https://mariadb.atlassian.net/browse/MDEV-6173
 
 ### Read free replication
 * https://tokutek.atlassian.net/browse/DB-714
@@ -33,7 +35,8 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-485
 * https://tokutek.atlassian.net/browse/FT-312
 * https://tokutek.atlassian.net/browse/FT-584
-* https://tokutek.atlassian.net/browse/FT-590 (https://mariadb.atlassian.net/browse/MDEV-6455)
+* https://tokutek.atlassian.net/browse/FT-590
+  * https://mariadb.atlassian.net/browse/MDEV-6455
 
 ### Use jemalloc 3.6.0
 * https://tokutek.atlassian.net/browse/DB-716
