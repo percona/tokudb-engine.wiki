@@ -19,13 +19,6 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-500
 
-### Dirty upgrade
-* https://tokutek.atlassian.net/browse/DB-702
-  * https://mariadb.atlassian.net/browse/MDEV-6173
-
-### Read free replication
-* https://tokutek.atlassian.net/browse/DB-714
-
 ### Normalize TokuDB information schema's
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
@@ -40,6 +33,16 @@ In progress
 * https://tokutek.atlassian.net/browse/FT-590
   * https://mariadb.atlassian.net/browse/MDEV-6455
 
+### Dirty upgrade
+* https://tokutek.atlassian.net/browse/DB-702
+  * https://mariadb.atlassian.net/browse/MDEV-6173
+
+### Read free replication
+* https://tokutek.atlassian.net/browse/DB-714
+
+### Multiple directory hot backup
+TODO
+
 ### Use jemalloc 3.6.0
 * https://tokutek.atlassian.net/browse/DB-716
 
@@ -47,8 +50,6 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-310
 * https://tokutek.atlassian.net/browse/DB-594
 
-### Multiple directory hot backup
-TODO
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
