@@ -11,13 +11,16 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-505
 
 ### Dirty upgrade
+* https://tokutek.atlassian.net/browse/DB-702
 
 ### Read free replication
+* https://tokutek.atlassian.net/browse/DB-714
 
 ### Normalized TokuDB information schema's
 * https://tokutek.atlassian.net/browse/DB-712
 
 ### Fractal tree improvements
+Lots.
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
