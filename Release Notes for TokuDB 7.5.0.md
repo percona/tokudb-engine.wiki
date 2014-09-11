@@ -26,7 +26,7 @@ In progress
 ### Read free replication
 * https://tokutek.atlassian.net/browse/DB-714
 
-### Normalized TokuDB information schema's
+### Normalize TokuDB information schema's
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
 * https://tokutek.atlassian.net/browse/DB-712
