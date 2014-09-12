@@ -16,9 +16,8 @@ Amortized fsync cost.
 When the client uses row based replication, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
 
 Write rows log event
-* The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
-* TokuDB can avoid unique checks on the primary key and any secondary unique keys. Since the master replicated this event, there were no uniqueness violations on the master.  If the slave is read only, then the uniqueness checks can be avoided.
-* TokuDB will handle the write row event by putting a fractal tree insert message into the fractal tree.  This has amortized cost.
+* TokuDB can avoid unique checks on the primary key and any secondary unique keys. Since the master replicated this event, there were no uniqueness violations on the master.  If the slave is read only, then the uniqueness checks can be avoided.  The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
+* TokuDB handles the write row event by putting a fractal tree insert message into the fractal tree.  This has amortized write cost.
 
 Delete rows log event
 * TODO
