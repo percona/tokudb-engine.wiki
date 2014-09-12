@@ -46,7 +46,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-714
 
 ### XA recovery
-* [MySQL bug description](http://bugs.mysql.com/bug.php?id=70860)
+* [MySQL tc-heuristic-recover bug description](http://bugs.mysql.com/bug.php?id=70860)
 * https://tokutek.atlassian.net/browse/DB-722
 * https://tokutek.atlassian.net/browse/FT-308
 
