@@ -19,7 +19,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-500
 
-### Normalize TokuDB information schema's
+### Simplify TokuDB information schema's
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
 * https://tokutek.atlassian.net/browse/DB-712
