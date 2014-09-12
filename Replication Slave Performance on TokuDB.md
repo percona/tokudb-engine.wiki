@@ -13,7 +13,7 @@ Reduced number of fsyncs.
 Amortized fsync cost.
 
 ## Replication events
-When the client uses row based replication, an image of the row is written into the binary log for write, delete, and update events.  The slave can use the row images from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
+When the client uses row based replication, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
 
 Write rows log event
 * The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
