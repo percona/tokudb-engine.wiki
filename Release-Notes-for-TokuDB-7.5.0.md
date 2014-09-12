@@ -9,6 +9,9 @@ In progress
 ### Rebase MariaDB 5.5.39
 * https://tokutek.atlassian.net/browse/DB-574
 
+### Multiple directory hot backup
+* https://tokutek.atlassian.net/browse/DB-723
+
 ### Speed up selects with bulk fetch
 * https://mariadb.atlassian.net/browse/MDEV-5255
 * https://tokutek.atlassian.net/browse/DB-498
@@ -41,9 +44,6 @@ In progress
 ### Read free replication
 * [Read free replication feature description](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
 * https://tokutek.atlassian.net/browse/DB-714
-
-### Multiple directory hot backup
-TODO
 
 ### XA recovery
 * https://tokutek.atlassian.net/browse/DB-722
