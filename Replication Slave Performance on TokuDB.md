@@ -13,9 +13,10 @@ Reduced number of fsyncs.
 Amortized fsync cost.
 
 ## Replication events
+When the client uses row based replication, an image of the row is written into the binary log for write, delete, and update events.  The slave can use the row images from the binary log to avoid reading the row.  This read free replication design can remove potentially reduce the I/O load on the slave significantly.
+
 Write rows log event.
-Turn off write row unique checks on the primary key and any secondary unique keys.
-Since the master replicated this event, there were no uniqueness violations on the master.  If the master and slave tables are in sync, then the slave does not need to redo the uniqueness checks.
+* Turn off write row unique checks on the primary key and any secondary unique keys. Since the master replicated this event, there were no uniqueness violations on the master.  If the master and slave tables are in sync, then the slave does not need to redo the uniqueness checks.
 
 Delete rows log event.
 
