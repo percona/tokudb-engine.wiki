@@ -19,7 +19,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-500
 
-### Simplify TokuDB information schema's
+### Simplify TokuDB information schema use
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
 * https://tokutek.atlassian.net/browse/DB-712
@@ -45,8 +45,9 @@ In progress
 ### Multiple directory hot backup
 TODO
 
-### 2PC
+### XA recovery
 * https://tokutek.atlassian.net/browse/DB-722
+  * http://bugs.mysql.com/bug.php?id=70860
 * https://tokutek.atlassian.net/browse/FT-308
 
 ### Add tokudb_support_xa system variable
