@@ -46,8 +46,8 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-714
 
 ### XA recovery
+* [MySQL bug description](http://bugs.mysql.com/bug.php?id=70860)
 * https://tokutek.atlassian.net/browse/DB-722
-  * http://bugs.mysql.com/bug.php?id=70860
 * https://tokutek.atlassian.net/browse/FT-308
 
 ### Add tokudb_support_xa system variable
