@@ -45,12 +45,16 @@ In progress
 ### Multiple directory hot backup
 TODO
 
-### Use jemalloc 3.6.0
-* https://tokutek.atlassian.net/browse/DB-716
+### 2PC
+* https://tokutek.atlassian.net/browse/DB-722
+* https://tokutek.atlassian.net/browse/FT-308
 
 ### Add tokudb_support_xa system variable
 * https://tokutek.atlassian.net/browse/DB-310
 * https://tokutek.atlassian.net/browse/DB-594
+
+### Use jemalloc 3.6.0
+* https://tokutek.atlassian.net/browse/DB-716
 
 ## Milestones
 https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
