@@ -9,13 +9,13 @@ In progress
 ### Rebase MariaDB 5.5.39
 * https://tokutek.atlassian.net/browse/DB-574
 
-### Speed up selects using bulk fetch
+### Speed up selects with bulk fetch
 * https://mariadb.atlassian.net/browse/MDEV-5255
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
 * https://tokutek.atlassian.net/browse/DB-505
 
-### Speed up large deletes
+### Speed up deletes with bulk fetch
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-500
 
