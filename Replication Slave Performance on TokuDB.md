@@ -6,11 +6,7 @@ Caused by the slave hitting CPU	and I/O	bottlenecks.
 ## Objectives for slave replication
 No fractal tree reads for write, delete, and update replication events.
 
-Amortized fractal tree write cost for write, delete, and update replication events.
-
-Reduced number of fsyncs.
-
-Amortized fsync cost.
+Fractional fsync cost for each replication event.
 
 ## Replication events
 When the row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
@@ -18,7 +14,7 @@ When the row based replication is used, an image of the row is written into the 
 Write rows log event
 * Since the master replicated this event, there were no uniqueness violations on the master.  If the slave is read only, then the uniqueness checks can be avoided.  The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.  TokuDB can avoid unique checks on the primary key and any secondary unique keys for write rows log events.
 * TokuDB handles the write row event by putting a fractal tree insert message into the fractal tree.  This has amortized write cost.
-* The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write events.
+* The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write replication events.
 
 Delete rows log event
 * The MySQL slave uses the row image to read the row from the table even though the entire row image is already in the binlog. Why?
@@ -36,6 +32,8 @@ Durability
 master.info
 
 relay.info
+
+## Reduced fsync's
 
 ## Parallel replication
 Per database parallelism in MySQL 5.6.
