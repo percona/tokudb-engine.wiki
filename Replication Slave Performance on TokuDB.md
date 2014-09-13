@@ -78,10 +78,10 @@ Turn off tokudb unique checks for a write row log event or an update row log eve
 
 tokudb_rpl_unique_checks_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the unique checks query.
 
-tokudb_rpl_lookup_row=OFF (default ON).
+tokudb_rpl_lookup_rows=OFF (default ON).
 Turn off row lookups for a delete row log event or an update row log event.
 
-tokudb_rpl_lookup_row_delay=MILLISECONDS (default 0).   Simulate a long disk read by sleeping for some time prior to the row lookup query.
+tokudb_rpl_lookup_rows_delay=MILLISECONDS (default 0).   Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
 ## MySQL Tests
 Tables
