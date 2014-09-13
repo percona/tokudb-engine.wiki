@@ -21,11 +21,11 @@ Write rows log event
 * The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write events.
 
 Delete rows log event
-* The MySQL slave insists on reading the row from the storage engine when processing a delete rows binlog event even though the entire row image is already available in the binlog.  There are several reasons for this.  
-  * TODO
+* The MySQL slave uses the row image to read the row from the table even though the entire row image is already in the binlog. Why?
 * TODO
 
 Update rows log event
+* The MySQL slave uses the row image to read the row from the table even though the entire row image is already in the binlog. Why?
 * TODO
 
 ## Fsyncs
