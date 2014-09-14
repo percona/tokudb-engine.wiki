@@ -22,7 +22,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-311
 * https://tokutek.atlassian.net/browse/DB-500
 
-### Simplify TokuDB information schema use
+### Simplify using the TokuDB information schema tables
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
 * https://tokutek.atlassian.net/browse/DB-712
