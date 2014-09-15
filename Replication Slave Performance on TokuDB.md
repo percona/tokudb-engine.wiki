@@ -10,7 +10,6 @@ Causes
 Solutions
 * No fractal tree reads for write, delete, and update replication events.
 * Fractional fsync cost for each replication event.
-* Parallel slave replication.
 
 ## Read free replication
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
