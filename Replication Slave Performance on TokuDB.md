@@ -1,6 +1,8 @@
 ## Replication Slave Performance on TokuDB
 Slave lag.
 
+Slow read query performance on the slave.
+
 Caused by the slave hitting CPU	and I/O	bottlenecks.
 
 ## Objectives for slave replication
