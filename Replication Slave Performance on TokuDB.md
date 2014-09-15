@@ -11,21 +11,22 @@ No fractal tree reads for write, delete, and update replication events.
 Fractional fsync cost for each replication event.
 
 ## Replication events
-When the row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
+When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
 
 Write rows log event
-* The MySQL slave will stop replication if the row can not be inserted into the table. For example, if there is a uniqueness violation on the slave, then the MySQL slave stops.
+* The replication slave will stop replication if the row can not be inserted into the table. For example, if there is a uniqueness violation on the slave, then the MySQL slave stops.
 * Since the master replicated this event, there were no uniqueness violations on the master.  If the slave is read only, then the uniqueness checks can be avoided.  The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read. 
 * TokuDB can avoid unique checks on the primary key and any secondary unique keys for write rows log events.
 * TokuDB handles the write row event by constructing a fractal tree insert message from the binlog write event row images and putting a fractal tree insert message into the fractal tree.  This has amortized write cost.
 * The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write replication events.
 
 Delete rows log event
-* The MySQL slave uses the row image from the delete rows log event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
-* TODO
+* The replication slave uses the row image from the delete rows log event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
+* The delete row log event exists if the master successfully deleted the row.
+* If the slave 
 
 Update rows log event
-* The MySQL slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
+* The replication slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
 * TODO
 
 ## Fsyncs
