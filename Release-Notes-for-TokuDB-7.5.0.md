@@ -26,6 +26,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-703
 * https://tokutek.atlassian.net/browse/DB-704
 * https://tokutek.atlassian.net/browse/DB-712
+* https://tokutek.atlassian.net/browse/DB-718
 
 ### Fractal tree improvements
 * https://tokutek.atlassian.net/browse/DB-471
