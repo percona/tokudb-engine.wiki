@@ -30,8 +30,8 @@ Update rows log event
 * The replication slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
 * TODO
 
-## Fractional fsync cost
-Where are the fsync's
+## Fractional fsync cost per replication event
+Where are the fsync's?
 * 2PC transactions
 * relay log
 * relay.info
