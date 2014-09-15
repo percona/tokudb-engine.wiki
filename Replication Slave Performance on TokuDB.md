@@ -16,14 +16,16 @@ Solutions
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row from the table.  This read free replication design can reduce the I/O load on the slave significantly.
 
 Write rows log event
-* Since the master put the write rows event into the log, there were no uniqueness violations on the master.  
-* The replication slave will stop replication if the row can not be inserted into the table. For example, if there is a uniqueness violation on the slave, then the MySQL slave stops.
-* If the slave is read only, then the uniqueness checks can be avoided.  The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
+* When the master successfully inserts a row into a table, it puts a write rows event into the log.
+* There must have been no uniqueness violations on the master.
+* The slave will stop replication if there is a uniqueness violation when it tries to write the row.
+* The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
+* If the slave is read only, then the uniqueness checks can be avoided since the slave only replication events can change a table.
 * TokuDB avoids the unique checks on the primary key and any secondary unique keys for write rows log events.  TokuDB handles the write row event by constructing a fractal tree insert message from the binlog write event row images and putting a fractal tree insert message into the fractal tree.  This has amortized write cost.  The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write replication events.
 
 Delete rows log event
-* Since the master put the delete rows event into the log, it must have successfully deleted the row from the table.
-* The replication slave uses the row image from the delete rows log event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
+* When the master successfully deletes a row from the table with row based replication, it puts a delete rows event into the log.
+* The replication slave uses the row image from the delete rows event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
 * TODO
 
 Update rows log event
