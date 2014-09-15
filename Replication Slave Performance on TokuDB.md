@@ -1,14 +1,15 @@
 ## Replication Slave Performance on TokuDB
-Slave lag.
+Problems
+* Slave lag.
+* Slow read query performance on the slave.
 
-Slow read query performance on the slave.
+Causes
+* The slave hits an I/O bottleneck.
+* The single threaded slave does not have enough CPU to handle the replication stream.
 
-Caused by the slave hitting CPU	and I/O	bottlenecks.
-
-## Objectives for slave replication
-No fractal tree reads for write, delete, and update replication events.
-
-Fractional fsync cost for each replication event.
+Objectives for slave replication
+* No fractal tree reads for write, delete, and update replication events.
+* Fractional fsync cost for each replication event.
 
 ## Replication events
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
