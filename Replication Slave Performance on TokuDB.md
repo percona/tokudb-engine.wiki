@@ -12,7 +12,7 @@ Solutions
 * Fractional fsync cost for each replication event.
 * Parallel slave replication.
 
-## Replication events
+## Read free replication
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row.  This read free replication design can reduce the I/O load on the slave significantly.
 
 Write rows log event
@@ -31,21 +31,19 @@ Update rows log event
 * The replication slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
 * TODO
 
-## Fsyncs
-Durability
+## Fractional fsync cost
+Where are the fsync's
+* 2PC transactions
+* relay log
+* relay.info
+* master.info
 
-2PC transactions
+Reduced fsync's
+* TODO
 
-master.info
-
-relay.info
-
-## Reduced fsync's
-
-## Parallel replication
-Per database parallelism in MySQL 5.6.
-
-GTID based parallelism in MariaDB 10.0.
+Parallel replication
+* Per database parallelism in MySQL 5.6.
+* GTID based parallelism in MariaDB 10.0.
 
 ## MySQL master configuration
 server-id=
