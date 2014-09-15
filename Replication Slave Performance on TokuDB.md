@@ -7,7 +7,7 @@ Causes
 * The slave hits an I/O bottleneck.
 * The single threaded slave does not have enough CPU to handle the replication stream.
 
-Objectives for slave replication
+Solutions
 * No fractal tree reads for write, delete, and update replication events.
 * Fractional fsync cost for each replication event.
 * Parallel slave replication.
