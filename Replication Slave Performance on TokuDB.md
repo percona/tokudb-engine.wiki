@@ -56,6 +56,7 @@ Master variables
 
 Slave variables
 * server-id=
+* log-bin=
 * read_only=ON (default OFF). Run the slave in read only mode.
 * master_info_repository=TABLE (MySQL 5.6)
 * sync_master_info=1
