@@ -13,7 +13,8 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-723
 
 ### Speed up selects with bulk fetch
-* https://mariadb.atlassian.net/browse/MDEV-5255
+* [Slow select problem described by MDEV-5255](https://mariadb.atlassian.net/browse/MDEV-5255)
+* [Bulk fetch design](https://github.com/Tokutek/tokudb-engine/wiki/Bulk-Fetch)
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
 * https://tokutek.atlassian.net/browse/DB-505
