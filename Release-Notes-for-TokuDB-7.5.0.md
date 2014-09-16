@@ -13,7 +13,7 @@ In progress
 * https://tokutek.atlassian.net/browse/DB-723
 
 ### Speed up selects with bulk fetch
-* [Slow select problem described by MDEV-5255](https://mariadb.atlassian.net/browse/MDEV-5255)
+* [Slow select problem description in MDEV-5255](https://mariadb.atlassian.net/browse/MDEV-5255)
 * [Bulk fetch design](https://github.com/Tokutek/tokudb-engine/wiki/Bulk-Fetch)
 * https://tokutek.atlassian.net/browse/DB-498
 * https://tokutek.atlassian.net/browse/DB-499
@@ -39,12 +39,12 @@ In progress
   * https://mariadb.atlassian.net/browse/MDEV-6455
 
 ### Dirty upgrade
-* [Dirty upgrade feature description](https://github.com/Tokutek/tokudb-engine/wiki/Dirty-Upgrade)
+* [Dirty upgrade description](https://github.com/Tokutek/tokudb-engine/wiki/Dirty-Upgrade)
 * https://tokutek.atlassian.net/browse/DB-702
   * https://mariadb.atlassian.net/browse/MDEV-6173
 
 ### Read free replication
-* [Read free replication feature description](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
+* [Read free replication description](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
 * https://tokutek.atlassian.net/browse/DB-714
 
 ### XA recovery
