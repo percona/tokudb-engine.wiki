@@ -15,7 +15,13 @@ Solutions
 ## Read free replication
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row from the table.  This read free replication design can reduce the I/O load on the slave significantly.
 
-When handling write rows, delete rows, and update rows log events, a MySQL replication slave uses extra queries to verify various properties of the slave's version of the table.  For the write rows event, the table's storage engine does hidden queries to verify the uniqueness properties of the indexes on the table.  For the delete rows and update rows events, the MySQL replication slave looks up the row prior to deleting it or updating it, respectively.  
+When handling write rows, delete rows, and update rows log events, the MySQL replication slave uses extra queries to verify various properties of the slave's version of the table.  For the write rows event, the table's storage engine does hidden queries to verify the uniqueness properties of the indexes on the table.  For the delete rows and update rows events, the MySQL replication slave looks up the row prior to deleting it or updating it, respectively.
+
+The intent of these hidden queries is to detect differences between the master and slave versions of a table.  For a TokuDB fractal tree, these hidden queries have a very high cost.  If the keys are accessed in a random sequence, then each replication event will result in a point query.  For large tables, each point query result in a I/O read stall.  These stalls are fatal to the slave's performance, and result in large slave lags.  In addition, the reads detract from the I/O capacity of the slave and impact slave query performance.
+
+If the goal of replication is to maintain a version of a table on the slave that is eventually consistent with the master, then one can leverage the fact the binary log contains the entire row image that is necessary to execute the write, delete, or update events.  The replication slave can avoid the point queries.  There may be a need for a lower frequency check on the consistency between the master and the slave.
+
+Here is how TokuDB can be configured for read free replication.
 
 Write rows log event
 * When the master successfully inserts a row into a table, it puts a write rows event into the log.
@@ -28,11 +34,12 @@ Write rows log event
 Delete rows log event
 * When the master successfully deletes a row from the table with row based replication, it puts a delete rows event into the log.
 * The replication slave uses the row image from the delete rows event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
-* TODO
+* TokuDB can tell the replication slave to NOT read the row from the table prior to deleting it.  In this case, the slave uses the delete row image in the replication event to delete the row.
 
 Update rows log event
+* When the master successfully updates a row from the table with row based replication, it puts an update rows event into the log.
 * The replication slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
-* TODO
+* TokuDB can tell the repliation slave to NOT read the row from the table prior to updating it.  In this case, the slave uses the row images in the update replication event to update the row.
 
 ## Fractional fsync cost per replication event
 Where are the fsync's?
