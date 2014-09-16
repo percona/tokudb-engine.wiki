@@ -42,6 +42,10 @@ Update rows log event
 * TokuDB can tell the repliation slave to NOT read the row from the table prior to updating it.  In this case, the slave uses the row images in the update replication event to update the row.
 
 ## Fractional fsync cost per replication event
+How can we achieve less than 1 fsync per replication transaction commit?
+
+TODO explain this
+
 Where are the fsync's?
 * 2PC transactions
 * relay log
@@ -54,6 +58,9 @@ Reduced fsync's
 Parallel replication
 * Per database parallelism in MySQL 5.6.
 * GTID based parallelism in MariaDB 10.0.
+
+Group commit
+* TODO
 
 ## MySQL configuration
 Master variables
