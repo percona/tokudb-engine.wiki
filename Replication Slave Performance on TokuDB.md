@@ -46,46 +46,29 @@ Parallel replication
 * Per database parallelism in MySQL 5.6.
 * GTID based parallelism in MariaDB 10.0.
 
-## MySQL master configuration
-server-id=
+## MySQL configuration
+Master variables
+* server-id=
+* log-bin=
+* sync_binlog=ON
+* binlog_format=ROW (default STATEMENT).  Put the row image into the binary log.
+* binlog_row_image=FULL (default FULL, MySQL 5.6).  Put the full row image into the binary log.
 
-log-bin=
+Slave variables
+* server-id=
+* read_only=ON (default OFF). Run the slave in read only mode.
+* master_info_repository=TABLE (MySQL 5.6)
+* sync_master_info=1
+* relay_log_info_repository=TABLE (MySQL 5.6)
+* sync_relay_log_info=1
+* slave_parallel_workers (MySQL 5.6)
+* slave_parallel_threads (MariaDB 10)
 
-sync_binlog=ON
-
-binlog_format=ROW (default STATEMENT).
-Put the row image into the binary log.
-
-binlog_row_image=FULL (default FULL, MySQL 5.6).
-Put the full row image into the binary log.
-
-## MySQL slave configuration
-server-id=
-
-read_only=ON (default OFF).
-Run the slave in read only mode.
-
-master_info_repository=TABLE (MySQL 5.6)
-
-sync_master_info=1
-
-relay_log_info_repository=TABLE (MySQL 5.6)
-
-sync_relay_log_info=1
-
-slave_parallel_workers (MySQL 5.6)
-
-slave_parallel_threads (MariaDB 10)
-
-tokudb_rpl_unique_checks=OFF (default ON).
-Turn off tokudb unique checks for a write row log event or an update row log event.
-
-tokudb_rpl_unique_checks_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the unique checks query.
-
-tokudb_rpl_lookup_rows=OFF (default ON).
-Turn off row lookups for a delete row log event or an update row log event.
-
-tokudb_rpl_lookup_rows_delay=MILLISECONDS (default 0).   Simulate a long disk read by sleeping for some time prior to the row lookup query.
+TokuDB slave variables
+* tokudb_rpl_unique_checks=OFF (default ON).  Turn off tokudb unique checks for a write row log event or an update row log event.
+* tokudb_rpl_unique_checks_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the unique checks query.
+* tokudb_rpl_lookup_rows=OFF (default ON).  Turn off row lookups for a delete row log event or an update row log event.
+* tokudb_rpl_lookup_rows_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
 ## Basic MySQL tests
 Tables
