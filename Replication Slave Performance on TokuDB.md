@@ -20,7 +20,7 @@ Write rows log event
 * There must have been no uniqueness violations on the master.
 * The slave will stop replication if there is a uniqueness violation when it tries to write the row.
 * The cost of a uniqueness check is a point query into the tree, which can result in a costly I/O read.
-* If the slave is read only, then the uniqueness checks can be avoided since the slave only replication events can change a table.
+* If the slave is read only, then the uniqueness checks can be avoided since only replication events can change a table and the master already ran uniqueness checks.
 * TokuDB avoids the unique checks on the primary key and any secondary unique keys for write rows log events.  TokuDB handles the write row event by constructing a fractal tree insert message from the binlog write event row images and putting a fractal tree insert message into the fractal tree.  This has amortized write cost.  The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write replication events.
 
 Delete rows log event
