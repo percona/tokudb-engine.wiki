@@ -71,7 +71,9 @@ TokuDB slave variables
 * tokudb_rpl_lookup_rows=OFF (default ON).  Turn off row lookups for a delete row log event or an update row log event.
 * tokudb_rpl_lookup_rows_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
-## Basic MySQL tests
+## Tests
+
+### Basic MySQL tests
 Tables
 * table t(a) no pk;
 * table t(a, pk(a));
@@ -83,21 +85,21 @@ Global config
 * Client on master unique_checks ON/OFF
 * binlog_row_images FULL/!FULL
 
-### Write rows
+Write rows
 * tokudb_rpl_unique_checks ON/OFF
 * Primary key
 * Unique secondary key
 
-### Delete rows
+Delete rows
 * tokudb_rpl_lookup_rows ON/OFF
 
-### Update rows
+Update rows
 * tokudb_rpl_unique_checks ON/OFF
 * Primary key
 * Unique secondary key
 * tokudb_rpl_lookup_rows ON/OFF
 
-## Performance tests
+### Performance tests
 
-## Correctness tests
+### Correctness tests
 
