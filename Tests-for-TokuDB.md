@@ -33,10 +33,20 @@ Run tests
 ctest -j8 >ctest.out
 ```
 
+Expected results
+* All test should pass except
+  * [FT-285](https://tokutek.atlassian.net/browse/FT-285)
+  * [FT-286](https://tokutek.atlassian.net/browse/FT-286)
+  * A bunch of helgrind and drd tests
+
 Run tests with valgrind
 ```
 ctest -j8 -D ExperimentalMemCheck >ctest.valgrind.out
 ```
+
+* All test should pass except
+  * [FT-285](https://tokutek.atlassian.net/browse/FT-285)
+  * [FT-286](https://tokutek.atlassian.net/browse/FT-286)
 
 ***
 ## Fractal tree stress tests
@@ -62,6 +72,9 @@ Monitor the stress tests
 ```
 watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
 ```
+
+Expected results
+* No failures
 
 ***
 ## Hot Backup unit tests
