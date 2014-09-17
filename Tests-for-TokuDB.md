@@ -13,6 +13,9 @@ See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/at
 
 Future work
 * Run the test with various combinations of compression and loader memory.
+* Check query times
+
+Expected results: test passes with reasonable query times.
 
 ***
 ## Fractal tree tests
@@ -72,8 +75,7 @@ Monitor the stress tests
 watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
 ```
 
-Expected results
-* No failures
+Expected results: No failures
 
 ***
 ## Hot Backup unit tests
