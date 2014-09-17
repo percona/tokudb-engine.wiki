@@ -18,7 +18,7 @@ Future work
 * Check query times
 
 ***
-## Fractal tree tests
+## Fractal tree unit tests
 Get the code
 ```
 git clone -b ID git@github.com:Tokutek/ft-index ft-index
