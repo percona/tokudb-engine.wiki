@@ -1,3 +1,68 @@
+***
+## Air traffic ontime test
+
+The [run.atc.ontime.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.atc.ontime.bash) script loads air traffic onetime data into a MySQL database, checks the tables for correctness after the load, runs some queries on the data, and compares the result sets to the expected result sets.
+
+The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that control
+* whether or not the loader is used to load the data (tokudb_prelock_empty),
+* whether or not the loader compresses intermediate files (tokudb_load_save_space),
+* the compression algorithm used for the table (tokudb_row_format),
+* the amount of memory used for the loader (tokudb_loader_memory_size).
+
+See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme) for more details.
+
+Future work
+* Run the test with various combinations of compression and loader memory.
+
+***
+## Fractal tree tests
+Get the code
+```
+git clone -b ID git@github.com:Tokutek/ft-index ft-index
+git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
+```
+
+Build the code
+```
+cmake -DCMAKE_BUILD_TYPE=Release ../ft-index
+make -j8
+```
+
+Run tests
+```
+ctest -j8 >ctest.out
+```
+
+Run tests with valgrind
+```
+ctest -j8 -D ExperimentalMemCheck >ctest.valgrind.out
+```
+
+***
+## Fractal tree stress tests
+Get the data files
+```
+svn checkout --depth immediates https://svn.tokutek.com/tokudb
+cd svn.tokutek.com/tokudb/tokudb.data
+svn up --depth infinity 
+```
+
+Get the code
+```
+git clone -b ID git@github.com:Tokutek/ft-index ft-index
+git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
+```
+
+Start the stress tests
+```
+../ft-index/scripts/run.stress-tests.py --cc=gcc --cxx=g++ --log=$PWD/run.stress-tests.log --savedir=$PWD/savedir-logs --email=prohaska@tokutek.com --branch=tokudb-7.5.0-rc2 -j 8 --tokudb_data=$HOME/svn.tokutek.com/tokudb//tokudb.data --run_upgrade --double_upgrade --old_environments_dir=$HOME/svn.tokutek.com/tokudb/tokudb.data/old-stress-test-envs --add_old_version=4.2.0 --add_old_version=5.0.8 --add_old_version=5.2.7 --add_old_version=6.0.0 --add_old_version=6.1.0 --add_old_version=6.5.1 --add_old_version=6.6.3
+```
+
+Monitor the stress tests
+```
+watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
+```
+
 ## MySQL TokuDB tests on MySQL and MariaDB 5.5
 
 The [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash) script runs all of the mysql test suites including the TokuDB test suites.  This script only works for MySQL 5.5 and MariaDB 5.5.
@@ -92,21 +157,6 @@ Future work
 * We can run the queries on small scale TPC-H databases and compare the results to the expected result set.
 * We can compare the table load times with the load times of previous test runs.
 
-***
-## Air traffic ontime test
-
-The [run.atc.ontime.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.atc.ontime.bash) script loads air traffic onetime data into a MySQL database, checks the tables for correctness after the load, runs some queries on the data, and compares the result sets to the expected result sets.
-
-The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  There are command line arguments that control
-* whether or not the loader is used to load the data (tokudb_prelock_empty),
-* whether or not the loader compresses intermediate files (tokudb_load_save_space),
-* the compression algorithm used for the table (tokudb_row_format),
-* the amount of memory used for the loader (tokudb_loader_memory_size).
-
-See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme) for more details.
-
-Future work
-* Run the test with various combinations of compression and loader memory.
 
 ***
 ## Iibench and check test
@@ -145,55 +195,6 @@ TODO
 ***
 ## Replication
 TODO
-
-***
-## Fractal tree tests
-Get the code
-```
-git clone -b ID git@github.com:Tokutek/ft-index ft-index
-git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
-```
-
-Build the code
-```
-cmake -DCMAKE_BUILD_TYPE=Release ../ft-index
-make -j8
-```
-
-Run tests
-```
-ctest -j8 >ctest.out
-```
-
-Run tests with valgrind
-```
-ctest -j8 -D ExperimentalMemCheck >ctest.valgrind.out
-```
-
-***
-## Fractal tree stress tests
-Get the data files
-```
-svn checkout --depth immediates https://svn.tokutek.com/tokudb
-cd svn.tokutek.com/tokudb/tokudb.data
-svn up --depth infinity 
-```
-
-Get the code
-```
-git clone -b ID git@github.com:Tokutek/ft-index ft-index
-git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
-```
-
-Start the stress tests
-```
-../ft-index/scripts/run.stress-tests.py --cc=gcc --cxx=g++ --log=$PWD/run.stress-tests.log --savedir=$PWD/savedir-logs --email=prohaska@tokutek.com --branch=tokudb-7.5.0-rc2 -j 8 --tokudb_data=$HOME/svn.tokutek.com/tokudb//tokudb.data --run_upgrade --double_upgrade --old_environments_dir=$HOME/svn.tokutek.com/tokudb/tokudb.data/old-stress-test-envs --add_old_version=4.2.0 --add_old_version=5.0.8 --add_old_version=5.2.7 --add_old_version=6.0.0 --add_old_version=6.1.0 --add_old_version=6.5.1 --add_old_version=6.6.3
-```
-
-Monitor the stress tests
-```
-watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
-```
 
 ***
 ## Automation
