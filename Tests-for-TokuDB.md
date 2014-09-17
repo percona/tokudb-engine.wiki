@@ -64,6 +64,32 @@ watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] +
 ```
 
 ***
+## Hot Backup unit tests
+Get the code
+```
+git clone -b ID git@github.com:Tokutek/backup-enterprise
+```
+
+Build it
+```
+pushd backup-enterprise/backup
+mkdir build
+pushd build
+cmake ..
+make
+```
+
+Run the tests
+```
+ctest
+```
+
+Expected results
+```
+TODO
+```
+
+***
 ## Hot Backup
 TODO
 
