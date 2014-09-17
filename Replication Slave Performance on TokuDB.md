@@ -119,3 +119,7 @@ Update rows
 
 ### Correctness tests
 
+## Questions
+1. Are all of the key values included in the row images?
+
+
