@@ -33,20 +33,19 @@ Run tests
 ctest -j8 >ctest.out
 ```
 
-Expected results
-* All test should pass except
-  * [FT-285](https://tokutek.atlassian.net/browse/FT-285)
-  * [FT-286](https://tokutek.atlassian.net/browse/FT-286)
-  * A bunch of helgrind and drd tests
+Expected results: all test should pass except
+* [FT-285](https://tokutek.atlassian.net/browse/FT-285)
+* [FT-286](https://tokutek.atlassian.net/browse/FT-286)
+* A bunch of helgrind and drd tests
 
 Run tests with valgrind
 ```
 ctest -j8 -D ExperimentalMemCheck >ctest.valgrind.out
 ```
 
-* All test should pass except
-  * [FT-285](https://tokutek.atlassian.net/browse/FT-285)
-  * [FT-286](https://tokutek.atlassian.net/browse/FT-286)
+Expected results:  all test should pass except
+* [FT-285](https://tokutek.atlassian.net/browse/FT-285)
+* [FT-286](https://tokutek.atlassian.net/browse/FT-286)
 
 ***
 ## Fractal tree stress tests
