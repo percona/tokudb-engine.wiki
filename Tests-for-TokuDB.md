@@ -135,6 +135,15 @@ egrep 'Completed:' *.out
 command gets a summary of the test results.
 
 ***
+## Replication
+TODO
+
+***
+## RQG
+
+[RQG](https://launchpad.net/randgen)
+
+***
 ## Sqlbench
 
 The [run.sql.bench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.sql.bench.bash) script runs all of the sql bench tests with TokuDB.  
@@ -147,6 +156,20 @@ The test results are stored in Tokutek's subversion source control system.
 
 Future work
 * The sql bench test times could be compared with other releases.
+
+***
+## Sysbench
+
+[sysbench](https://code.launchpad.net/sysbench)
+
+***
+## TPC-C
+
+[TPC-C](http://www.tpc.org/tpcc/default.asp)
+
+[tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
+
+
 
 ***
 ## TPC-H load and check test
@@ -170,32 +193,8 @@ Future work
 * We can run the queries on small scale TPC-H databases and compare the results to the expected result set.
 * We can compare the table load times with the load times of previous test runs.
 
-
-
-***
-## RQG
-
-[RQG](https://launchpad.net/randgen)
-
-***
-## Sysbench
-
-[sysbench](https://code.launchpad.net/sysbench)
-
-***
-## TPC-C
-
-[TPC-C](http://www.tpc.org/tpcc/default.asp)
-
-[tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
-
-
 ***
 ## Upgrade
-TODO
-
-***
-## Replication
 TODO
 
 ***
