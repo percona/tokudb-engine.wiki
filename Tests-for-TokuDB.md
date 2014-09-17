@@ -63,6 +63,19 @@ Monitor the stress tests
 watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
 ```
 
+***
+## Hot Backup
+TODO
+
+***
+## Hot Indexing
+TODO
+
+***
+## Iibench and check test
+
+[run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
+
 ## MySQL TokuDB tests on MySQL and MariaDB 5.5
 
 The [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.mysql.tests.bash) script runs all of the mysql test suites including the TokuDB test suites.  This script only works for MySQL 5.5 and MariaDB 5.5.
@@ -158,15 +171,16 @@ Future work
 * We can compare the table load times with the load times of previous test runs.
 
 
-***
-## Iibench and check test
-
-[run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
 
 ***
 ## RQG
 
 [RQG](https://launchpad.net/randgen)
+
+***
+## Sysbench
+
+[sysbench](https://code.launchpad.net/sysbench)
 
 ***
 ## TPC-C
@@ -175,18 +189,6 @@ Future work
 
 [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
 
-***
-## Sysbench
-
-[sysbench](https://code.launchpad.net/sysbench)
-
-***
-## Hot Backup
-TODO
-
-***
-## Hot Indexing
-TODO
 
 ***
 ## Upgrade
