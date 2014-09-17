@@ -116,8 +116,11 @@ Update rows
 * tokudb_rpl_lookup_rows ON/OFF
 
 ### Performance tests
+* Master sysbench in memory (huge TokuDB cache table).
+* Slave sysbench out of memory (tiny TokuDB cache table).
 
 ### Correctness tests
+* Sysbench + Percona Toolkit pt-table-checksum
 
 ## Questions
 1. Are all of the key values included in the row images?
