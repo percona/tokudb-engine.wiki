@@ -111,7 +111,7 @@ prelocking the range has less overhead than locking each key that is iterated ov
 * All
   * Write lock ranges read
 
-## Select lock in share mode
+### Select lock in share mode
 * Serializable
   * Read lock ranges read
 * Others
