@@ -11,11 +11,11 @@ The test expects that a mysql build is installed in '/usr/local' and that mysqld
 
 See the [atc.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/atc.readme) for more details.
 
+Expected results: test passes with reasonable query times.
+
 Future work
 * Run the test with various combinations of compression and loader memory.
 * Check query times
-
-Expected results: test passes with reasonable query times.
 
 ***
 ## Fractal tree tests
@@ -46,7 +46,7 @@ Run tests with valgrind
 ctest -j8 -D ExperimentalMemCheck >ctest.valgrind.out
 ```
 
-Expected results:  all test should pass except
+Expected results:  all tests pass except
 * [FT-285](https://tokutek.atlassian.net/browse/FT-285)
 * [FT-286](https://tokutek.atlassian.net/browse/FT-286)
 
@@ -75,7 +75,7 @@ Monitor the stress tests
 watch "date; echo; awk '\$1 ~ /PASSED/ { pass[\$3] += 1 } /FAILED/ { fail[\$3] += 1 } END { print \"PASSED\"; for (k in pass) { print \"\\t\", k,"FAILED\"; for (k in fail) { print \"\\t\", k, fail[k] } }' run.stress-tests.log; echo; echo; grep '^FAILED' run.stress-tests.log | tac | head -n15"
 ```
 
-Expected results: No failures
+Expected results: all tests pass.
 
 ***
 ## Hot Backup unit tests
@@ -99,7 +99,7 @@ ctest
 
 Expected results
 ```
-TODO
+Hey, there are failures on CentOS 5 and Ubuntu 14.
 ```
 
 ***
@@ -117,6 +117,7 @@ TODO
 
 ***
 ## iibench performance
+TODO
 
 ## MySQL TokuDB tests on MySQL and MariaDB 5.5
 
@@ -125,6 +126,8 @@ The [run.mysql.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/mas
 The test expects that a mysql build is installed in '/usr/local'.  This location can be overridden by a command line argument.  The test runs all of the mysql test suites that it finds in the 'mysql-test' directory.
 
 The test results are stored in Tokutek's subversion source control system.
+
+Expected results: all tests pass.
 
 ***
 ## MySQL TokuDB tests on Percona Server 5.6
@@ -195,6 +198,8 @@ The primary reason for running these tests with TokuDB is to expose TokuDB to a 
 The test expects that a mysql build is installed in '/usr/local' and that mysqld is running on unix socket '/tmp/mysql.sock'.  The install location and socket name can be overridden by a command line argument.  The test runs all of the tests that it finds in the 'sql-bench' directory.
 
 The test results are stored in Tokutek's subversion source control system.
+
+Expected results:  all tests pass.
 
 Future work
 * The sql bench test times could be compared with other releases.
