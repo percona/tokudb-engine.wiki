@@ -72,9 +72,8 @@ git clone -b ID git@github.com:Tokutek/backup-enterprise
 
 Build it
 ```
-pushd backup-enterprise/backup
-mkdir build
-pushd build
+mkdir backup-enterprise/backup/build
+pushd backup-enterprise/backup/build
 cmake ..
 make
 ```
