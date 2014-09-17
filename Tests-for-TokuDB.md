@@ -72,9 +72,12 @@ TODO
 TODO
 
 ***
-## Iibench and check test
+## iibench and check table
 
 [run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
+
+***
+## iibench performance
 
 ## MySQL TokuDB tests on MySQL and MariaDB 5.5
 
@@ -168,8 +171,6 @@ Future work
 [TPC-C](http://www.tpc.org/tpcc/default.asp)
 
 [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
-
-
 
 ***
 ## TPC-H load and check test
