@@ -21,7 +21,7 @@ The intent of these hidden queries is to detect differences between the master a
 
 If the goal of replication is to maintain a version of a table on the slave that is eventually consistent with the master, then one can leverage the fact the binary log contains the entire row image that is necessary to execute the write, delete, or update events.  The replication slave can avoid the point queries.  There may be a need for a lower frequency check on the consistency between the master and the slave.
 
-Here is how TokuDB can be configured for read free replication.
+Here is how TokuDB uses read free replication.
 
 Write rows log event
 * When the master successfully inserts a row into a table, it puts a write rows event into the log.
