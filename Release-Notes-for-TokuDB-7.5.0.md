@@ -1,5 +1,7 @@
 ## Status
-In test
+MySQL 5.5.39 TokuDB 7.5.0 GA
+
+MariaDB 5.5.39 TokuDB 7.5.0 GA
 
 ## Release notes
 
