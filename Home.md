@@ -1,11 +1,10 @@
 ## Features
 * Write optimized fractal tree storage
-* [Compression](https://github.com/Tokutek/tokudb-engine/wiki/Compression)
 * Transactions with MVCC
+* [Compression](https://github.com/Tokutek/tokudb-engine/wiki/Compression)
 * [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
-* Progress tracking
-* Hot schema change
 * [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
+* Hot schema change
 * Hot table optimization
 * Replace and insert ignore speedups
 * Upsert speedups
@@ -13,6 +12,7 @@
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 * [Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
+* Progress tracking
 
 ## Future Features
 * Foreign keys
