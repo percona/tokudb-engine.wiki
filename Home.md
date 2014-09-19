@@ -64,6 +64,8 @@ List
 * [Air traffic ontime test](https://github.com/Tokutek/tokudb-engine/wiki/Air-traffic-ontime-test)
 * [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
 * [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
+* [Hot backup unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Hot-backup-unit-tests)
+* Hot backup
 
 ## Design
 * Alter Table
