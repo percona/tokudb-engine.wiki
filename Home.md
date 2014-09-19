@@ -30,7 +30,7 @@
 * [TokuDB 7.1.8](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.8)
 * [TokuDB 7.5.0](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.0)
 
-## Download
+## Downloads
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
 * [Download TokuDB for Percona Server 5.6](http://www.percona.com/downloads/)
@@ -48,26 +48,38 @@
 * [Port TokuDB to Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Percona-Server-5.6)
 * [Port TokuDB to WebScaleSQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
 
-## Build
+## Building TokuDB
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
 
-## Install
+## Installing TokuDB
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
-## Test
-All
-* [Tests for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Tests-for-TokuDB)
-
-List
+## Testing TokuDB
 * [Air traffic ontime test](https://github.com/Tokutek/tokudb-engine/wiki/Air-traffic-ontime-test)
 * [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
 * [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
 * [Hot backup unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Hot-backup-unit-tests)
 * Hot backup
+* Hot Indexing
+* iibench and check table
+* iibench performance
+* MySQL TokuDB tests on MySQL and MariaDB 5.5
+* MySQL TokuDB tests on Percona Server 5.6
+* MySQL TokuDB tests with Valgrind
+* MySQL TokuDB tests on Maria 10
+* Replication
+* RQG
+* Sqlbench
+* Sysbench
+* TokuDB storage engine tests
+* TPC-C
+* TPC-H load and check test
+* Upgrade
+* Automation
 
-## Design
+## Design Documents
 * Alter Table
 * [Analyze Table](https://github.com/Tokutek/tokudb-engine/wiki/Analyze-Table)
 * [Bulk Fetch] (https://github.com/Tokutek/tokudb-engine/wiki/Bulk-Fetch)
