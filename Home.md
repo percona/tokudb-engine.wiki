@@ -57,8 +57,10 @@
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
 ## Test
+All
 * [Tests for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Tests-for-TokuDB)
 
+List
 * [Air traffic ontime test](https://github.com/Tokutek/tokudb-engine/wiki/Air-traffic-ontime-test)
 * [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
 * [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
