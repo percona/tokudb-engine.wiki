@@ -14,8 +14,8 @@ See the [tpch.readme](https://github.com/Tokutek/tokudb-build-test/blob/master/t
 Expected results: all tests pass.
 
 Future work
-* There are a set of data warehouse like queries that can be run on the TPC-H database.  We do not run these queries because
+* There are a set of data warehouse like queries that can be run on the TPC-H database.  These queries are not currently run because
   * the MySQL query optimizer does not always generate a good plan for the query,
   * MySQL does no query parallelization, so the execution time is huge.
-* We can run the queries on small scale TPC-H databases and compare the results to the expected result set.
-* We can compare the table load times with the load times of previous test runs.
+* Run the queries on small scale TPC-H databases and compare the results to the expected result set.
+* The table load times can be compared with the load times of previous test runs.
