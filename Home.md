@@ -67,7 +67,7 @@
 * iibench performance
 * [MySQL TokuDB tests on MySQL and MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-MySQL-and-MariaDB-5.5)
 * [MySQL TokuDB tests on Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-Percona-Server-5.6)
-* MySQL TokuDB tests with Valgrind
+* [MySQL TokuDB tests with Valgrind](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-with-Valgrind)
 * MySQL TokuDB tests on Maria 10
 * Replication
 * RQG
