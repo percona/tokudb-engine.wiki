@@ -71,7 +71,7 @@
 * MySQL TokuDB tests on Maria 10
 * Replication
 * RQG
-* Sqlbench
+* [Sqlbench tests](https://github.com/Tokutek/tokudb-engine/wiki/Sqlbench-tests)
 * Sysbench
 * [TokuDB storage engine tests](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-storage-engine-tests)
 * TPC-C
