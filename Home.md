@@ -75,7 +75,7 @@
 * Sysbench
 * TokuDB storage engine tests
 * TPC-C
-* TPC-H load and check test
+* [TPC-H load and check test](https://github.com/Tokutek/tokudb-engine/wiki/TPC-H-load-and-check-test)
 * Upgrade
 * Automation
 
