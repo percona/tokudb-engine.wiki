@@ -1,7 +1,6 @@
 ## Status
-MySQL 5.5.39 TokuDB 7.5.0 GA
-
-MariaDB 5.5.39 TokuDB 7.5.0 GA
+* MySQL 5.5.39 TokuDB 7.5.0 GA
+* MariaDB 5.5.39 TokuDB 7.5.0 GA
 
 ## Release notes
 
@@ -62,6 +61,5 @@ MariaDB 5.5.39 TokuDB 7.5.0 GA
 * https://tokutek.atlassian.net/browse/DB-716
 
 ## Milestones
-https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
-
-https://tokutek.atlassian.net/browse/FT/fixforversion/10500/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
+* https://tokutek.atlassian.net/browse/DB/fixforversion/10633/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
+* https://tokutek.atlassian.net/browse/FT/fixforversion/10500/?selectedTab=com.atlassian.jira.jira-projects-plugin:version-issues-panel
