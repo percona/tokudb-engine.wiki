@@ -3,6 +3,7 @@
 ***
 ## Compression User Interface
 
+***
 ### Tokutek
 ```
 mysql> show variables like 'tokudb_row_format';
@@ -62,9 +63,11 @@ CREATE TABLE `t_lzma` (
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 ROW_FORMAT=TOKUDB_LZMA
 ```
 
+***
 ### Percona Server
 The user interface for TokuDB compression is the same as Tokutek's as it also uses the 'row_format' table option.
 
+***
 ### MariaDB 10
 ```
 MariaDB [test]> create table t_default (x int, y int);
@@ -120,9 +123,12 @@ CREATE TABLE `t_lzma` (
   `y` int(11) DEFAULT NULL
 ) ENGINE=TokuDB DEFAULT CHARSET=latin1 `compression`=tokudb_lzma
 ```
-
-***
-## Implementation
-
 ***
 ## Blogs
+* http://www.tokutek.com/2011/09/compression-benchmarking-size-vs-speed-i-want-both/
+* http://www.tokutek.com/2012/04/announcing-tokudb-v6-0-less-slave-lag-and-more-compression/
+* http://www.tokutek.com/2012/04/tokudb-v6-0-even-better-compression/
+* http://www.tokutek.com/2012/08/real-world-compression/
+* http://www.tokutek.com/2013/02/mongodb-fractal-tree-indexes-high-compression/
+* http://www.tokutek.com/2013/07/how-tokumx-gets-great-compression-for-mongodb/
+* http://www.tokutek.com/2014/06/tokumx-compression-performance-innovation-awards-mongodb-world-2014/
