@@ -222,3 +222,6 @@ Finally, the values for all of the columns in the key are concatenated from left
 If the key is a secondary key, the final value is the value for the primary key.  If there is no primary key defined for the table, a hidden big integer value is used for the primary key.
 
 For example, if there is a key of type 'int not null', and a range is described by 'ff0a000000' through '010b000000', then the range (10,-infinity) through (11,+infinity) is locked.
+
+## Blogs
+* http://www.tokutek.com/2014/03/lock-escalation-and-big-transactions-in-tokudb-and-tokumx/
