@@ -379,3 +379,4 @@
 * http://www.tokutek.com/2014/09/announcing-tokudb-v7-5-read-free-replication/
 * http://www.tokutek.com/2014/09/tokumx-2-0-preview-and-bug-hunt/
 * http://www.tokutek.com/2014/09/tokudb-v7-5-read-free-replication-the-benchmark/
+* http://www.tokutek.com/2014/09/tokudb-read-free-replication-details-and-use-cases/
