@@ -191,20 +191,22 @@ which shows that mysql 2 would have created a deadlock with mysql 1.
 ## Another deadlock example
 ```
 create table a (id int primary key, c int not null default 0);
+insert into a values (1,0);
 create table b (id int primary key, c int not null default 0);
+insert into b values (2,0)
 ```
 
 mysql 1>
 ```
 begin;
 update a set c=c+1 where id=1;
-update b set c=c+1 where id=1;
+update b set c=c-1 where id=2;
 ```
 
 mysql 2>
 ```
 begin;
-update b set c=c+1 where id=1;
+update b set c=c-1 where id=2;
 update a set c=c+1 where id=1;
 ```
 
