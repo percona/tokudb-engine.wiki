@@ -5,7 +5,7 @@
 * [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
 * [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Hot schema change
-* Hot table optimization
+* [Hot table optimization](https://github.com/Tokutek/tokudb-engine/wiki/Hot-table-optimization)
 * Replace and insert ignore speedups
 * Upsert speedups
 * Fast bulk loader
