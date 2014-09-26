@@ -1,10 +1,7 @@
 ## Feature Summary
 
 ***
-## Compression User Interface
-
-***
-### Tokutek
+## ompression User Interface on Tokutek's MySQL and MariaDB Builds
 ```
 mysql> show variables like 'tokudb_row_format';
 tokudb_zlib
@@ -64,11 +61,11 @@ CREATE TABLE `t_lzma` (
 ```
 
 ***
-### Percona Server
+## Compression User Interface on Percona Server
 The user interface for TokuDB compression is the same as Tokutek's as it also uses the 'row_format' table option.
 
 ***
-### MariaDB 10
+## Compression User Interface on MariaDB 10
 ```
 MariaDB [test]> create table t_default (x int, y int);
 
