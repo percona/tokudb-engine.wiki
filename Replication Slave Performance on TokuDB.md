@@ -126,4 +126,8 @@ Update rows
 1. Are all of the key values included in the row images?
 2. Does the table need a primary key defined?
 
+## Blogs
+* http://www.tokutek.com/2014/09/tokudb-v7-5-read-free-replication-the-benchmark/
+* http://www.tokutek.com/2014/09/tokudb-read-free-replication-details-and-use-cases/
+
 
