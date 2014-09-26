@@ -1,9 +1,8 @@
 # Lock Visualization in TokuDB
 
 TokuDB uses key range locks to implement serializable transactions.
-These locks are acquired as the transaction progresses.
-The locks are released when the transaction commits or aborts.
-This implements two phase locking.
+Locks are acquired as the transaction progresses and are released when the transaction commits or aborts.
+This lock protocol implements the two phase locking algorithm.
 
 TokuDB stores these locks in a data structure called the lock tree. 
 The lock tree stores the set of range locks granted to each transaction.
@@ -188,6 +187,28 @@ mysql 2> select @@tokudb_last_lock_timeout;
 | {"mysql_thread_id":2, "dbname":"./test/d-main", "requesting_txnid":529, "blocking_txnid":531, "key":"0001000000"} |
 which shows that mysql 2 would have created a deadlock with mysql 1.
 ```
+
+## Another deadlock example
+```
+create table a (id int primary key, c int not null default 0);
+create table b (id int primary key, c int not null default 0);
+```
+
+mysql 1>
+```
+begin;
+update a set c=c+1 where id=1;
+update b set c=c+1 where id=1;
+```
+
+mysql 2>
+```
+begin;
+update b set c=c+1 where id=1;
+update a set c=c+1 where id=1;
+```
+
+If ```mysql 1``` and ```mysql 2``` are executed concurrently, they deadlock.  TokuDB does not detect deadlocks across multiple fractal trees, so the second ```update``` statements get a lock timeout.  The transactions must be aborted and retried.
 
 ## Decoding the locks
 As noted previously, we hexdump the lock keys which makes them difficult to decode.  Here is some information that may help. 
