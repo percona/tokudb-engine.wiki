@@ -12,7 +12,7 @@
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 * [Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-on-TokuDB)
-* Progress tracking
+* [Progress tracking](https://github.com/Tokutek/tokudb-engine/wiki/Progress-Tracking)
 
 ## Future Features
 * Foreign keys
