@@ -1,7 +1,7 @@
 ## Feature Summary
 
 ***
-## ompression User Interface on Tokutek's MySQL and MariaDB Builds
+## Compression User Interface on Tokutek's MySQL and MariaDB Builds
 ```
 mysql> show variables like 'tokudb_row_format';
 tokudb_zlib
