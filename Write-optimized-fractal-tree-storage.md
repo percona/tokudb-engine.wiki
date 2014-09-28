@@ -1,5 +1,6 @@
 ## Presentations
 * http://www.tokutek.com/wp-content/uploads/2011/11/how-fractal-trees-work.pdf
+* http://www.tokutek.com/2012/12/fractal-tree-indexing-overview/
 
 ## Benchmarks
 
