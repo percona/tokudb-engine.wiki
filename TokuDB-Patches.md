@@ -13,7 +13,7 @@
 * [Run replication tests on TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-run-replication-tests-on-TokuDB)
 * [Run sql bench on TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-running-sql-bench-tests-with-TokuDB)
 * Save frm schema for partitioned TokuDB tables
-* Set no engine substitution
+* [Set no engine substitution](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-setting-no-engine-substitution)
 * [Set TokuDB as the default storage engine](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-setting-TokuDB-as-the-default-storage-engine)
 * [TokuDB compression algorithms in row format](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-TokuDB-compression-algorithms)
 * [Upserts](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-offload-upserts-to-the-storage-engine)
