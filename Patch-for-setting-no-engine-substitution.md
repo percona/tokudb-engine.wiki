@@ -1,0 +1,1 @@
+We set the no engine substitution mode for MySQL 5.5 and MariaDB 5.5.
