@@ -9,7 +9,7 @@
 * http://www.tokutek.com/resources/benchmark-results/
 
 ## Blogs
-* * http://www.tokutek.com/2009/01/iibench-fractal-tree-results/
+* http://www.tokutek.com/2009/01/iibench-fractal-tree-results/
 * http://www.tokutek.com/2009/05/publications_related_to_fractal_tree_indexing/
 * http://www.tokutek.com/2009/07/fractal_trees_may_be_useful_for_making_energy_efficient_databases/
 * http://www.tokutek.com/2010/04/how-fractal-trees-work-talk-at-mysql-2010/
