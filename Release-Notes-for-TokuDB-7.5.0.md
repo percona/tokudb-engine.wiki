@@ -1,6 +1,7 @@
 ## Status
-* MySQL 5.5.39 TokuDB 7.5.0 GA
-* MariaDB 5.5.39 TokuDB 7.5.0 GA
+* [MySQL 5.5.39 TokuDB 7.5.0 GA](http://www.tokutek.com/products/tokudb-for-mysql/)
+* [MariaDB 5.5.39 TokuDB 7.5.0 GA](http://www.tokutek.com/products/tokudb-for-mysql/)
+* [MariaDB 10.0.14 TokuDB 7.5.0 GA](https://downloads.mariadb.org/mariadb/10.0.14/)
 
 ## Release notes
 
