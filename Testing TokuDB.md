@@ -24,5 +24,6 @@
   * [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
 * [TPC-H load and check test](https://github.com/Tokutek/tokudb-engine/wiki/TPC-H-load-and-check-test)
 * Upgrade
-* Automation
+
+## Automation
   * [run.ps.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/tokudb-7.1.8/run.ps.tests.bash)
