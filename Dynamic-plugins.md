@@ -1,6 +1,6 @@
 Dynamic plugins do not work in MySQL.  For example, when a table is dropped, MySQL will not inform the storage engine if the dynamic plugin number assigned to a storage engine changes.  Here is how to reproduce the problem.  
 
-1. Hack the example storage engine to create a file for each table and to unlink the file when the table is deleted.
+Step 1. Hack the example storage engine to create a file for each table and to unlink the file when the table is deleted.
 ```
 $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 836,839d835
@@ -14,18 +14,18 @@ $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 <   ::close(fd);
 ```
 
-2. Startup MySQL and install the example storage engine.
+Step 2. Startup MySQL and install the example storage engine.
 
-3. Create a table ```s```.
+Step 3. Create a table ```s```.
 ```
 create table test.s (id int) engine=example;
 ```
 
 There should be a file ```s.frm``` and a file ```s``` in the ```test``` directory.
 
-4. Drop table ```s```.  All of the files in the ```test``` directory are removed.
+Step 4. Drop table ```s```.  All of the files in the ```test``` directory are removed.
 
-5. Create another table ```t```.
+Step 5. Create another table ```t```.
 
 ```
 create table test.t (id int) engine=example;
@@ -33,13 +33,13 @@ create table test.t (id int) engine=example;
 
 There should be a file ```t.frm``` and a file ```t``` in the ```test``` directory.
 
-6. Shutdown MySQL
+Step 6. Shutdown MySQL
 
-7. Change the plugin number in the ```t.frm``` file from 42 to 43.  42 is the plugin number that is stored in byte 3 of the frm file.
+Step 7. Change the plugin number in the ```t.frm``` file from 42 to 43.  42 is the plugin number that is stored in byte 3 of the frm file.
 
-8. Start MySQL
+Step 8. Start MySQL
 
-9. Drop table ```t```.
+Step 9. Drop table ```t```.
 
 Problem:  MySQL does not call the example storage engine's ```delete_table``` handler method, so the files managed by the example storage engine are NOT cleaned up.
 
