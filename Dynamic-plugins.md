@@ -35,7 +35,7 @@ There should be a file ```t.frm``` and a file ```t``` in the ```test``` director
 
 Step 6. Shutdown MySQL
 
-Step 7. Change the plugin number in the ```t.frm``` file from 42 to 43.  42 is the plugin number that is stored in byte 3 of the frm file.
+Step 7. Change the plugin number in the ```t.frm``` file from 42 to 43.  42 is the plugin number that is stored in byte 3 of the frm file.  This can happen if the sequence of dynamic plugins that are installed changes.
 ```
 $ hexdump -C t.frm
 00000000  fe 01 09 2a 03 00 00 10  01 00 00 30 00 00 10 00  |...*.......0....|
