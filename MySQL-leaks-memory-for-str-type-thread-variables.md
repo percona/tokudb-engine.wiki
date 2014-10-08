@@ -1,6 +1,19 @@
 MySQL leaks the memory for str type thread variables.  
 
 Step 1. Add a str type thread variable to the example storage engine.  Use it in the ```ha_example::create``` method to capture the name of the last created table.  Here we allocate 100MB of memory so that the leak can easily be seen with valgrind.
+```
+$ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
+881d880
+< static MYSQL_THDVAR_STR(last_create, PLUGIN_VAR_MEMALLOC, "last_create", NULL /*check*/, NULL /*update*/, NULL /*default*/);
+910,914d908
+<   THD *thd = ha_thd();
+<   my_free(THDVAR(thd, last_create));
+<   char *sp = (char *) my_malloc(100000000, MYF(MY_FAE)); // allocate 100MB so that it is easily seen with valgrind
+<   sprintf(sp, "%s:%u %s", __FILE__, __LINE__, name);
+<   THDVAR(thd, last_create) = sp;
+987d980
+<   MYSQL_SYSVAR(last_create),
+```
 
 Step 2. Run mysqld with valgrind.
 
