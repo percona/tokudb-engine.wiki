@@ -21,7 +21,9 @@ Step 3. Install the example storage engine.
 
 Step 4. Create a couple of tables using the example storage engine.  This should call the ```ha_example::create``` method a couple of times.
 
-Step 5. Shutdown mysql and check the valgrind report for leaks.  We found it when using MySQL 5.6.21.
+Step 5: Exit the mysql client.
+
+Step 6. Shutdown mysql and check the valgrind report for leaks.  We found it when using MySQL 5.6.21.
 
 ```
 ==11276== 100,000,000 bytes in 1 blocks are definitely lost in loss record 256 of 257
