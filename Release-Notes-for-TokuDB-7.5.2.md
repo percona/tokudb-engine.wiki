@@ -2,6 +2,9 @@
 Under test
 
 ## Primary bugs
+* [DB-734 runtime/create_drop.yy causes crash on MariaDB 10.0.14](https://tokutek.atlassian.net/browse/DB-734)
+* [DB-736 runtime/information_schema.yy causes crash on MariaDB 10.0.14](https://tokutek.atlassian.net/browse/DB-736)
+* [DB-739 Inserts fail due to erroneous duplicate key errors](https://tokutek.atlassian.net/browse/DB-739)
 
 ## JIRA milestones
 * https://tokutek.atlassian.net/browse/DB/fixforversion/11204
