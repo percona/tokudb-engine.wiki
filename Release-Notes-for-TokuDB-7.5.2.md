@@ -7,7 +7,7 @@ Under test
 * [DB-736 runtime/information_schema.yy causes crash on MariaDB 10.0.14](https://tokutek.atlassian.net/browse/DB-736)
 * [DB-739 Inserts fail due to erroneous duplicate key errors](https://tokutek.atlassian.net/browse/DB-739)
 
-## JIRA milestones
+## Milestones
 * https://tokutek.atlassian.net/browse/DB/fixforversion/11204
 * https://tokutek.atlassian.net/browse/FT/fixforversion/11206
 * https://tokutek.atlassian.net/browse/DB/fixforversion/10701
