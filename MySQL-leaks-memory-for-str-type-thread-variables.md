@@ -5,13 +5,14 @@ Step 1. Add a str type thread variable to the example storage engine.  Use it in
 $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 881d880
 < static MYSQL_THDVAR_STR(last_create, PLUGIN_VAR_MEMALLOC, "last_create", NULL /*check*/, NULL /*update*/, NULL /*default*/);
-910,914d908
+910,915d908
 <   THD *thd = ha_thd();
 <   my_free(THDVAR(thd, last_create));
 <   char *sp = (char *) my_malloc(100000000, MYF(MY_FAE)); // allocate 100MB so that it is easily seen with valgrind
-<   sprintf(sp, "%s:%u %s", __FILE__, __LINE__, name);
+<   sprintf(sp, "%p %s:%u %s my_malloc 100MB at %p", (void *) &ha_example::create, __FILE__, __LINE__, name, sp);
+<   sql_print_information("%s", sp);
 <   THDVAR(thd, last_create) = sp;
-987d980
+988d980
 <   MYSQL_SYSVAR(last_create),
 ```
 
