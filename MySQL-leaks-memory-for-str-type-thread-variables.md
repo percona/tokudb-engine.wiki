@@ -26,6 +26,9 @@ install plugin example soname 'ha_example.so';
 ```
 
 Step 4. Create a couple of tables using the example storage engine.  This should call the ```ha_example::create``` method a couple of times.
+```
+mysql> create table t (id int) engine=example;
+```
 
 Step 5: Exit the mysql client.
 
@@ -62,3 +65,5 @@ Step 6. Shutdown mysql and check the valgrind report for leaks.  We found it whe
 ==11276==    still reachable: 557,343,016 bytes in 49 blocks
 ==11276==         suppressed: 0 bytes in 0 blocks
 ```
+
+The line ```==11276==    by 0x37C44D20: ???``` corresponds to the ```ha_example::create``` method that we hacked.
