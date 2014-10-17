@@ -1,5 +1,5 @@
 ## Status
-In progress
+* Released in [Percona Server] (http://www.percona.com/downloads)
 
 ## Release notes
 TODO
