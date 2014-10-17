@@ -1,4 +1,4 @@
-MySQL leaks the memory for str type thread variables.  
+MySQL leaks the memory for str type thread variables.  This example was done with MySQL 5.6.21 source.
 
 Step 1. Add a str type thread variable to the example storage engine.  Use it in the ```ha_example::create``` method to capture the name of the last created table.  Here we allocate 100MB of memory so that the leak can easily be seen with valgrind.
 ```
@@ -16,8 +16,14 @@ $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 ```
 
 Step 2. Run mysqld with valgrind.
+```
+valgrind --leak-check=full --show-reachable=yes bin/mysqld
+```
 
 Step 3. Install the example storage engine.
+``` 
+install plugin example soname 'ha_example.so';
+```
 
 Step 4. Create a couple of tables using the example storage engine.  This should call the ```ha_example::create``` method a couple of times.
 
