@@ -16,6 +16,11 @@ $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 <   MYSQL_SYSVAR(last_create),
 ```
 
+```
+cmake -D CMAKE_BUILD_TYPE=Debug -D CMAKE_INSTALL_PREFIX=../mysql-5.6.21-debug-install -DWITH_EXAMPLE_STORAGE_ENGINE=1 ../mysql-5.6.2
+make install
+```
+
 Step 2. Run mysqld with valgrind.
 ```
 valgrind --leak-check=full --show-reachable=yes bin/mysqld
