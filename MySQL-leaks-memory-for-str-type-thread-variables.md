@@ -17,7 +17,7 @@ $ diff ha_example.cc ~/Downloads/mysql-5.6.21/storage/example
 ```
 
 ```
-cmake -D CMAKE_BUILD_TYPE=Debug -D CMAKE_INSTALL_PREFIX=../mysql-5.6.21-debug-install -DWITH_EXAMPLE_STORAGE_ENGINE=1 ../mysql-5.6.2
+cmake -D CMAKE_BUILD_TYPE=Debug -D CMAKE_INSTALL_PREFIX=../mysql-5.6.21-debug-install -DWITH_EXAMPLE_STORAGE_ENGINE=1 ../mysql-5.6.21
 make install
 ```
 
