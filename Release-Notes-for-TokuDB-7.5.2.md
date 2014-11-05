@@ -1,6 +1,7 @@
 ## Status
 * [MySQL 5.5.39 TokuDB 7.5.2 GA](http://www.tokutek.com/products/tokudb-for-mysql/)
 * [MariaDB 5.5.39 TokuDB 7.5.2 GA](http://www.tokutek.com/products/tokudb-for-mysql/)
+* [Percona Server 5.6.21-70.0 TokuDB 7.5.2 GA](http://www.percona.com/downloads/)
 
 ## Primary changes
 * [DB-397 Strange lock reported for particular update statement when "update before" trigger present](https://tokutek.atlassian.net/browse/DB-397)
