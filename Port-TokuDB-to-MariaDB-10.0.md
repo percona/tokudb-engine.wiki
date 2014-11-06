@@ -2,12 +2,8 @@
 * Run TokuDB in MariaDB 10.0
 
 ## Status
-* MariaDB 10.0.12 + TokuDB 7.1.6 GA
-* MariaDB 10.0.13 + TokuDB 7.1.7 GA
+* MariaDB 10.0.14 + TokuDB 7.5.0 GA
 
-## Merge 10.0.10 changes
-* merge compression table option
-* build without partition storage engine
-* set covering keys
+## Merge 10.0.14 changes
 * discover table names
 * auto increment
