@@ -2,7 +2,10 @@
 In progress.
 
 ## Primary Changes
+* [DB-730 Rebase MySQL 5.5.40](https://tokutek.atlassian.net/browse/DB-730)
+* [DB-742 Store TokuDB version in plugin](https://tokutek.atlassian.net/browse/DB-742)
+* [DB-743 Fix MySQL crash in TC_LOG_MMAP::get_active_from_pool](https://tokutek.atlassian.net/browse/DB-743)
 * [DB-754 Rebase MariaDB 5.5.40](https://tokutek.atlassian.net/browse/DB-754)
 
 ## Milestones
-* [DB Milestone](https://tokutek.atlassian.net/browse/DB/fixforversion/11207)
+* https://tokutek.atlassian.net/browse/DB/fixforversion/11207
