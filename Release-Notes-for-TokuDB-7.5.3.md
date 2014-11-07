@@ -8,7 +8,7 @@ In progress.
 * [DB-743 Fix MySQL crash in TC_LOG_MMAP::get_active_from_pool](https://tokutek.atlassian.net/browse/DB-743)
 * [DB-754 Rebase MariaDB 5.5.40](https://tokutek.atlassian.net/browse/DB-754)
   * Pull in bug fix for InnoDB unique secondary keys
-* [DB-756 Fix cardinality bug WRT partitioned tokudb tables](https://tokutek.atlassian.net/browse/DB-756)
+* [DB-756 Fix cardinality bug with partitioned tokudb tables](https://tokutek.atlassian.net/browse/DB-756)
 
 ## Milestones
 * https://tokutek.atlassian.net/browse/DB/fixforversion/11207
