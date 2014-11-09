@@ -2,6 +2,7 @@
 In progress.
 
 ## Primary Changes
+* [DB-650 Set error in join_read_first from prepare_index_scan in Percona Server 5.6](https://tokutek.atlassian.net/browse/DB-650)
 * [DB-730 Rebase MySQL 5.5.40](https://tokutek.atlassian.net/browse/DB-730)
   * Pull in bug fix for InnoDB unique secondary keys
 * [DB-742 Store TokuDB version in plugin](https://tokutek.atlassian.net/browse/DB-742)
