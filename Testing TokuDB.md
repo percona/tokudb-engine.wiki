@@ -26,4 +26,4 @@
 * Upgrade
 
 ## Automation
-  * [run.ps.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/tokudb-7.1.8/run.ps.tests.bash)
+  * [run.tests.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/tokudb-7.5.2/run.tests.bash)
