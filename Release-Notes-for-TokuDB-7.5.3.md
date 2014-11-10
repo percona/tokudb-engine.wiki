@@ -7,7 +7,7 @@ In progress.
   * Bug fix for InnoDB unique secondary keys
 * [DB-742 Store TokuDB version in plugin](https://tokutek.atlassian.net/browse/DB-742)
 * [DB-743 Fix MySQL crash in TC_LOG_MMAP::get_active_from_pool](https://tokutek.atlassian.net/browse/DB-743)
-* [DB-744 Fix TokuDB info schema error handling for maria 10](https://tokutek.atlassian.net/browse/DB-744)
+* [DB-744 Fix TokuDB info schema error handling for MariaDB 10](https://tokutek.atlassian.net/browse/DB-744)
 * [DB-754 Rebase MariaDB 5.5.40](https://tokutek.atlassian.net/browse/DB-754)
   * Bug fix for InnoDB unique secondary keys
 * [DB-756 Fix cardinality data for partitioned TokuDB tables](https://tokutek.atlassian.net/browse/DB-756)
