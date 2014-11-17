@@ -12,6 +12,7 @@ In progress.
   * Bug fix for InnoDB unique secondary keys
 * [DB-756 Fix cardinality data for partitioned TokuDB tables](https://tokutek.atlassian.net/browse/DB-756)
 * [DB-757 Fix alter table analyze partition for TokuDB tables](https://tokutek.atlassian.net/browse/DB-757)
+* [DB-759 alter add/drop index may break tokudb cardinality data](https://tokutek.atlassian.net/browse/DB-759)
 
 ## Milestones
 * https://tokutek.atlassian.net/browse/DB/fixforversion/11207
