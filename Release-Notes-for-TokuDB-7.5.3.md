@@ -2,7 +2,7 @@
 * MySQL 5.5.40 + TokuDB 7.5.3 in progress.
 * MariaDB 5.5.40 + TokuDB 7.5.3 in progress.
 * MariaDB 10.0.15 + TokuDB 7.5.3 in progress.
-* Percona Server + TokuDB 7.5.3 in progress.
+* Percona Server 5.6 + TokuDB 7.5.3 in progress.
 
 ## Primary Changes
 * [DB-650 Set error from prepare_index_scan in join_read_first for Percona Server 5.6](https://tokutek.atlassian.net/browse/DB-650)
