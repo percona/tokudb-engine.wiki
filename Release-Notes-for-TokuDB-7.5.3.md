@@ -5,7 +5,7 @@
 * Percona Server 5.6 + TokuDB 7.5.3 in progress.
 
 ## Primary Changes
-* [DB-650 Set error handling in join_read_first for Percona Server 5.6](https://tokutek.atlassian.net/browse/DB-650)
+* [DB-650 Fix error handling in join_read_first for Percona Server 5.6](https://tokutek.atlassian.net/browse/DB-650)
 * [DB-730 Rebase to MySQL 5.5.40](https://tokutek.atlassian.net/browse/DB-730)
   * Bug fix for InnoDB unique secondary keys
 * [DB-742 Store TokuDB version number in plugin](https://tokutek.atlassian.net/browse/DB-742)
