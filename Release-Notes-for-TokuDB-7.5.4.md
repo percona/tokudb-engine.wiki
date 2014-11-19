@@ -5,4 +5,4 @@ Under development
 * [DB-775 use binlog group commit for tokudb on 5.6](https://tokutek.atlassian.net/browse/DB-775)
 
 ## Milestones
-* [TokuDB 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
+* [Tokutek JIRA Project DB Version 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
