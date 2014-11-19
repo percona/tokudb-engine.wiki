@@ -1,6 +1,6 @@
 ## Status
-* MySQL 5.5.40 + TokuDB 7.5.3 in progress.
-* MariaDB 5.5.40 + TokuDB 7.5.3 in progress.
+* [MySQL 5.5.40 + TokuDB 7.5.3 GA Nov 2014](http://www.tokutek.com/tokudb-for-mysql/download-community/)
+* [MariaDB 5.5.40 + TokuDB 7.5.3 GA Nov 2014](http://www.tokutek.com/tokudb-for-mysql/download-community/)
 * MariaDB 10.0.15 + TokuDB 7.5.3 in progress.
 * Percona Server 5.6 + TokuDB 7.5.3 in progress.
 
