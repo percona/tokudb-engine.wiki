@@ -18,3 +18,4 @@ MySQL 5.6 serializes the commit phase so that the commit order is the same as th
 
 ## Binary log group commit in MariaDB
 
+[Binary log group commit in MariaDB](http://worklog.askmonty.org/worklog/Server-Sprint/?tid=116)
