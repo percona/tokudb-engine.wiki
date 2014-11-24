@@ -2,5 +2,13 @@ MySQL uses 2 phase commit protocol to synchronize the MySQL binary log with the 
 
 The implementation of binary log group commit is different on MySQL and MariaDB.  
 
-The [binary log group commit blog](http://mysqlmusings.blogspot.com/2012/06/binary-log-group-commit-in-mysql-56.html) describes how 2 phase transaction commits work in MySQL 5.6.  When a transaction commits, the transactions runs through a prepare phase and a commit phase.
+The [binary log group commit blog](http://mysqlmusings.blogspot.com/2012/06/binary-log-group-commit-in-mysql-56.html) describes how 2 phase transaction commits work in MySQL 5.6.  
+
+When a transaction commits, the transactions runs through a prepare phase and a commit phase.
+
+During the prepare phase, TokuDB writes a prepare event to its recovery log and uses a group commit algorithm to fsync its recovery log.  Since there can be many transactions in the prepare phase concurrently, the transaction prepare throughput scales with the number of transactions.
+
+During the commit phase, the write events done by the transaction are written to the binary log and the binary log is fsync'ed.  MySQL 5.6 uses a group commit algorithm to fsync the binary log.
+
+Finally, TokuDB writes a commit event to its recovery log and uses a group commit algorithm to fsync its recovery log. 
 
