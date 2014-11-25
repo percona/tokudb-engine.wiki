@@ -14,7 +14,7 @@ During the commit phase, the write events done by the transaction are written to
 
 Also during the commit phase, TokuDB writes a commit event to its recovery log and uses a group commit algorithm to fsync its recovery log. Since the transaction has already been prepared and the binlog has already been written, the fsync of the TokuDB recovery log is not necessary.  XA crash recovery will commit all of the prepared transactions that the binary log knows about and abort the others.  
 
-MySQL 5.6 serializes the commit phase so that the commit order is the same as the write order in the binary log.  Since the commit phase is serialized, TokuDB must not fsync its recovery log in its recovery log since the group commit algorithm is impossible in a serialized environment.  MySQL 5.6 tells TokuDB to ignore durability in the commit phase, so TokuDB does not fsync is recovery log.
+Unfortunately, MySQL 5.6 serializes the commit phase so that the commit order is the same as the write order in the binary log.  Since the commit phase is serialized, TokuDB's group commit algorithm is ineffective.  Luckily, MySQL 5.6 tells TokuDB to ignore durability in the commit phase, so TokuDB does not fsync is recovery log. This fixes the throughput bottleneck caused by serialized fsync's of the TokuDB recovery log during the commit phase of 2PC.
 
 ## Binary log group commit in MariaDB
 
