@@ -11,7 +11,8 @@
 * Fast bulk loader
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
-* [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
+* [Binary Log Group Commit with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB)
+* [Read Free Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
 * [Progress tracking](https://github.com/Tokutek/tokudb-engine/wiki/Progress-Tracking)
 
 ## Future Features
