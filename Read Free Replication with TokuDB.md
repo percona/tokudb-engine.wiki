@@ -28,6 +28,11 @@ Update rows log event
 * TokuDB can tell the replication slave to NOT read the row from the table prior to updating it.  In this case, the slave uses the row images in the update replication event to update the row.
 
 ***
+## Blogs
+* http://www.tokutek.com/2014/09/tokudb-v7-5-read-free-replication-the-benchmark/
+* http://www.tokutek.com/2014/09/tokudb-read-free-replication-details-and-use-cases/
+
+***
 ## MySQL configuration
 Master variables
 * server-id=
@@ -93,8 +98,3 @@ Update rows
 ## Questions
 1. Are all of the key values included in the row images?
 2. Does the table need a primary key defined?
-
-***
-## Blogs
-* http://www.tokutek.com/2014/09/tokudb-v7-5-read-free-replication-the-benchmark/
-* http://www.tokutek.com/2014/09/tokudb-read-free-replication-details-and-use-cases/
