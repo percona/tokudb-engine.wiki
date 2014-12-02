@@ -1,4 +1,4 @@
-## Read free replication
+## Read Free Replication with TokuDB
 When row based replication is used, an image of the row is written into the binary log for write, delete, and update operations.  The slave can use the row image from the binary log to avoid reading the row from the table.  This read free replication design can reduce the I/O load on the slave significantly.
 
 When handling write rows, delete rows, and update rows log events, the MySQL replication slave uses extra queries to verify various properties of the slave's version of the table.  For the write rows event, the table's storage engine does hidden queries to verify the uniqueness properties of the indexes on the table.  For the delete rows and update rows events, the MySQL replication slave looks up the row prior to deleting it or updating it, respectively.
