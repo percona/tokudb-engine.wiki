@@ -9,7 +9,7 @@ If the goal of replication is to maintain a version of a table on the slave that
 
 Here is how TokuDB uses read free replication.
 
-### Write rows log event
+Write rows log event
 * When the master successfully inserts a row into a table, it puts a write rows event into the log.
 * There must have been no uniqueness violations on the master, unless the client application takes responsibility by setting 'unique_checks=OFF'.
 * The slave will stop replication if there is a uniqueness violation when it tries to write the row.
@@ -17,12 +17,12 @@ Here is how TokuDB uses read free replication.
 * If the slave is read only, then the uniqueness checks can be avoided since only replication events can change a table and the master already ran uniqueness checks.
 * TokuDB avoids the unique checks on the primary key and any unique secondary keys for write rows log events.  TokuDB handles the write row event by constructing a fractal tree insert message from the binlog write event row images and putting a fractal tree insert message into the fractal tree.  This has amortized write cost.  The combination of no unique checks on the slave and TokuDB fractal tree messaging results in no reads for write replication events.
 
-### Delete rows log event
+Delete rows log event
 * When the master successfully deletes a row from the table with row based replication, it puts a delete rows event into the log.
 * The replication slave uses the row image from the delete rows event to read the row from the table even though the row image is already in the binlog.  If the row does not exist, then slave replication stops.
 * TokuDB can tell the replication slave to NOT read the row from the table prior to deleting it.  In this case, the slave uses the delete row image in the replication event to delete the row.
 
-### Update rows log event
+Update rows log event
 * When the master successfully updates a row from the table with row based replication, it puts an update rows event into the log.
 * The replication slave uses the row image from the update rows log event to read the row from the table even though the row image is already in the binlog. If the row does not exist, then slave replication stops.
 * TokuDB can tell the replication slave to NOT read the row from the table prior to updating it.  In this case, the slave uses the row images in the update replication event to update the row.
