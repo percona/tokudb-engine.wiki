@@ -7,9 +7,8 @@ The throughput of write intensive applications on the MySQL master does not scal
 MySQL 5.6 (and MariaDB) added a group commit algorithm for the binary log.  The storage engines involved in 2PC transactions need to support this algorithm, and the changes to TokuDB to support the binary log group commit algorithm are described in [TokuDB's binary log group commit wiki](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB).
 
 ## Problem 2: The slave hits an I/O bottleneck and lags behind the master
-The MySQL slave lags behind the master because the slave hits an I/O bottleneck.  In addition, this I/O bottleneck limits the throughput of read queries on the slave. We found that the slave replication code does point queries for write, delete, and update replication events even when the entire row images is stored in the binary log replication event.  This is fine for update in place data structures like a B-tree.  H
-
-[Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
+The MySQL slave lags behind the master because the slave hits an I/O bottleneck.  In addition, this I/O bottleneck limits the throughput of read queries on the slave. We found that the slave replication code does point queries for write, delete, and update replication events even when the entire row images is stored in the binary log replication event.  This is fine for update in place data structures like a B-tree.  However, we can use fractal tree messaging and avoid the hidden point queries for these events.  We call this feature 
+[Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB).
 
 ## Problem 3: The single threaded slave hits I/O and CPU bottlenecks
 
