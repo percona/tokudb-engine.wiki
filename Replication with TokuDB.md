@@ -10,12 +10,12 @@ MySQL 5.6 (and MariaDB) added a group commit algorithm for the binary log.  The 
 Suppose that the slave lags behind the master because the slave hits an I/O bottleneck on its storage system.  The slave replication code does point queries for write, delete, and update replication events even when the entire row image is in the binary log replication event.  This is fine for update in place data structures like a B-tree.  However, we can use fractal tree messaging to handle write, delete and update replication events and avoid the hidden point queries for these events.  We call this feature 
 [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB).
 
-## Problem 3: The single threaded slave hits I/O and CPU bottlenecks
-Suppose that the slave still lags behind the master even when read free replication is enabled.  The slave throughput could be limited by I/O or CPU bottlenecks.
+## Problem 3: The single threaded slave hits an I/O bottleneck
+Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks in the
+[Replication and Fsync's](https://github.com/Tokutek/tokudb-engine/wiki/Replication-and-Fsync's) wiki.
 
-[Replication and Fsync's](https://github.com/Tokutek/tokudb-engine/wiki/Replication-and-Fsync's)
-
-If there is only one thread running slave replication, then parallel replication may be used.  The parallel replication feature exists in MySQL 5.7 and MariaDB 10.0.
+## Problem 4: The single threaded slave hits a CPU bottleneck
+Suppose that a single slave thread hits a CPU bottleneck when executing replication events.  Perhaps the parallel replication feature in MySQL 5.7 and MariaDB 10.0 can solve this problem by speading the replication load across multiple threads (and cores).
 
 
 
