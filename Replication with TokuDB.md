@@ -1,4 +1,4 @@
-## Replication Performance with TokuDB
+## Replication with TokuDB
 Problems
 * Can not scale write performance on the master.
 * Slave lag.
@@ -14,6 +14,10 @@ Solutions
 * No fractal tree reads for write, delete, and update replication events.
 * Fractional fsync cost for each replication event.
 * Parallel replication.
+
+Links
+* [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
+* 
 
 ## Fractional fsync cost per replication event
 How can we achieve less than 1 fsync per replication transaction commit?
