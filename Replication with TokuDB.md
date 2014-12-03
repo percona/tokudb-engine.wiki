@@ -3,7 +3,7 @@ MySQL replication works with TokuDB since TokuDB did not change the replication 
 
 Problem 1: The throughput of write intensive applications on the MySQL master does not scale with the number of clients.  MySQL uses a two phase commit protocol to synchronize the state of its binary log with the state of the tables that were written.  Fsync's of the various files are used to ensure that the data in the files is persistent.  Prior to MySQL 5.6, the fsync of the MySQL binary log did not use a group commit algorithm to amortize the cost of the fsync over many transactions.  Since fsync's are SLOW, the throughput of the master would be limited by the fsync throughput of the binary log.  
 
-MySQL 5.6 (and MariaDB) added a group commit algorithm for the binary log.  The storage engines involved in 2PC transactions need to support this algorithm, and the changes to TokuDB to support the binary log group commit algorithm are described [here](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB).
+MySQL 5.6 (and MariaDB) added a group commit algorithm for the binary log.  The storage engines involved in 2PC transactions need to support this algorithm, and the changes to TokuDB to support the binary log group commit algorithm are described in [TokuDB's binary log group commit wiki](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB).
 
 Problem 2: The MySQL slave lags behind the master because the slave hits an I/O bottleneck.  In addition, this I/O bottleneck limits the read query throughput of the slave.
 
