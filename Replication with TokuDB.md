@@ -11,8 +11,14 @@ Suppose that the slave lags behind the master because the slave hits an I/O bott
 [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB).
 
 ## Problem 3: The single threaded slave hits I/O and CPU bottlenecks
+Suppose that the slave still lags behind the master even when read free replication is enabled.  The slave throughput could be limited by I/O or CPU bottlenecks.
 
+I/O
 [Replication and Fsync's](https://github.com/Tokutek/tokudb-engine/wiki/Replication-and-Fsync's)
+
+CPU
+
+
 
 
 
