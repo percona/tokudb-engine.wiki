@@ -1,5 +1,5 @@
 ## Replication with TokuDB
-TokuDB did not change the MySQL replication protocols, so MySQL replication just works with TokuDB.  However, TokuDB changed the replication implementation to address common replication performance problems.
+TokuDB uses the replication protocols provided by MySQL and MariaDB, so MySQL replication just works with TokuDB.  However, TokuDB changed the replication implementation to speed up common replication performance problems.
 
 ## Problem 1: Write throughput does not scale on the master
 Suppose that the throughput of write intensive applications on the master does not scale with the number of clients.  MySQL uses a two phase commit (2PC) algorithm to synchronize the state of its binary log with the state of the tables that were written.  Fsync's are used to ensure that the data is persistent.  Prior to MySQL 5.6, the fsync of the binary log did NOT use a group commit algorithm to amortize the cost of the fsync over many transactions.  Since fsync's are SLOW, the throughput of the master was limited by the fsync throughput of the binary log.  
