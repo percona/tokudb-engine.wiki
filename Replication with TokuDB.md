@@ -12,7 +12,7 @@ Suppose that the slave lags behind the master because the slave hits an I/O bott
 
 ## Problem 3: The single threaded slave hits an I/O bottleneck
 Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks in the
-[Replication and Fsync's](https://github.com/Tokutek/tokudb-engine/wiki/Replication-and-Fsync's) wiki.
+[Replication Slave Performance with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-with-TokuDB) wiki.
 
 ## Problem 4: The single threaded slave hits a CPU bottleneck
 Suppose that a single slave thread hits a CPU bottleneck when executing replication events.  The parallel replication features in [MySQL 5.7](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) and [MariaDB 10](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) can solve this problem by speading the replication load across multiple threads.  Hopefully, group commit algorithms can be used effectively.
