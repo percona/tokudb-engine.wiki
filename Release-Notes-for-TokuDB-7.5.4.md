@@ -3,6 +3,8 @@ Under development
 
 ## Major changes
 * [DB-775 use binlog group commit for tokudb on 5.6](https://tokutek.atlassian.net/browse/DB-775)
+* [FT-633 lock retry on an invalid lock request can hang the thread/process](https://tokutek.atlassian.net/browse/FT-633)
 
 ## Milestones
-* [Tokutek JIRA Project DB Version 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
+* [Tokutek JIRA Project DB 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
+* [Tokutek JIRA Project FT 7.5.4](https://tokutek.atlassian.net/browse/FT/fixforversion/11800)
