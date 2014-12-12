@@ -10,12 +10,11 @@ MySQL 5.6 (and MariaDB) use a group commit algorithm for the binary log.  The st
 Suppose that the slave lags behind the master because the slave hits an I/O bottleneck on its storage system.  The slave replication code does point queries for write, delete, and update replication events even when the entire row image is in the binary log replication event.  This is fine for update in place data structures like a B-tree.  However, fractal tree messaging on TokuDB tables can be used to handle write, delete and update replication events to avoid the hidden point queries for these events.  We call this feature 
 [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB).
 
-## Problem 3: The single threaded slave hits an I/O bottleneck
-Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks in the
-[Replication Slave Performance with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-Slave-Performance-with-TokuDB) wiki.
+## Problem 3: The slave continues to hits an I/O bottleneck
+Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks.
 
 ## Problem 4: The single threaded slave hits a CPU bottleneck
-Suppose that a single slave thread hits a CPU bottleneck when executing replication events.  The parallel replication features in [MySQL 5.7](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) and [MariaDB 10](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) can solve this problem by speading the replication load across multiple threads.  Hopefully, group commit algorithms can be used effectively.
+Suppose that a single slave thread hits a CPU bottleneck when executing replication events.  The parallel replication features in [MySQL 5.7](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) and [MariaDB 10](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) can solve this problem by spreading the replication load across multiple threads.  Hopefully, group commit algorithms can be used effectively when this happens.
 
 
 
