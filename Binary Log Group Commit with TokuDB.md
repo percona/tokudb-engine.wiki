@@ -41,13 +41,11 @@ Use this set of mysql configuration variables.
 socket=/tmp/rfp.sock
 port=10000
 
-loose-tokudb-cache-size=8G
-loose-tokudb-directio=1
-loose-tokudb-check-jemalloc=0
+tokudb-cache-size=8G
+tokudb-directio=1
 
 innodb-buffer-pool-size=8G
 innodb-flush-method=O_DIRECT
-innodb-use-native-aio=0
 
 max_connections=1024
 table_open_cache=1024
