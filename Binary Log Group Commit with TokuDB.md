@@ -31,7 +31,7 @@ sysbench --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua 
 Run tests with varying number of clients.
 ```
 for ((n=1;n<=256;n*=2)) ; do
-    sysbench --max-requests=100000 --num-threads=$n --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=10000000 --mysql-table-engine=tokudb run
+    sysbench --max-requests=100000 --num-threads=$n --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=1000000 --mysql-table-engine=tokudb run
 done
 ```
 
@@ -54,5 +54,6 @@ table_open_cache=1024
 
 log-bin=mysql-bin
 sync_binlog=1
+binlog_format=ROW
 ```
 
