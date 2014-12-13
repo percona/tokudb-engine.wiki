@@ -23,16 +23,19 @@ Unfortunately, MySQL 5.6 serializes the commit phase so that the commit order is
 ## Why can't the binary log be a TokuDB table?
 
 ## Sysbench
+Create a single table with 1M rows for the non-indexed update test.  This table is small enough to fit in memory so that the test focuses on log I/O.
 ```
 sysbench --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=1000000 --mysql-table-engine=tokudb prepare
 ```
 
+Run tests with varying number of clients.
 ```
 for ((n=1;n<=256;n*=2)) ; do
     sysbench --max-requests=100000 --num-threads=$n --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=10000000 --mysql-table-engine=tokudb run
 done
 ```
 
+Use this set of mysql configuration variables.
 ```
 [mysqld]
 socket=/tmp/rfp.sock
