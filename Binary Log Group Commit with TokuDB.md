@@ -22,3 +22,32 @@ Unfortunately, MySQL 5.6 serializes the commit phase so that the commit order is
 
 ## Why can't the binary log be a TokuDB table?
 
+## Sysbench
+```
+sysbench --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=1000000 --mysql-table-engine=tokudb prepare
+```
+
+```
+bash -c 'bash -c 'for ((x=1;x<=256;x*=2)) ; do sysbench --max-requests=100000 --num-threads=$x --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=10000000 --mysql-table-engine=tokudb run; done'
+```
+
+```
+[mysqld]
+socket=/tmp/rfp.sock
+port=10000
+
+loose-tokudb-cache-size=8G
+loose-tokudb-directio=1
+loose-tokudb-check-jemalloc=0
+
+innodb-buffer-pool-size=8G
+innodb-flush-method=O_DIRECT
+innodb-use-native-aio=0
+
+max_connections=1024
+table_open_cache=1024
+
+log-bin=mysql-bin
+sync_binlog=1
+```
+
