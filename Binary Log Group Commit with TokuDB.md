@@ -28,7 +28,9 @@ sysbench --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua 
 ```
 
 ```
-bash -c 'bash -c 'for ((x=1;x<=256;x*=2)) ; do sysbench --max-requests=100000 --num-threads=$x --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=10000000 --mysql-table-engine=tokudb run; done'
+for ((n=1;n<=256;n*=2)) ; do
+    sysbench --max-requests=100000 --num-threads=$n --test=$HOME/launchpad/sysbench/sysbench/tests/db/update_non_index.lua --mysql-socket=/tmp/rfp.sock --mysql-user=root --oltp-table-size=10000000 --mysql-table-engine=tokudb run
+done
 ```
 
 ```
