@@ -11,7 +11,11 @@ Suppose that the slave lags behind the master because the slave hits an I/O bott
 [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB).
 
 ## Problem 3: The slave continues to hits an I/O bottleneck
-Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks.
+Suppose that the slave still lags behind the master even when read free replication is enabled. There are a lot of fsync's to support durability.  Here are a couple of options.
+
+First, lets run the slave with durability OFF.  If the slave crashes, then restore the slave's data from a backup and resume replication from the binlog position at the time of the backup.  This may make sense if the probability of a crash is low and that the slave load can be picked up by some other nodes while the slave is being restored.
+
+Second, lets run the slave with durability ON. The replication meta-data (master.info and relaylog.info) should be implemented in a transactional storage engine.
 
 ## Problem 4: The single threaded slave hits a CPU bottleneck
 MySQL and MariaDB continue to improve the performance of the replication software.  In MySQL 5.5, slave lags are sometimes caused by the slave's single threaded implementation.  While the master can execute a lot of concurrent statements, all of these statements are funneled onto a single thread for execution on the slave.  The slave can run out of CPU cycles.  To address this problem, MySQL and MariaDB have made changes that allow multiple threads on the slave to process the incoming replication events. 
