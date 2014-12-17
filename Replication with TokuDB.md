@@ -14,7 +14,17 @@ Suppose that the slave lags behind the master because the slave hits an I/O bott
 Suppose that the slave still lags behind the master even when read free replication is enabled. We are investigating methods to address slave I/O bottlenecks.
 
 ## Problem 4: The single threaded slave hits a CPU bottleneck
-Suppose that a single slave thread hits a CPU bottleneck when executing replication events.  The parallel replication features in [MySQL 5.7](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) and [MariaDB 10](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) can solve this problem by spreading the replication load across multiple threads.  Hopefully, group commit algorithms can be used effectively when this happens.
+MySQL and MariaDB continue to improve the performance of the replication software.  In MySQL 5.5, slave lags are sometimes caused by the slave's single threaded implementation.  While the master can execute a lot of concurrent statements, all of these statements are funneled onto a single thread for execution on the slave.  The slave can run out of CPU cycles.  To address this problem, MySQL and MariaDB have made changes that allow multiple threads on the slave to process the incoming replication events. 
+
+The MySQL 5.6 multi-thread slave replication feature (MTS) executes events in parallel on the slave for different databases.  Unfortunately, the database schema may have to change to accommodate this algorithm.  The TokuDB read free replication feature works in concert with MTS.
+
+See [MTS](http://dev.mysql.com/doc/refman/5.6/en/replication-options-slave.html) for details.
+
+The MariaDB 10 parallel replication feature is a more intelligent.  Tt schedule binlog events that were group committed together on the master to execute in parallel on the slave.  The group commit on the master implies that the transactions were allowed to run in parallel on the master, so why not run them in parallel on the slave as well.
+
+See [MariaDB parallel replication](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) for details.
+
+See [MySQL 5.7 parallel replication](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) for a description of where MySQL is taking replication.
 
 
 
