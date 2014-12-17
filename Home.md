@@ -12,8 +12,8 @@
 * XA
 * [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
 * [Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-with-TokuDB)
-  * [Binary Log Group Commit with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB)
-  * [Read Free Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
+* [Binary Log Group Commit with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB)
+* [Read Free Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
 * [Progress tracking](https://github.com/Tokutek/tokudb-engine/wiki/Progress-Tracking)
 
 ## Future Features
