@@ -22,7 +22,7 @@ MySQL and MariaDB continue to improve the performance of the replication softwar
 
 The MySQL 5.6 multi-thread slave replication feature ([MTS](http://dev.mysql.com/doc/refman/5.6/en/replication-options-slave.html)) executes events in parallel on the slave for different databases.  Unfortunately, the database schema may have to change to accommodate this algorithm. 
 
-The [MariaDB parallel replication](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) is more intelligent.  Tt schedule binlog events that were group committed together on the master to execute in parallel on the slave.  The group commit on the master implies that the transactions were allowed to run in parallel on the master, so why not run them in parallel on the slave as well.
+The [MariaDB parallel replication](https://mariadb.com/kb/en/mariadb/documentation/replication/standard-replication/parallel-replication/) is more intelligent.  It schedules binlog events that were group committed together on the master to execute in parallel on the slave.  The group commit on the master implies that the transactions were running in parallel on the master, so why not run them in parallel on the slave as well.
 
 See [MySQL 5.7 parallel replication](http://mysqlhighavailability.com/multi-source-replication-and-multi-threaded-applier-enhancements-preview/) for a description of where MySQL is taking replication.
 
