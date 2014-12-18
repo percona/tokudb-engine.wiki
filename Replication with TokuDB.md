@@ -28,6 +28,11 @@ See [MySQL 5.7 parallel replication](http://mysqlhighavailability.com/multi-sour
 
 Finally, TokuDB's read free replication works with parallel replication, so one can build really fast MySQL or MariaDB slaves.
 
+## Question 1: What about semisync replication?
+
+## Question 2: What about synchronous replication like Galera?
+
+
 
 
 
