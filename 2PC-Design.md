@@ -8,7 +8,7 @@ Relevant bugs: #4298.
 
 ## XA API
 
-Berkeley DB defines two functions for XA: {{{DB_TXN->prepare()}}} and {{{db_env->txn_recover()}}}.
+Berkeley DB defines two functions for XA: ```DB_TXN->prepare()``` and {{{db_env->txn_recover()}}}.
 
 ### {{{DB_TXN->prepare()}}}
 
