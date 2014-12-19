@@ -1,4 +1,4 @@
-# Two Phase Commit (XA) Design 
+# Two Phase Commit Design 
 
 This page explains how two-phase commit (XA) works in TokuDB.  This page is organized as follows.  First it reviews the BerkeleyDB API for two phase commit, (which TokuDB implements), then it explains how those functions are implemented.
 
