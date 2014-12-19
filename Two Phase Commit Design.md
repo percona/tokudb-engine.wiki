@@ -1,5 +1,4 @@
 # Two Phase Commit Design 
-
 This page explains how two-phase commit (XA) works in TokuDB.  This page is organized as follows.  First it reviews the BerkeleyDB API for two phase commit, (which TokuDB implements), then it explains how those functions are implemented.
 
 This wiki supercedes the design captured in [the original two phase commit design document](https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit).
@@ -7,11 +6,9 @@ This wiki supercedes the design captured in [the original two phase commit desig
 Relevant bugs: #4298.
 
 ## XA API
-
 Berkeley DB defines three functions for XA: ```DB_TXN->prepare()```, ```db_env->txn_recover()```, and ```DB_TXN->discard()```.
 
 ### ```DB_TXN->prepare()```
-
 ```
 int DB_TXN->prepare(/* modified: */ DB_TXN *tid, 
                     /* in:       */ u_int8_t gid[DB_GID_SIZE]);
@@ -27,7 +24,6 @@ Return values:
  * ```DB_LOCK_DEADLOCK``` or ```DB_LOCK_NOTGRANTED``` or other nonzero values denoting a failure: The transaction cannot prepare, so the application must call ```DB_TXN->abort()``` on the transaction, and proceed.
 
 ### ```DB_ENV->txn_recover()```
-
 ```
 int DB_ENV->txn_recover(DB_ENV *dbenv,
                         /* out (filled in by the function) */ DB_PREPLIST preplist[/*count*/],
@@ -60,7 +56,6 @@ Note: For BDB, ```txn_recover()``` is specified to acquire all the locks held by
 ### ```TXN->discard(TXN)```
 
 ## Typical Usage 
-
 MySQL (a typical master) does the following
  * Begin transaction.
  * Perform TokuDB operations and log statements to the binlog.  (The binlog may or may not have been written to disk.) 
@@ -70,14 +65,12 @@ MySQL (a typical master) does the following
  * Tell TokuDB to commit ```DB_TXN->commit()```.
 
 ## During Recovery
-
  * TokuDB must recover, and construct a list of all the prepared transactions.  Those prepared transactions must be in the same state they were before the crash.  All the undo log information must have been constructed.
  * MySQL then uses ```DB_ENV->txn_recover()``` to get a list of those transactions.
  * MySQL then looks in the binlog to determine which of those transactions must commit and issues ```DB_TXN->commit()``` operations on those transactions, and issues ```DB_TXN->abort()``` operations on the rest.  The commit or abort operations are not allowed to fail.
  * Repeat, calling ```DB_ENV->txn_recover()``` until ```*retp<count```.
 
 ## TokuDB Implementation
-
 We add to the ```DB_ENV``` internal structure:
  * A (doubly-linked) list of prepared transactions.  This list is doubly linked so that the transactions can be added and removed in constant time.
 
