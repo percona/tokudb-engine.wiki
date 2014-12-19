@@ -1,14 +1,16 @@
-= Two Phase Commit (XA) Design =
+# Two Phase Commit (XA) Design 
 
 This page explains how two-phase commit (XA) works in TokuDB.  This page is organized as follows.  First it reviews the BerkeleyDB API for two phase commit, (which TokuDB implements), then it explains how those functions are implemented.
 
+The origin of this wiki is https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit
+
 Relevant bugs: #4298.
 
-== XA API ==
+## XA API
 
 Berkeley DB defines two functions for XA: {{{DB_TXN->prepare()}}} and {{{db_env->txn_recover()}}}.
 
-=== {{{DB_TXN->prepare()}}} ===
+### {{{DB_TXN->prepare()}}}
 
 {{{
 int DB_TXN->prepare(/* modified: */ DB_TXN *tid, 
@@ -24,7 +26,7 @@ Return values:
  * {{{0}}}: The transaction can commit or abort.
  * {{{DB_LOCK_DEADLOCK}}} or {{{DB_LOCK_NOTGRANTED}}} or other nonzero values denoting a failure: The transaction cannot prepare, so the application must call {{{DB_TXN->abort()}}} on the transaction, and proceed.
 
-=== {{{DB_ENV->txn_recover()}}} ===
+### {{{DB_ENV->txn_recover()}}}
 
 {{{
 int DB_ENV->txn_recover(DB_ENV *dbenv,
@@ -47,15 +49,15 @@ Parameters:
 The DB_PREPLIST is a structure that has at least two fields.  It might be defined by {{{db.h}}} as 
 {{{
 typedef struct __db_preplist {
-	DB_TXN	*txn;
-	u_int8_t gid[DB_GID_SIZE];
+        DB_TXN *txn;
+        u_int8_t gid[DB_GID_SIZE];
 } DB_PREPLIST;
 }}}
 The struct may be slightly different, so it should be gotten from {{{db.h}}} rather than redefined by the application.
 
 Note: For BDB, {{{txn_recover()}}} is specified to acquire all the locks held by the original transaction.  In TokuDB we don't bother acquiring those locks.  After TokuDB recovery, you must resolve all of the prepared but unresolved transactions before performing any new transactions.  (In BDB, you may be allowed to run new transactions before resolving the old ones.)
 
-== Typical Usage ==
+## Typical Usage 
 
 MySQL (a typical master) does the following
  * Begin transaction.
@@ -65,14 +67,14 @@ MySQL (a typical master) does the following
  * Write a commit record (containing the gid) to the binlog, and fsync the binlog.
  * Tell TokuDB to commit {{{DB_TXN->commit()}}}.
 
-== During Recovery ==
+## During Recovery
 
  * TokuDB must recover, and construct a list of all the prepared transactions.  Those prepared transactions must be in the same state they were before the crash.  All the undo log information must have been constructed.
  * MySQL then uses {{{DB_ENV->txn_recover()}}} to get a list of those transactions.
  * MySQL then looks in the binlog to determine which of those transactions must commit and issues {{{DB_TXN->commit()}}} operations on those transactions, and issues {{{DB_TXN->abort()}}} operations on the rest.  The commit or abort operations are not allowed to fail.
  * Repeat, calling {{{DB_ENV->txn_recover()}}} until {{{*retp<count}}}.
 
-==  TokuDB Implementation ==
+## TokuDB Implementation
 
 We add to the {{{DB_ENV}}} internal structure:
  * A (doubly-linked) list of prepared transactions.  This list is doubly linked so that the transactions can be added and removed in constant time.
