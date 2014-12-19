@@ -107,6 +107,6 @@ Possible fixes for this obscure race:
  3. Don't worry about it.  Since TokuDB does checkpoints every 60 seconds or so, the log will be flushed then.  It's still slightly racy, but should be fine.  This is OK for mysqld as long as no one disables the checkpoints, and the logs rotate less than once per checkpoint interval.
  4. Add a call to ```DB_ENV->txn_checkpoint()``` before rotating the log.  This will flush the log.  This is the prescribed approach that should always work.
 
-MySQL calls ```handler::flush_logs``` when rotating the binlog, and ```tokudb::flush_logs``` flushes and fsync's the tokudb recovery log.
+MySQL calls ```handler::flush_logs``` when rotating the binlog, and ```tokudb::flush_logs``` fsync's the tokudb recovery log.
 
 Note that when performing a commit or abort, we need a bunch of ```DB```s open.   If a ```DB``` has been closed, but there is a pending transaction that needs the ```DB``` to perform its commit or abort, then the ```DB``` is a ''zombie''.  The prepare cannot close those zombie ```DB```s.
