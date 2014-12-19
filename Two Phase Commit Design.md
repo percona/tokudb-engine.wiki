@@ -5,7 +5,7 @@ This wiki supercedes the design captured in [the original two phase commit desig
 
 Relevant bugs: #4298.
 
-## XA API
+## API
 Berkeley DB defines three functions for XA: ```DB_TXN->prepare()```, ```db_env->txn_recover()```, and ```DB_TXN->discard()```.
 
 ### ```DB_TXN->prepare()```
@@ -53,7 +53,10 @@ The struct may be slightly different, so it should be gotten from ```db.h``` rat
 
 Note: For BDB, ```txn_recover()``` is specified to acquire all the locks held by the original transaction.  In TokuDB we don't bother acquiring those locks.  After TokuDB recovery, you must resolve all of the prepared but unresolved transactions before performing any new transactions.  (In BDB, you may be allowed to run new transactions before resolving the old ones.)
 
-### ```TXN->discard(TXN)```
+### ```DB_TXN->discard(DB_TXN *txn, u_int32_t flags)```
+Effect: Discard the internal representation of a prepared transaction without committing or aborting it.  The DB_TXN handle is no longer valid after this function is called. 
+
+Purpose: When the MySQL transaction coordinator is running recovery, it can commit a prepared transaction, abort a prepared transaction, or discard a prepared transaction.  The transaction coordinator commits a prepared transaction when the transaction is in the binlog.  The transaction coordinator aborts a prepared transaction when the transaction is NOT in the binlog.  Finally, the transaction coordinator discards all prepared transactions when it can not find the binlog.
 
 ## Typical Usage 
 MySQL (a typical master) does the following
