@@ -28,7 +28,8 @@ See [MySQL 5.7 parallel replication](http://mysqlhighavailability.com/multi-sour
 
 Finally, TokuDB's read free replication works with parallel replication, so one can build really fast MySQL or MariaDB slaves.
 
-## Question 1: What about semisync replication?
+## Question 1: What about semisynchronous replication?
+Semisynchronous replication delays the transaction commit until at least one slave has executed its binlog events.  Since this is outside of the scope of any storage engine, it should just work with TokuDB.
 
 ## Question 2: What about synchronous replication like Galera?
 
