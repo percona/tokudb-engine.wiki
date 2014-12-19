@@ -2,7 +2,7 @@
 
 This page explains how two-phase commit (XA) works in TokuDB.  This page is organized as follows.  First it reviews the BerkeleyDB API for two phase commit, (which TokuDB implements), then it explains how those functions are implemented.
 
-The origin of this wiki is https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit
+This wiki superceeds the design captured in [the original two phase commit design document](https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit).
 
 Relevant bugs: #4298.
 
