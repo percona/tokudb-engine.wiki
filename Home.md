@@ -77,7 +77,7 @@
 * [Transactions and Concurrency](https://github.com/Tokutek/tokudb-engine/wiki/Transactions-and-Concurrency)
 * [TokuDB Directories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Directories)
 * [TokuDB Files and File Descriptors](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Files-and-File-Descriptors)
-* XA
+* [Two Phase Commit Design](https://github.com/Tokutek/tokudb-engine/wiki/Two-Phase-Commit-Design)
 
 ## [Blogs](https://github.com/Tokutek/tokudb-engine/wiki/Blogs)
 * [A Bug in TokuDB's Hot Expansion of Text and Blob Columns](https://github.com/Tokutek/tokudb-engine/wiki/A-Bug-in-TokuDB's-Hot-Expansion-of-Text-and-Blob-Columns)
