@@ -35,7 +35,7 @@ int DB_ENV->txn_recover(DB_ENV *dbenv,
                         /*out*/ long *retp,
                         u_int32_t flags);
 ```
-Effect: Return a list of prepared but not completed transactions.  Each transaction must be committed or aborted by the caller.  (We don't support ```DB_TXN->discard()``` at this time, since it is not needed by MySQL.)  The values are returned a few at a time.
+Effect: Return a list of prepared but not completed transactions.  Each transaction must be committed or aborted by the caller.  The values are returned a few at a time.
 
 Parameters:
  * ```dbenv```: A (recovered) environment.
@@ -56,6 +56,8 @@ typedef struct __db_preplist {
 The struct may be slightly different, so it should be gotten from ```db.h``` rather than redefined by the application.
 
 Note: For BDB, ```txn_recover()``` is specified to acquire all the locks held by the original transaction.  In TokuDB we don't bother acquiring those locks.  After TokuDB recovery, you must resolve all of the prepared but unresolved transactions before performing any new transactions.  (In BDB, you may be allowed to run new transactions before resolving the old ones.)
+
+### ```TXN->discard(TXN)```
 
 ## Typical Usage 
 
@@ -104,5 +106,7 @@ Possible fixes for this obscure race:
  2. Do the ```write()``` during ```commit```.  Not as big a performance penalty, but still pretty bad in some cases (e.g., if we start using direct I/O on the log, then a write is as bad as an fsync.)
  3. Don't worry about it.  Since TokuDB does checkpoints every 60 seconds or so, the log will be flushed then.  It's still slightly racy, but should be fine.  This is OK for mysqld as long as no one disables the checkpoints, and the logs rotate less than once per checkpoint interval.
  4. Add a call to ```DB_ENV->txn_checkpoint()``` before rotating the log.  This will flush the log.  This is the prescribed approach that should always work.
+
+MySQL calls ```handler::flush_logs``` when rotating the binlog, and ```tokudb::flush_logs``` flushes and fsync's the tokudb recovery log.
 
 Note that when performing a commit or abort, we need a bunch of ```DB```s open.   If a ```DB``` has been closed, but there is a pending transaction that needs the ```DB``` to perform its commit or abort, then the ```DB``` is a ''zombie''.  The prepare cannot close those zombie ```DB```s.
