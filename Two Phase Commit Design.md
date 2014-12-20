@@ -5,7 +5,7 @@ This wiki supercedes the design captured in [the original two phase commit desig
 
 Relevant bugs: #4298.
 
-## API
+## TokuFT API
 Berkeley DB defines three functions for XA: ```DB_TXN->prepare()```, ```db_env->txn_recover()```, and ```DB_TXN->discard()```.
 
 ### ```DB_TXN->prepare()```
@@ -13,7 +13,7 @@ Berkeley DB defines three functions for XA: ```DB_TXN->prepare()```, ```db_env->
 int DB_TXN->prepare(/* modified: */ DB_TXN *tid, 
                     /* in:       */ u_int8_t gid[DB_GID_SIZE]);
 ```
-Effect:  Initiate two phase commit.  Causes TokuDB to write enough information to disk to ensure that if the system crashes, the transaction can be committed or aborted during recovery.   The ```gid``` is created by the caller (e.g., by mysqld).  The DB_GID_SIZE is 128, making it big enough to allow the caller to ensure that no duplicate gid is ever used.  For example, if the ```gid``` were constructed using the ```gettimeofday()``` that the server started, catted with a random number (chosen at server boot time by reading ```/dev/urandom```, catted with a 64-bit counter, it would likely be unique enough.   Also, for MySQL as long as the gid is unique during one process's life, it's good enough.  The uniqueness issues really show up only when the master and the slave are different processes that may not all crash at the same time.
+Effect:  Initiate two phase commit.  Causes TokuFT to write enough information to disk to ensure that if the system crashes, the transaction can be committed or aborted during recovery.   The ```gid``` is created by the caller (e.g., by mysqld).  The DB_GID_SIZE is 128, making it big enough to allow the caller to ensure that no duplicate gid is ever used.  For example, if the ```gid``` were constructed using the ```gettimeofday()``` that the server started, catted with a random number (chosen at server boot time by reading ```/dev/urandom```, catted with a 64-bit counter, it would likely be unique enough.   Also, for MySQL as long as the gid is unique during one process's life, it's good enough.  The uniqueness issues really show up only when the master and the slave are different processes that may not all crash at the same time.
 
 Parameters: 
  * ```tid```: The transaction.
@@ -73,7 +73,7 @@ MySQL (a typical master) does the following
  * MySQL then looks in the binlog to determine which of those transactions must commit and issues ```DB_TXN->commit()``` operations on those transactions, and issues ```DB_TXN->abort()``` operations on the rest.  The commit or abort operations are not allowed to fail.
  * Repeat, calling ```DB_ENV->txn_recover()``` until ```*retp<count```.
 
-## TokuDB Implementation
+## TokuFT Implementation
 We add to the ```DB_ENV``` internal structure:
  * A (doubly-linked) list of prepared transactions.  This list is doubly linked so that the transactions can be added and removed in constant time.
 
