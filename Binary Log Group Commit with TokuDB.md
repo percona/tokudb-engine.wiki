@@ -60,3 +60,6 @@ The fsync during the commit phase of the two phase commit sequence used by Maria
 
 ![sysbench update](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma55.tokudb754.png)
 
+This experiment was run on an Intel Core i7-4770 @ 3.4 GHz, 32 GB RAM, and a Samsung 840 EVO 750 GB SSD.  The SSD is the bottleneck and has poor performance compared to other SSDs.
+
+
