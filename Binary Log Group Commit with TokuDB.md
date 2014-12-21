@@ -72,5 +72,9 @@ The fsync during the commit phase of the two phase commit sequence used by Maria
 
 ### Sysbench update throughput on Percona Server 5.6
 
+![sysbench update test on Percona Server 5.6.21 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ps56.tokudb754.png)
+
+![sysbench update test on Percona Server 5.6.21 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ps56.tokudb754.loglog.png)
+
 ### Sysbench update throughpug on MariaDB 10.0
 
