@@ -56,6 +56,7 @@ binlog_format=ROW
 ```
 
 ## Sysbench update throughput on MariaDB 5.5.40
-The fsync during the commit phase of the two phase commit sequence used by MariaDB 5.5.40 degrades throughput a bit as the attached graph shows.  Since the fsync during the commit phase is not necessary, it can be skipped.  
+The fsync during the commit phase of the two phase commit sequence used by MariaDB 5.5.40 degrades throughput a bit as the attached graph shows.  Since the fsync during the commit phase is not necessary, it can be skipped, which is done by InnoDB and by TokuDB when commit sync is OFF.  
+
 ![sysbench update](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma55.tokudb754.png)
 
