@@ -82,3 +82,5 @@ The fsync during the commit phase of the two phase commit sequence used by Maria
 
 ![sysbench update test on MariaDB 10.0.15 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma10.tokudb754.loglog.png)
 
+TokuDB needs to avoid the fsync during the commit phase of the 2PC transaction in order to close the throughput gap with InnoDB.
+
