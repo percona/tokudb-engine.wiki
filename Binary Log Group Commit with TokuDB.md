@@ -51,20 +51,26 @@ log-bin=mysql-bin
 sync_binlog=1
 binlog_format=ROW
 ```
-## Sysbench update throughput on MySQL 5.5.40
+
+## Sysbench experiments
+This experiment was run on an Intel Core i7-4770 @ 3.4 GHz, 32 GB RAM, and a Samsung 840 EVO 750 GB SSD.  The SSD is the bottleneck and has poor performance compared to other SSDs.
+
+### Sysbench update throughput on MySQL 5.5.40
+The throughput of the sysbench update test on MySQL 5.5 hits the binlog fsync bottleneck and does NOT scale with concurrent clients.  MySQL 5.5 does NOT implement the binlog group commit algorithm.
 
 ![sysbench update test on MySQL 5.5.40 and TokuDB 7.5.3](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.my55.tokudb753.loglog.png)
 
-## Sysbench update throughput on MariaDB 5.5.40
+### Sysbench update throughput on MariaDB 5.5.40
+The throughput of the sysbench update test on MariaDB 5.5 does scales with concurrent clients.  MariaDB 5.5 has a nice implementation of the binlog group commit algorithm.
+
 The fsync during the commit phase of the two phase commit sequence used by MariaDB 5.5.40 degrades throughput a bit as the attached graph shows.  Since the fsync during the commit phase is not necessary, it can be skipped, which is done by InnoDB and by TokuDB when commit sync is OFF.  
 
 ![sysbench update test on MariaDB 5.5.40 and TokuDB 7.5.3](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma55.tokudb753.loglog.png)
 
 ![sysbench update test on MariaDB 5.5.40 and TokuDB 7.5.3](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma55.tokudb753.png)
 
-This experiment was run on an Intel Core i7-4770 @ 3.4 GHz, 32 GB RAM, and a Samsung 840 EVO 750 GB SSD.  The SSD is the bottleneck and has poor performance compared to other SSDs.
 
-## Sysbench update throughput on Percona Server 5.6.21
+### Sysbench update throughput on Percona Server 5.6.21
 
-## Sysbench update throughpug on MariaDB 10.0.15
+### Sysbench update throughpug on MariaDB 10.0.15
 
