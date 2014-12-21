@@ -1,9 +1,9 @@
 # Two Phase Commit Design 
 This page explains how two-phase commit (XA) works in TokuDB.  This page is organized as follows.  First it reviews the BerkeleyDB API for two phase commit, (which TokuDB implements), then it explains how those functions are implemented.
 
-This wiki supercedes the design captured in [the original two phase commit design document](https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit).
+This wiki supercedes the design captured in [the original two phase commit design document](https://trac.tokutek.com/tokudb/wiki/TwoPhaseCommit) authored by Bradley Kuszmaul.
 
-Relevant bugs: #4298.
+Relevant bugs: #4298, implement XA in TokuFT and TokuDB.
 
 ## TokuFT API
 Berkeley DB defines three functions for XA: ```DB_TXN->prepare()```, ```db_env->txn_recover()```, and ```DB_TXN->discard()```.
