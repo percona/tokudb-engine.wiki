@@ -55,3 +55,6 @@ sync_binlog=1
 binlog_format=ROW
 ```
 
+## Sysbench update throughput on MariaDB 5.5.40
+![sysbench update](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma55.tokudb754.png)
+
