@@ -38,9 +38,6 @@ done
 Use this set of mysql configuration variables.
 ```
 [mysqld]
-socket=/tmp/rfp.sock
-port=10000
-
 tokudb-cache-size=8G
 tokudb-directio=1
 
