@@ -20,7 +20,9 @@ Unfortunately, MySQL 5.6 serializes the commit phase so that the commit order is
 
 [Binary log group commit in MariaDB](http://worklog.askmonty.org/worklog/Server-Sprint/?tid=116)
 
-## Why can't the binary log be a TokuDB table?
+Identify when MariaDB is running a 2PC transaction and turn off the fsync of TokuDB's recovery log in TokuDB's commit method.
+
+## Why can't the binary log be a TokuDB table like TokuMX?
 
 ## Sysbench
 Create a single table with 1M rows for the non-indexed update test.  This table is small enough to fit in memory so that the test focuses on log I/O.
