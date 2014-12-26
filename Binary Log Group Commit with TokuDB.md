@@ -57,7 +57,7 @@ binlog_format=ROW
 The following experiments were run on an Intel Core i7-4770 @ 3.4 GHz, 32 GB RAM, and a Samsung 840 EVO 750 GB SSD.  The SSD is the bottleneck and has poor performance compared to other SSDs, but the results still validate the group commit algorithm.
 
 ### Sysbench update throughput on MySQL 5.5
-The throughput of the sysbench update test on MySQL 5.5 hits the binlog fsync bottleneck and does NOT scale with concurrent clients.  MySQL 5.5 does NOT implement the binlog group commit algorithm.
+The throughput of the sysbench update test on MySQL 5.5 hits the binlog fsync bottleneck and does NOT scale with concurrent clients.  MySQL 5.5 does NOT implement the binlog group commit algorithm which is the cause of the scaling problem.
 
 ![sysbench update test on MySQL 5.5.40 and TokuDB 7.5.3](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.my55.tokudb753.loglog.png)
 
