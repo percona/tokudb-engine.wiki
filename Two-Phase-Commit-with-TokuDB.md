@@ -3,6 +3,8 @@
 Step 1: TokuDB Prepare
 TokuDB writes a prepare recovery log event to its recovery log and fsync's its recovery log using a group fsync algorithm.  Since TokUDB uses a group fsync algorithm, throughput scales with the number of threads.
 
+If the fsync of TokuDB's recovery log is skipped, then crash recovery can not ensure that the TokuDB fractal trees and the binlog are consistent.
+
 Step 2: Binlog Write
 MySQL writes the binlog with the transaction's write events along with the transaction identifier and fsync's the binlog files using a group fsync algorithm (for versions > 5.5).  Since MySQL uses a group fsync algorithm, throughput scales with the number of threads.
 
