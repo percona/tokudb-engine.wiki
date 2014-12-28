@@ -64,9 +64,9 @@ The throughput of the sysbench update test on MySQL 5.5 hits the binlog fsync bo
 ### Sysbench update throughput on Percona Server 5.6
 MySQL 5.6 (and Percona Server 5.6) implement a binlog group commit algorithm.  As a result, sysbench throughput scales with the number of concurrent clients.  TokuDB turns off the fsync during the commit phase of 2PC, which avoids the scaling problems that occur when fsync's are serialized.  TokuDB and InnoDB throughput are nearly identical for the in memory sysbench update test.
 
-![sysbench update test on Percona Server 5.6.21 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ps56.tokudb754.png)
-
 ![sysbench update test on Percona Server 5.6.21 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ps56.tokudb754.loglog.png)
+
+![sysbench update test on Percona Server 5.6.21 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ps56.tokudb754.png)
 
 ### Sysbench update throughput on MariaDB 5.5
 The throughput of the sysbench update test on MariaDB 5.5 does scales with concurrent clients.  MariaDB 5.5 has a nice implementation of the binlog group commit algorithm.
@@ -81,9 +81,9 @@ The fsync during the commit phase of the two phase commit sequence used by Maria
 
 ### Sysbench update throughput on MariaDB 10.0
 
-![sysbench update test on MariaDB 10.0.15 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma10.tokudb754.png)
-
 ![sysbench update test on MariaDB 10.0.15 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma10.tokudb754.loglog.png)
+
+![sysbench update test on MariaDB 10.0.15 and TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/blob/master/doc/sysbench.update.ma10.tokudb754.png)
 
 TokuDB needs to avoid the fsync during the commit phase of the 2PC transaction in order to close the throughput gap with InnoDB.
 
