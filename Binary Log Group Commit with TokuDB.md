@@ -22,6 +22,13 @@ Unfortunately, MySQL 5.6 serializes the commit phase so that the commit order is
 
 Identify when MariaDB is running a 2PC transaction and turn off the fsync of TokuDB's recovery log in TokuDB's commit method.
 
+The criteria is:
+* The transaction is prepared.
+* The binlog is the transaction coordinator.  
+* The transaction is written into the binlog.
+
+Since the MMAP transaction coordinator erases the transaction from its file during the commit phase of 2PC, the transaction is not known during recovery.  The storage engine must ensure that the transaction is committed not just prepared when using the MMAP transaction coordinator.
+
 ## Why can't the binary log be a TokuDB table like TokuMX?
 
 ## Sysbench
