@@ -32,6 +32,9 @@ Finally, TokuDB's read free replication works with parallel replication, so one 
 Semisynchronous replication delays the transaction commit until at least one slave has executed its binlog events.  Since this is outside of the scope of any storage engine, it should just work with TokuDB.
 
 ## Question 2: What about synchronous replication like Galera?
+The following changes are needed to support TokuDB with Galera.
+* TokuDB must log its writes, updates, and deletes with Galera
+* TokuDB must support priority transactions so that the Galera applier gets precedence over local transactions.
 
 
 
