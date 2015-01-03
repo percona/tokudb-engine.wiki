@@ -37,8 +37,8 @@ Semisynchronous replication delays the transaction commit until at least one sla
 
 ## Question 2: What about synchronous replication like Galera?
 The following changes are needed to support TokuDB with Galera.
-* TokuDB must log its writes, updates, and deletes with Galera
-* TokuDB must support priority transactions so that the Galera applier gets precedence over local transactions.
+* TokuDB must log its writes, updates, and deletes with Galera. This is relatively simple as there is an example on MariaDB 10.
+* TokuDB must support priority transactions so that the Galera applier gets precedence over local transactions.  This feature needs to be designed.
 
 
 
