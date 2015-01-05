@@ -18,4 +18,4 @@
 * [DB-759 alter add/drop index may break TokuDB cardinality data](https://tokutek.atlassian.net/browse/DB-759)
 
 ## Milestones
-* https://tokutek.atlassian.net/browse/DB/fixforversion/11207
+* [DB 7.5.3 JIRA milestone](https://tokutek.atlassian.net/browse/DB/fixforversion/11207)
