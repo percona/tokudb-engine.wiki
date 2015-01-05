@@ -8,5 +8,5 @@ Under development
 * [FT-635 add a status variable for deleted leaf entries skipped during a range scan](https://tokutek.atlassian.net/browse/FT-635)
 
 ## Milestones
-* [Tokutek JIRA Project DB 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
-* [Tokutek JIRA Project FT 7.5.4](https://tokutek.atlassian.net/browse/FT/fixforversion/11800)
+* [Tokutek JIRA Project DB Version 7.5.4](https://tokutek.atlassian.net/browse/DB/fixforversion/11400)
+* [Tokutek JIRA Project FT Version 7.5.4](https://tokutek.atlassian.net/browse/FT/fixforversion/11800)
