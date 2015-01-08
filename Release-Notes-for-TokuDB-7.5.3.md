@@ -2,7 +2,6 @@
 * [MySQL 5.5.40 + TokuDB 7.5.3 GA Nov 2014](http://www.tokutek.com/tokudb-for-mysql/download-community/)
 * [MariaDB 5.5.40 + TokuDB 7.5.3 GA Nov 2014](http://www.tokutek.com/tokudb-for-mysql/download-community/)
 * [MariaDB 10.0.15 + TokuDB 7.5.3 GA Nov 2014](https://downloads.mariadb.org/mariadb/10.0.15/)
-* Percona Server 5.6 + TokuDB 7.5.3 in progress.
 
 ## Primary Changes
 * [DB-650 Fix error handling in join_read_first for Percona Server 5.6](https://tokutek.atlassian.net/browse/DB-650)
