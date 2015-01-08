@@ -1,5 +1,5 @@
 ## Status
-Under development
+* Percona Server 5.6.22 71.0 + TokUDB 7.5.4 in progress
 
 ## Major changes
 * [DB-775 use binlog group commit for TokuDB on 5.6](https://tokutek.atlassian.net/browse/DB-775)
