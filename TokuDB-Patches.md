@@ -3,6 +3,8 @@
 * [Auto increment any key part](https://github.com/Tokutek/tokudb-engine/wiki/Patch-auto-increment-any-key-part)
 * [Automatically install TokuDB plugins](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-automatically-installing-the-TokuDB-plugins)
 * [Define DB_TYPE_TOKUDB](https://github.com/Tokutek/tokudb-engine/wiki/Patch-to-define-DB_TYPE_TOKUDB)
+* gdb on fatal signal
+* Hot backup
 * [Hot table optimization](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-hot-table-optimization)
 * [Link jemalloc into mysqld](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-linking-jemalloc-into-mysqld)
 * [Multiple clustering keys](https://github.com/Tokutek/tokudb-engine/wiki/Patch-for-multiple-clustering-keys)
