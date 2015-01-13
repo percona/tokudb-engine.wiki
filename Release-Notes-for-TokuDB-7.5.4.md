@@ -1,5 +1,5 @@
 ## Status
-* Percona Server 5.6.22 71.0 + TokuDB 7.5.4 in progress
+* Percona Server 5.6.22 71.0 + TokuDB 7.5.4 GA
 * MariaDB 10.0.16 + TokuDB 7.5.4 in progress
 
 ## Major changes
