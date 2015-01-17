@@ -9,6 +9,7 @@ git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
 
 Build the code
 ```
+mkdir ft-index-build && cd ft-index-build
 cmake -DCMAKE_BUILD_TYPE=Release ../ft-index
 make -j8
 ```
