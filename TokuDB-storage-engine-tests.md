@@ -16,7 +16,8 @@ Run tests
 pushd tokudb-engine/storage/tokudb
 ln -s ../../../ft-index
 cd tests
-make check
+make
+make -j8 check
 ```
 
 Expected results: all tests pass.
