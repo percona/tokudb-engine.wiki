@@ -59,42 +59,6 @@ TokuDB slave variables
 * tokudb_rpl_lookup_rows_delay=MILLISECONDS (default 0).  Simulate a long disk read by sleeping for some time prior to the row lookup query.
 
 ***
-## Tests
-
-### Basic MySQL tests
-Tables
-* table t(a) no pk;
-* table t(a, pk(a));
-* table t(a, b, pk(b));
-* table t(a, b, pk(a), unique(b));
-
-Global config
-* Read only slave ON/OFF
-* Client on master unique_checks ON/OFF
-* binlog_row_images FULL/!FULL
-
-Write rows
-* tokudb_rpl_unique_checks ON/OFF
-* Primary key
-* Unique secondary key
-
-Delete rows
-* tokudb_rpl_lookup_rows ON/OFF
-
-Update rows
-* tokudb_rpl_unique_checks ON/OFF
-* Primary key
-* Unique secondary key
-* tokudb_rpl_lookup_rows ON/OFF
-
-### Performance tests
-* Master sysbench in memory (huge TokuDB cache table).
-* Slave sysbench out of memory (tiny TokuDB cache table).
-
-### Correctness tests
-* Sysbench + Percona Toolkit pt-table-checksum
-
-***
 ## Questions
 1. Are all of the key values included in the row images?
 2. Does the table need a primary key defined?
