@@ -13,6 +13,7 @@
 * [MySQL TokuDB tests with Valgrind](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-with-Valgrind)
 * [MySQL TokuDB tests on MariaDB 10](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-MariaDB-10)
 * Replication
+  * [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Testing-Read-Free-Replication)
 * RQG
   * [RQG](https://launchpad.net/randgen)
 * [Sqlbench tests](https://github.com/Tokutek/tokudb-engine/wiki/Sqlbench-tests)
