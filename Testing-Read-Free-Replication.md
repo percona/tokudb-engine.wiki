@@ -29,17 +29,17 @@ Update rows
 * Slave sysbench out of memory (tiny TokuDB cache table).
 
 ## Correctness tests
-* Sysbench + Percona Toolkit pt-table-checksum
-  * Start a server (binlog off), load 16 sysbench tables w/ 50mm rows per table
-  * Restart the server with binlogging on
-  * Shutdown the server (master)
-  * Copy the server's data folder to a different machine (slave)
-  * Change the slave config so it won't conflict with the master
-  * Start the slave and attach to the master
-  * Start the sysbench workload on the master
-  * enable and disable the RFR variables to benchmark/test performance
-  * watch throughput and IO
-  * Stop the sysbench workload
-  * Verify that the master and slave are the same using Percona Toolkit
-  * pt-table-checksum
+Sysbench + Percona Toolkit pt-table-checksum
+* Start a server (binlog off), load 16 sysbench tables w/ 50mm rows per table
+* Restart the server with binlogging on
+* Shutdown the server (master)
+* Copy the server's data folder to a different machine (slave)
+* Change the slave config so it won't conflict with the master
+* Start the slave and attach to the master
+* Start the sysbench workload on the master
+* enable and disable the RFR variables to benchmark/test performance
+* watch throughput and IO
+* Stop the sysbench workload
+* Verify that the master and slave are the same using Percona Toolkit
+* pt-table-checksum
 
