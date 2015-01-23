@@ -1,6 +1,6 @@
 Step 1: Rebase to the current version of MySQL and MariaDB
 
-
+[Rebase TokuDB patches](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
 
 Step 2: Tag the relevant github repositories
 
