@@ -25,8 +25,10 @@ TokuDB hot backup requires the addition of source from these github repositories
 ## Percona Server + TokuDB
 [Percona Server source in launchpad](https://launchpad.net/percona-server)
 * [percona-server-5.6](https://github.com/Tokutek/percona-server-5.6)
+
 TokuDB mysql tests, build scripts, and test scripts
 * [tokudb-percona-server-5.6](https://github.com/Tokutek/tokudb-percona-server-5.6)
+
 TokuDB storage engine + fractal tree source
 * [tokudb-engine](https://github.com/Tokutek/tokudb-engine)
 * [ft-index](https://github.com/Tokutek/ft-index)
@@ -34,8 +36,10 @@ TokuDB storage engine + fractal tree source
 ## MariaDB 10.0 + TokuDB
 [MariaDB 10.0 source from mariadb.org](https://mariadb.org)
 * [mariadb-10.0](https://github.com/Tokutek/mariadb-10.0)
+
 TokuDB mysql tests, build scripts, and test scripts
 * [tokudb-mariadb-10.0](https://github.com/Tokutek/tokudb-mariadb-10.0)
+
 TokuDB storage engine + fractal tree source
 * [tokudb-engine](https://github.com/Tokutek/tokudb-engine)
 * [ft-index](https://github.com/Tokutek/ft-index)
