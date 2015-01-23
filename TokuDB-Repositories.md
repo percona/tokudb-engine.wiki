@@ -25,3 +25,6 @@
 * [tokudb-mariadb-10.0](https://github.com/Tokutek/tokudb-mariadb-10.0)
 * [tokudb-engine](https://github.com/Tokutek/tokudb-engine)
 * [ft-index](https://github.com/Tokutek/ft-index)
+
+## Build and test scripts
+* [tokudb-build-test](https://github.com/Tokutek/tokudb-build-test)
