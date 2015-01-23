@@ -8,6 +8,12 @@ Step 2: Tag the relevant github repositories
 
 Step 3: Make the release and debug packages
 
+Build machine configuration
+* Build machine: mork
+* Linux distro: Centos 5.9
+* Compiler: devtoolset-1.1
+* Other packages necessary to build MySQL
+
 Step 4: Test the release and debug packages
 
 Step 5: Publish the packages on the www.tokutek.com
