@@ -1,6 +1,10 @@
 Step 1: Rebase to the current version of MySQL and MariaDB
 
+
+
 Step 2: Tag the relevant github repositories
+
+[TokuDB github repositories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Repositories)
 
 Step 3: Make the release and debug packages
 
