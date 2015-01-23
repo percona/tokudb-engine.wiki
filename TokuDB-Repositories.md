@@ -33,3 +33,7 @@ Source from these github repositories are used to build TokuDB with MySQL.
 
 ## Build and test scripts
 * [tokudb-build-test](https://github.com/Tokutek/tokudb-build-test)
+* [technical-support](https://github.com/Tokutek/technical-support)
+
+## Documentation
+
