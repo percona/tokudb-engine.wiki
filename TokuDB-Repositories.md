@@ -5,7 +5,7 @@ Source from these github repositories are used to build TokuDB with MySQL.
 * [ft-index](https://github.com/Tokutek/ft-index)
 * [jemalloc](https://github.com/Tokutek/jemalloc)
 
-## MySQL 5.5 + TokUDB + Hot Backup
+## MySQL 5.5 + TokuDB + Hot Backup
 * [tokudb-backup-plugin](https://github.com/Tokutek/tokudb-backup-plugin)
 * [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
 
