@@ -8,7 +8,7 @@ TokuDB 7.5.5 in development
 * [DB-781](https://tokutek.atlassian.net/browse/DB-781) Make alter table reorganize partition interruptible
 * [DB-792](https://tokutek.atlassian.net/browse/DB-792) Use a plugin for TokuDB hot backup
 * [DB-793](https://tokutek.atlassian.net/browse/DB-793) Add debug info to records_in_range to help debug query plan problems
-* [DB-798](https://tokutek.atlassian.net/browse/DB-798) Add a variable to disable the slave read only check
+* [DB-798](https://tokutek.atlassian.net/browse/DB-798) Add a variable to disable the read only slave check
 * [DB-801](https://tokutek.atlassian.net/browse/DB-801) Fix a MySQL bug when updating a partitioned table
 
 ## Milestones
