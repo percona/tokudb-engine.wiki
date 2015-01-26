@@ -25,6 +25,9 @@ TokuDB hot backup requires the addition of source from these github repositories
 * [tokudb-backup-plugin](https://github.com/Tokutek/tokudb-backup-plugin)
 * [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
 
+TokuDB hot backup uses source from this github repository for versions older than TokuDB 7.5.5.
+* [backup-community](https://github.com/Tokutek/backup-community)
+
 ## Percona Server + TokuDB
 [Percona Server source in launchpad](https://launchpad.net/percona-server)
 * [percona-server-5.6](https://github.com/Tokutek/percona-server-5.6)
@@ -50,6 +53,9 @@ TokuDB storage engine + fractal tree source
 ## Build and test scripts
 * [tokudb-build-test](https://github.com/Tokutek/tokudb-build-test)
 * [technical-support](https://github.com/Tokutek/technical-support)
+
+## Plugin to dump the definitions of various system variables
+* [tokudb-variables-plugin](https://github.com/Tokutek/tokudb-variables-plugin)
 
 ## Documentation
 * [tokudocs](https://github.com/Tokutek/tokudocs)
