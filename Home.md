@@ -46,6 +46,12 @@
 * [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
 * [How to rebase TokuDB patches onto new versions of MySQL and MariaDB](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
 
+## Building TokuDB
+* [How to make a TokuDB release](https://github.com/Tokutek/tokudb-engine/wiki/How-to-make-a-TokuDB-release)
+* [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
+* [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
+* [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
+
 ## Ports
 * [Port TokuDB to MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.5)
 * [Port TokuDB to MariaDB 10.0](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-10.0)
@@ -54,12 +60,6 @@
 * [Port TokuDB to MySQL 5.7](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MySQL-5.7)
 * [Port TokuDB to Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Percona-Server-5.6)
 * [Port TokuDB to WebScaleSQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
-
-## Building TokuDB
-* [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
-* [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
-* [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
-* [How to make a TokuDB release](https://github.com/Tokutek/tokudb-engine/wiki/How-to-make-a-TokuDB-release)
 
 ## Installing TokuDB
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
