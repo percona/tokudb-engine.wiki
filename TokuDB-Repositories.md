@@ -29,7 +29,7 @@ TokuDB hot backup uses source from this github repository for versions older tha
 * [backup-community](https://github.com/Tokutek/backup-community)
 
 ## Percona Server + TokuDB
-[Percona Server source in launchpad](https://launchpad.net/percona-server)
+[Percona Server source from launchpad](https://launchpad.net/percona-server) and patched by Tokutek
 * [percona-server-5.6](https://github.com/Tokutek/percona-server-5.6)
 
 TokuDB mysql tests, build scripts, and test scripts
@@ -44,7 +44,7 @@ TokuDB hot backup requires the addition of source from these github repositories
 * [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
 
 ## MariaDB 10.0 + TokuDB
-[MariaDB 10.0 source from mariadb.org](https://mariadb.org)
+[MariaDB 10.0 source from mariadb.org](https://mariadb.org) and patched by Tokutek
 * [mariadb-10.0](https://github.com/Tokutek/mariadb-10.0)
 
 TokuDB mysql tests, build scripts, and test scripts
