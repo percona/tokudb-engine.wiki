@@ -39,6 +39,10 @@ TokuDB storage engine + fractal tree source
 * [tokudb-engine](https://github.com/Tokutek/tokudb-engine)
 * [ft-index](https://github.com/Tokutek/ft-index)
 
+TokuDB hot backup requires the addition of source from these github repositories:
+* [tokudb-backup-plugin](https://github.com/Tokutek/tokudb-backup-plugin)
+* [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
+
 ## MariaDB 10.0 + TokuDB
 [MariaDB 10.0 source from mariadb.org](https://mariadb.org)
 * [mariadb-10.0](https://github.com/Tokutek/mariadb-10.0)
