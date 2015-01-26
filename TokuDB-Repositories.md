@@ -10,6 +10,9 @@ TokuDB hot backup requires the addition of source from these github repositories
 * [tokudb-backup-plugin](https://github.com/Tokutek/tokudb-backup-plugin)
 * [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
 
+TokuDB hot backup uses source from this github repository for versions older than TokuDB 7.5.5.
+* [backup-community](https://github.com/Tokutek/backup-community)
+
 ## MariaDB 5.5 + TokuDB
 Source from these github repositories are used to build TokuDB with MariaDB 5.5:
 * [mariadb-5.5](https://github.com/Tokutek/mariadb-5.5)
@@ -49,3 +52,4 @@ TokuDB storage engine + fractal tree source
 * [technical-support](https://github.com/Tokutek/technical-support)
 
 ## Documentation
+* [tokudocs](https://github.com/Tokutek/tokudocs)
