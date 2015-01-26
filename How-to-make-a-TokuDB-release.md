@@ -16,6 +16,5 @@ Build machine configuration
 
 Step 4: Test the release and debug packages
 
-Step 5: Publish the packages on the www.tokutek.com
+Step 5: [Publish the release on www.tokutek.com](https://docs.google.com/a/tokutek.com/document/d/1T-1D9WxgMRWAVD1Fb_XQ46X8yxNGmpaMEKjS0bEwi-A/edit)
 
-https://docs.google.com/a/tokutek.com/document/d/1T-1D9WxgMRWAVD1Fb_XQ46X8yxNGmpaMEKjS0bEwi-A/edit
