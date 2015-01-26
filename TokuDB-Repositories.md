@@ -20,7 +20,7 @@ Source from these github repositories are used to build TokuDB with MariaDB 5.5:
 * [ft-index](https://github.com/Tokutek/ft-index)
 * [jemalloc](https://github.com/Tokutek/jemalloc)
 
-# MariaDB 5.5 + TokuDB + Hot Backup
+## MariaDB 5.5 + TokuDB + Hot Backup
 TokuDB hot backup requires the addition of source from these github repositories:
 * [tokudb-backup-plugin](https://github.com/Tokutek/tokudb-backup-plugin)
 * [backup-enterprise](https://github.com/Tokutek/backup-enterprise)
