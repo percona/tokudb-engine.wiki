@@ -35,6 +35,7 @@
 * [TokuDB 7.5.3](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.3)
 * [TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.4)
 * [TokuDB 7.5.5](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.5)
+* [TokuDB 7.5.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.6)
 
 ## Downloads
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
@@ -58,6 +59,7 @@
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
+* [How to make a TokuDB release](https://github.com/Tokutek/tokudb-engine/wiki/How-to-make-a-TokuDB-release)
 
 ## Installing TokuDB
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
