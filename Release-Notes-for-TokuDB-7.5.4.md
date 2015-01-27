@@ -1,6 +1,6 @@
 ## Status
 * Percona Server 5.6.22 71.0 + TokuDB 7.5.4 GA
-* MariaDB 10.0.16 + TokuDB 7.5.4 in progress
+* MariaDB 10.0.16 + TokuDB 7.5.4 GA
 
 ## Major changes
 * [DB-775](https://tokutek.atlassian.net/browse/DB-775) Use binlog group commit for TokuDB on 5.6
