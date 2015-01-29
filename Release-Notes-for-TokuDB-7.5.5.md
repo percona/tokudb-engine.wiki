@@ -1,5 +1,5 @@
 ## Status
-TokuDB 7.5.5 in development
+TokuDB 7.5.5 GA Jan 29 2015
 
 ## Major changes
 * [DB-478](https://tokutek.atlassian.net/browse/DB-478) [DB-788](https://tokutek.atlassian.net/browse/DB-788) [DB-789](https://tokutek.atlassian.net/browse/DB-789) Improve optimize table
