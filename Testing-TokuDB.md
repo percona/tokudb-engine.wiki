@@ -37,14 +37,12 @@ mysql tests
 * [MySQL TokuDB tests with Valgrind](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-with-Valgrind)
 * [MySQL TokuDB tests on MariaDB 10](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-MariaDB-10)
 * [Sqlbench tests](https://github.com/Tokutek/tokudb-engine/wiki/Sqlbench-tests)
-* RQG
-  * [RQG](https://launchpad.net/randgen)
+* [RQG](https://launchpad.net/randgen)
 * [TokuDB storage engine tests](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-storage-engine-tests)
 
 Big data load and check
 * [Air traffic ontime test](https://github.com/Tokutek/tokudb-engine/wiki/Air-traffic-ontime-test)
 * iibench inserts + queries check table
-  * [run.iibench.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/run.iibench.bash)
 * [TPC-H load and check test](https://github.com/Tokutek/tokudb-engine/wiki/TPC-H-load-and-check-test)
 
 Benchmarks
@@ -66,4 +64,3 @@ Replication
 * [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Testing-Read-Free-Replication)
 
 Upgrade
-* TODO
