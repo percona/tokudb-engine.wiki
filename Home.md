@@ -42,6 +42,9 @@
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
 * [Download TokuDB for Percona Server 5.6](http://www.percona.com/downloads/)
 
+## Installing TokuDB
+* [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
+
 ## Patches
 * [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
 * [How to rebase TokuDB patches onto new versions of MySQL and MariaDB](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
@@ -52,6 +55,8 @@
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
 
+## [Testing TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB)
+
 ## Ports
 * [Port TokuDB to MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.5)
 * [Port TokuDB to MariaDB 10.0](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-10.0)
@@ -60,11 +65,6 @@
 * [Port TokuDB to MySQL 5.7](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MySQL-5.7)
 * [Port TokuDB to Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Percona-Server-5.6)
 * [Port TokuDB to WebScaleSQL 5.6](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-Web-Scale-SQL-5.6)
-
-## Installing TokuDB
-* [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
-
-## [Testing TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB)
 
 ## Design Documents
 * Alter Table
