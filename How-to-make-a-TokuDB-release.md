@@ -8,7 +8,11 @@ The source for TokuDB is spread over several [github repositories](https://githu
 
 ## Step 3: Make the release and debug packages
 
-Build machine configuration
+The [make.mysql.bash](https://github.com/Tokutek/tokudb-engine/blob/master/scripts/make.mysql.bash) script is used to build TokuDB from source into a release or debug package.
+
+The ```mysqlbuild``` parameter is used by the ```make.mysql.bash``` script to identify the git repositories and tags.  For example, ```make.mysql.bash --mysqlbuild=mysql-5.5.41-tokudb-7.5.5-linux-x86_64``` will make a community release package of ```mysql-5.5.41``` using TokuDB 7.5.5.  ```make.mysql.bash --mysqlbuild=mariadb-5.5.41-tokudb-7.5.5-debug-e-linux-x86_64``` will make an enterprise debug package of ```mariadb-5.5.41``` using TokuDB 7.5.5.
+
+We build the release and debug packages on a CentOS 5 machine configured as follows
 * Build machine: mork
 * Linux distro: Centos 5.9
 * Compiler: devtoolset-1.1
