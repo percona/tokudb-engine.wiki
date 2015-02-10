@@ -30,5 +30,6 @@ We track with a spreadsheet.  Here is the [TokuDB 7.5.5 Test Status](https://doc
 
 ## Step 5: Publish the release
 
+Publishing the release is fairly complicated and deserves its own document.  Here it is:
 * [Publish the release on www.tokutek.com](https://docs.google.com/a/tokutek.com/document/d/1T-1D9WxgMRWAVD1Fb_XQ46X8yxNGmpaMEKjS0bEwi-A/edit)
 
