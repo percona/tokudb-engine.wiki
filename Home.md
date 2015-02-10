@@ -24,7 +24,7 @@
 * Blobs bigger than 32MB
 * Galera multi-master clustering with TokuDB
 
-## Releases
+## TokuDB Releases
 * [TokuDB 7.1.0](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.0)
 * [TokuDB 7.1.5](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.5)
 * [TokuDB 7.1.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.1.6)
@@ -37,27 +37,28 @@
 * [TokuDB 7.5.5](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.5)
 * [TokuDB 7.5.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.6)
 
-## Downloads
+## Download TokuDB
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
 * [Download TokuDB for MariaDB 10](https://downloads.mariadb.org/)
 * [Download TokuDB for Percona Server 5.6](http://www.percona.com/downloads/)
 
-## Installing TokuDB
+## Install TokuDB
 * [Install in a private directory](https://github.com/Tokutek/tokudb-engine/wiki/Install-a-tarball-in-a-private-directory)
 
-## Patches
+## Patches 
 * [Patches to MySQL and MariaDB to support TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Patches)
 * [How to rebase TokuDB patches onto new versions of MySQL and MariaDB](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
 
-## Building TokuDB
+## Build TokuDB
 * [How to make a TokuDB release](https://github.com/Tokutek/tokudb-engine/wiki/How-to-make-a-TokuDB-release)
 * [Build a binary tarball from a souce tarball](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-a-source-tarball)
 * [Build a binary tarball from Tokutek's github repositories](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-binary-tarball-from-the-github-repositories)
 * [Build a debug environment for TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Build-a-debug-environment-for-TokuDB)
 
-## [Testing TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB)
+## Test TokuDB
+* [Test TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB)
 
-## Ports
+## Status of ports 
 * [Port TokuDB to MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-5.5)
 * [Port TokuDB to MariaDB 10.0](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MariaDB-10.0)
 * [Port TokuDB to MySQL 5.5](https://github.com/Tokutek/tokudb-engine/wiki/Port-TokuDB-to-MySQL-5.5)
