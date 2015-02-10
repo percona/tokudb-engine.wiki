@@ -26,7 +26,7 @@ We make the release and debug packages on a CentOS 5 machine configured as follo
 
 The [Testing TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB) wiki describes the overall test plan for a TokuDB release.
 
-We track [TokuDB 7.5.5 Test Status](https://docs.google.com/a/tokutek.com/spreadsheet/ccc?key=0AtINwuxBJ1gpdHZHWGFDT3RWUi1nV3d1ZXdlQW9NN0E&usp=drive_web#gid=53) with a spreadsheet for each release.
+We track with a spreadsheet.  Here is the [TokuDB 7.5.5 Test Status](https://docs.google.com/a/tokutek.com/spreadsheet/ccc?key=0AtINwuxBJ1gpdHZHWGFDT3RWUi1nV3d1ZXdlQW9NN0E&usp=drive_web#gid=53) spreadsheet.
 
 ## Step 5: Publish the release
 
