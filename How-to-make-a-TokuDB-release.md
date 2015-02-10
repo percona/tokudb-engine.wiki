@@ -14,10 +14,12 @@ The ```mysqlbuild``` parameter is used by the ```make.mysql.bash``` script to id
 
 The [tokutek.make.mysql.bash](https://github.com/Tokutek/tokudb-engine/blob/master/scripts/tokutek.make.mysql.bash) script is used to build TokuDB from source into a release or debug package AND upload the packages to an Amazon S3 bucket.
 
-We build the release and debug packages on a CentOS 5 machine configured as follows
+The [make.mysql.release.755.bash](https://github.com/Tokutek/tokudb-build-test/blob/master/tokudb-7.5.5/make.mysql.release.755.bash) script makes the release and debug packages for all of the targets.
+
+We make the release and debug packages on a CentOS 5 machine configured as follows:
 * Build machine: mork
 * Linux distro: Centos 5.9
-* Compiler: devtoolset-1.1
+* Compiler: gcc 4.7 in devtoolset-1.1
 * Other packages necessary to build MySQL
 
 ## Step 4: Test the release and debug packages
