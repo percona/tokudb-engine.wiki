@@ -24,5 +24,9 @@ We make the release and debug packages on a CentOS 5 machine configured as follo
 
 ## Step 4: Test the release and debug packages
 
-## Step 5: [Publish the release on www.tokutek.com](https://docs.google.com/a/tokutek.com/document/d/1T-1D9WxgMRWAVD1Fb_XQ46X8yxNGmpaMEKjS0bEwi-A/edit)
+* [TokuDB 7.5.5 Test Status](https://docs.google.com/a/tokutek.com/spreadsheet/ccc?key=0AtINwuxBJ1gpdHZHWGFDT3RWUi1nV3d1ZXdlQW9NN0E&usp=drive_web#gid=53)
+
+## Step 5: Publish the release
+
+* [Publish the release on www.tokutek.com](https://docs.google.com/a/tokutek.com/document/d/1T-1D9WxgMRWAVD1Fb_XQ46X8yxNGmpaMEKjS0bEwi-A/edit)
 
