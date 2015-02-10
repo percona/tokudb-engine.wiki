@@ -6,7 +6,7 @@ There are new versions of MySQL and MariaDB released about every 2 months.  Toku
 
 The source for TokuDB is spread over several [github repositories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Repositories).  Each of these repositories is tagged with a tag chosen for the TokuDB release.  For example, the tag for ```TokuDB 7.5.5``` is ```tokudb-7.5.5```.
 
-## Step 3: Make the release and debug packages
+## Step 3: Make the release
 
 The [make.mysql.bash](https://github.com/Tokutek/tokudb-engine/blob/master/scripts/make.mysql.bash) script is used to build TokuDB from source into a release or debug package.
 
@@ -22,9 +22,11 @@ We make the release and debug packages on a CentOS 5 machine configured as follo
 * Compiler: gcc 4.7 in devtoolset-1.1
 * Other packages necessary to build MySQL
 
-## Step 4: Test the release and debug packages
+## Step 4: Test the release
 
-* [TokuDB 7.5.5 Test Status](https://docs.google.com/a/tokutek.com/spreadsheet/ccc?key=0AtINwuxBJ1gpdHZHWGFDT3RWUi1nV3d1ZXdlQW9NN0E&usp=drive_web#gid=53)
+The [Testing TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Testing-TokuDB) wiki describes the overall test plan for a TokuDB release.
+
+We track [TokuDB 7.5.5 Test Status](https://docs.google.com/a/tokutek.com/spreadsheet/ccc?key=0AtINwuxBJ1gpdHZHWGFDT3RWUi1nV3d1ZXdlQW9NN0E&usp=drive_web#gid=53) with a spreadsheet for each release.
 
 ## Step 5: Publish the release
 
