@@ -1,6 +1,5 @@
 Step 1: Rebase to the current version of MySQL and MariaDB
-
-[Rebase TokuDB patches](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches)
+There are new versions of MySQL and MariaDB released about every 2 months.  TokuDB requires several patches to the base MySQL and MariaDB code.  So, if we want the latest and greatest MySQL and MariaDB, we have to merge our patches into their code.  The [Rebase TokuDB patches](https://github.com/Tokutek/tokudb-engine/wiki/Rebase-TokuDB-Patches) wiki describes how this is done.
 
 Step 2: Tag the relevant github repositories
 
