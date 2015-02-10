@@ -21,9 +21,11 @@
   * [sysbench](https://code.launchpad.net/sysbench)
 * [TokuDB storage engine tests](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-storage-engine-tests)
 * TPC-C
-  * [TPC-C](http://www.tpc.org/tpcc/default.asp)
+  * [TPC-C @ tpc.org](http://www.tpc.org/tpcc/default.asp)
   * [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
-* [TPC-H load and check test](https://github.com/Tokutek/tokudb-engine/wiki/TPC-H-load-and-check-test)
+* TPC-H
+  * [TPC-H @ tpc.org](http://www.tpc.org/tpcc/default.asp)
+  * [TPC-H load and check test](https://github.com/Tokutek/tokudb-engine/wiki/TPC-H-load-and-check-test)
 * Upgrade
 
 ## By category
@@ -31,7 +33,7 @@ Fractal tree
 * [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
 * [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
 
-mysql tests
+MySQL and TokuDB tests
 * [MySQL TokuDB tests on MySQL and MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-MySQL-and-MariaDB-5.5)
 * [MySQL TokuDB tests on Percona Server 5.6](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-Percona-Server-5.6)
 * [MySQL TokuDB tests with Valgrind](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-with-Valgrind)
@@ -48,7 +50,7 @@ Big data load and check
 Benchmarks
 * iibench insert only
 * iibench inserts and queries
-* concurrent iibench inserts and queries
+* Concurrent iibench inserts and queries
 * Sysbench oltp
 * Sysbench pileup
 * tpcc-mysql > RAM
@@ -64,3 +66,6 @@ Replication
 * [Read Free Replication](https://github.com/Tokutek/tokudb-engine/wiki/Testing-Read-Free-Replication)
 
 Upgrade
+* upgrate through all versions
+* dirty upgrade
+
