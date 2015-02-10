@@ -4,7 +4,7 @@ There are new versions of MySQL and MariaDB released about every 2 months.  Toku
 
 ## Step 2: Tag the relevant github repositories
 
-The source for TokuDB is spread over several [TokuDB github repositories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Repositories).  Each of these repositories is tagged with the tag chosen for the TokuDB release.  For example, the tag for ```TokuDB 7.5.5``` is ```tokudb-7.5.5```.
+The source for TokuDB is spread over several [github repositories](https://github.com/Tokutek/tokudb-engine/wiki/TokuDB-Repositories).  Each of these repositories is tagged with a tag chosen for the TokuDB release.  For example, the tag for ```TokuDB 7.5.5``` is ```tokudb-7.5.5```.
 
 ## Step 3: Make the release and debug packages
 
