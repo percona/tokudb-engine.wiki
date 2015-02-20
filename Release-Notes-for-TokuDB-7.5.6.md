@@ -7,3 +7,4 @@ TokuDB 7.5.6 in development
 
 ## Milestones
 * [Tokutek JIRA Project DB Version 7.5.6](https://tokutek.atlassian.net/browse/DB/fixforversion/12000)
+* [Tokutek JIRA Project FT Version 7.5.6](https://tokutek.atlassian.net/browse/FT/fixforversion/12200)
