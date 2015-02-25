@@ -2,7 +2,7 @@
 Run TokuDB in Percona Server 5.6
 
 ## Status
-[Percona Server 5.6.21 70.0 + TokuDB 7.5.2 GA](http://www.percona.com/downloads/)
+[Percona Server 5.6.22 72.0 + TokuDB 7.5.4 GA](http://www.percona.com/downloads/)
 
 ## Patches
 [Tokutek patches to Percona Server 5.6](https://github.com/Tokutek/percona-server-5.6)
