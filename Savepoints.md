@@ -1,7 +1,7 @@
 TokuDB uses nested transactions to support savepoints.  
 
 ## Savepoint Transaction Data Structures
-Suppose that there are several savepoints defined in a transaction labelled S0, S1, S2, ... SN.  The TokuDB transaction stack that corresponds to these savepoints is T0, T1, T2, ... TN, where T(i) is a child transaction of T(i-1).
+Suppose that there are several savepoints defined in a transaction labelled S0, S1, S2, ... SN.  The TokuDB transaction stack that corresponds to these savepoints is T0, T1, T2, ... TN, where T(i) is a child transaction of T(i-1).  All work after a savepoint is done using the transaction associated with the savepoint on the top of the savepoint stack.  This data structure efficiently supports rollback.
 
 MySQL will allocate a ```tokudb_savepoint_info``` struct for each savepoint.  This struct maps a savepoint to a TokuDB transaction pointer. 
 
