@@ -1,5 +1,14 @@
 TokuDB uses nested transactions to support savepoints.  
 
-When a savepoint is created, TokuDB creates a child transaction to capture its operations.  
+## Savepoint Transaction Data Structures
+Suppose that there are several savepoints defined in a transaction labelled S0, S1, S2, ... SN.  The TokuDB transaction stack that corresponds to these savepoints is T0, T1, T2, ... TN, where T(i) is a child transaction of T(i-1).
 
-If the savepoint is rolled back, then TokuDB aborts the transaction associated with the savepoint. 
+MySQL will allocate a ```tokudb_savepoint_info``` struct for each savepoint.  This struct maps a savepoint to a TokuDB transaction pointer. 
+
+## The ```tokudb_savepoint``` Handlerton Method
+The ```tokudb_savepoint``` handlerton method is called when a savepoint is being created.  This method creates a child transaction of ```trx->sp_level``` and saves the new child transaction in ```trx->sp_level```.  Subsequent storage engine operations will use the new child transaction since they pick up the transaction pointer from ```trx->sp_level```.  In addition, this method stores the new child transaction in the ```tokudb_savepoint_info``` object that MySQL passed to this method.
+
+## The ```tokudb_rollback_savepoint``` Handlerton Method
+The ```tokudb_rollback_savepoint``` handlerton method is called when a transaction is being rolled back to this savepoint.  This method uses the ```tokudb_savepoint_info``` object to find the transaction associated with the savepoint.  This child transaction is aborted.  The top of the transaction stack is set to the parent of this child transaction and a new savepoint is created.
+
+## The ```tokudb_release_savepoint``` Handlerton Method
