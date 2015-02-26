@@ -1,7 +1,7 @@
 ## Fractal tree unit tests
 The fractal tree unit tests verify the fractal tree code.
 
-Get the code
+Get the code.  Use a commit ID for the version under test.
 ```
 git clone -b ID git@github.com:Tokutek/ft-index ft-index
 git clone -b ID git@github.com:Tokutek/jemalloc ft-index/third_party/jemalloc
