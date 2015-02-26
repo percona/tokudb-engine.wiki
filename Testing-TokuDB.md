@@ -1,4 +1,4 @@
-Fractal tree
+Fractal tree unit and stress tests
 * [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
 * [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
 
@@ -24,13 +24,10 @@ Benchmarks
 * iibench insert only
 * iibench inserts and queries
 * Concurrent iibench inserts and queries
-* Sysbench oltp
-  * [sysbench](https://code.launchpad.net/sysbench)
-* Sysbench pileup
-* tpcc-mysql > RAM
-  * [TPC-C @ tpc.org](http://www.tpc.org/tpcc/default.asp)
-  * [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
-* tpcc-mysql < RAM
+* [sysbench](https://code.launchpad.net/sysbench) oltp
+* [sysbench](https://code.launchpad.net/sysbench) pileup
+* [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql) > RAM
+* [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql) < RAM
 * [Linkbench](https://github.com/facebook/linkbench)
 
 Backup
@@ -43,6 +40,6 @@ Replication
 * [Read Free Replication Test](https://github.com/Tokutek/tokudb-engine/wiki/Testing-Read-Free-Replication)
 
 Upgrade
-* upgrade through all versions
-* dirty upgrade
+* Upgrade through all versions
+* Dirty upgrade
 
