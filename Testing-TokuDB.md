@@ -31,7 +31,7 @@ Benchmarks
   * [TPC-C @ tpc.org](http://www.tpc.org/tpcc/default.asp)
   * [tpcc-mysql](https://code.launchpad.net/~percona-dev/perconatools/tpcc-mysql)
 * tpcc-mysql < RAM
-* Linkbench
+* [Linkbench](https://github.com/facebook/linkbench)
 
 Backup
 * [Backup unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Hot-backup-unit-tests)
