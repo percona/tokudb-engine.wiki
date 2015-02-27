@@ -73,3 +73,10 @@ ERROR 1034 (HY000): Incorrect key file for table 't'; try to repair it
 This problem does not occur for any other transaction isolation levels as far as we know.  This is because TokuDB uses snapshot reads when reading MVCC leaf entries for all transaction isolation levels other than read uncommitted.  For read uncommitted transaction isolation level, TokuDB just returns the latest MVCC entries from the leaf entry, which may be inconsistent with the rest of the table.
 
 Maybe, TokuDB should silently eat this error for read uncommitted queries.  What do you think?
+
+## Inconsistent TokuDB Table
+Suppose that MySQL is doing an index lookup on TokuDB key that is not the primary key.  It may have to use the primary key from the secondary key to retrieve the values of any columns that are not covered by the secondary key.  If a secondary key exists in the secondary index and the primary key associated with the secondary key does NOT exist in the primary index, then TokuDB returns the HA_ERR_CRASHED error number to MySQL.  This error gets translated to the ER_NOT_KEYFILE error number which gets translated to the 'incorrect key file for table' error message.
+
+So, if a secondary index is inconsistent with the primary index, then this error can occur.
+
+
