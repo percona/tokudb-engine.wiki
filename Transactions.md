@@ -4,11 +4,15 @@
 
 ## ```tokudb_trx_data```
 
-### ```trx->all```
+### ```all```
 
-### ```trx->sp_level```
+### ```sp_level```
 
-### ```trx->stmt```
+### ```stmt```
 
-### ```trx->sub_sp_level```
+### ```sub_sp_level```
+
+### ```lock_count```
+
+## ```ha_tokudb.transaction```
 
