@@ -1,4 +1,4 @@
-TokuDB uses nested transactions to support savepoints.  
+TokuDB uses nested transactions to implement savepoints.  
 
 ## Savepoint Transaction Data Structures
 Suppose that there are several savepoints defined in a transaction labelled S0, S1, S2, ... SN.  The TokuDB transaction stack that corresponds to these savepoints is T0, T1, T2, ... TN, where T(i) is a child transaction of T(i-1).  All work after a savepoint uses the transaction associated with the savepoint on the top of the savepoint stack.  This data structure efficiently supports savepoint rollback since an abort of a transaction will abort all of its children.
