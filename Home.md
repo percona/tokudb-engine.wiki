@@ -36,6 +36,7 @@
 * [TokuDB 7.5.4](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.4)
 * [TokuDB 7.5.5](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.5)
 * [TokuDB 7.5.6](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.6)
+* [TokuDB 7.5.7](https://github.com/Tokutek/tokudb-engine/wiki/Release-Notes-for-TokuDB-7.5.7)
 
 ## Download TokuDB
 * [Download TokuDB for MySQL 5.5 or MariaDB 5.5](http://www.tokutek.com/products/mysql-download-for-mysql-mariadb/)
