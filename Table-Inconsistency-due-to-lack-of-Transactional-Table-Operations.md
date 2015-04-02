@@ -1,5 +1,5 @@
 ## Introduction
-MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.
+MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.  The inconsistency problems occur because of the lack of transactional data definition in MySQL.
 
 ## Table Creation
 Step 1: MySQL stores the table schema in the table's FRM file.
