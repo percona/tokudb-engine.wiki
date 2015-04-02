@@ -8,7 +8,7 @@ Step 2: The storage engine table handler ```create``` method is called.
 
 Step 2.1: TokuDB begins a transaction
 
-Step 2.2: For all indexes, TokuDB transactionally creates a row in its ```tokudb.directory`` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
+Step 2.2: For all indexes, TokuDB transactionally creates a row in its ```tokudb.directory``` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
 
 Step 2.3: TokuDB commits the transaction
 
