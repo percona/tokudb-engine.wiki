@@ -8,11 +8,13 @@ Step 2: The storage engine table handler ```create``` method is called.
 
 Step 2.1: TokuDB begins a transaction
 
-Step 2.2: For all indexes, TokuDB creates a row in its ```tokudb.directory`` that maps the name for the table's index to the file that contains the data for the index.  TokuDB transactionally creates a file for the index.
+Step 2.2: For all indexes, TokuDB transactionally creates a row in its ```tokudb.directory`` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
 
 Step 3.2: TokuDB commits the transaction
 
-If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should to NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
+If the transaction commits, then both the fractal tree mappings in the ```tokudb.directory``` and the fractal tree files should exist for the table.  Otherwise, no mappings should exist in the ```tokudb.directory``` and no fractal tree files should exist for the table.  It is all or nothing.
+
+However, the FRM file is not included in the transaction.  If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should to NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
