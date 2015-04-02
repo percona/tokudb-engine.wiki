@@ -39,7 +39,7 @@ Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is 
 
 ## Create Select
 
-## Unexplained Data Definition Inconsistency Problems with TokuDB
+## Unexplained Inconsistency Problems with TokuDB
 
 Problem 1:  Rows exist in the ```tokudb.directory``` for fractal trees whose underlying data files do NOT exist in the MySQL data directory.
 
