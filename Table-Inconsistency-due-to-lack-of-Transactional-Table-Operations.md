@@ -10,17 +10,26 @@ Step 2.1: TokuDB begins a transaction
 
 Step 2.2: For all indexes, TokuDB transactionally creates a row in its ```tokudb.directory`` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
 
-Step 3.2: TokuDB commits the transaction
+Step 2.3: TokuDB commits the transaction
 
 If the transaction commits, then both the fractal tree mappings in the ```tokudb.directory``` and the fractal tree files should exist for the table.  Otherwise, no mappings should exist in the ```tokudb.directory``` and no fractal tree files should exist for the table.  It is all or nothing.
 
-However, the FRM file is not included in the transaction.  If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should to NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
+However, the FRM file is not included in the transaction.  If ```mysqld``` crashes after step 1 and before step 2.3 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should to NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
 ## Table Deletion
 
 ## Partitioned Table Creation
+Step 1: MySQL stores the table schema in the table's FRM file.
+
+Step 2: For each partition, MySQL calls the storage engine handler ```create``` method.
+
+If there are 10 partitions, there will be 10 calls to the storage engine to create a partition.  There is no single transaction that wraps all of these calls.  Therefore, failures during step 2 can leave the state of the table in an inconsistent state.
+
+Failure 1: Crash before step 2.
+
+Failure 2: Crash during step 2 before the final transaction commit.
 
 ## Partitioned Table Deletion
 
