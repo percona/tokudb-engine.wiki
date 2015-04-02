@@ -1,7 +1,18 @@
 ## Introduction
-MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB and InnoDB.
+MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.
 
 ## Table Creation
+Step 1: MySQL stores the table schema in the table's FRM file.
+
+Step 2: The storage engine table handler ```create``` method is called.
+
+Step 2.1: TokuDB begins a transaction
+
+Step 2.2: For all indexes, TokuDB creates a row in its ```tokudb.directory`` that maps the name for the table's index to the file that contains the data for the index.  TokuDB transactionally creates a file for the index.
+
+Step 3.2: TokuDB commits the transaction
+
+If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.
 
 ## Table Deletion
 
