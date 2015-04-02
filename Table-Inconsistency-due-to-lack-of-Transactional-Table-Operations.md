@@ -2,7 +2,7 @@
 MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.  The inconsistency problems occur because of the lack of transactional data definition in MySQL.
 
 ## Table Creation
-Step 1: MySQL stores the table schema in the table's FRM file.
+Step 1: MySQL creates the table's FRM file.
 
 Step 2: The storage engine table handler ```create``` method is called.
 
@@ -21,7 +21,7 @@ Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is 
 ## Table Deletion
 
 ## Partitioned Table Creation
-Step 1: MySQL stores the table schema in the table's FRM file.
+Step 1: MySQL creates the table's FRM file.
 
 Step 2: For each partition, MySQL calls the storage engine handler ```create``` method.
 
@@ -38,6 +38,25 @@ Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is 
 ## Partitioned Table Deletion
 
 ## Create Select
+Step 1: MySQL creates the table's FRM file.
+
+Step 2: The source tables are locked with TokuDB's ```external_lock``` method which causes a root transaction for the statement to be started.
+
+Step 3. The target table is created with the TokuDB's ```create``` method for the target table.  Rows are added to the ```tokudb.directory``` and fractal tree files are transactionally created using the root transaction.
+
+Step 4: The target table is locked with TokuDB's ```external_lock``` method.
+
+Step 5: ```start_bulk_insert```
+
+Step 6: ```write_row```
+
+Step 7: ```end_bulk_insert```
+
+Step 8: commit or rollback
+
+Step 9:  ```unlock```
+
+Failure 1: 
 
 ## Unexplained Inconsistency Problems with TokuDB
 
