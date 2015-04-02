@@ -27,9 +27,9 @@ Step 2: For each partition, MySQL calls the storage engine handler ```create``` 
 
 If there are 10 partitions, there will be 10 calls to the storage engine to create a partition.  There is no single transaction that wraps all of these calls.  Therefore, failures during step 2 can leave the state of the table in an inconsistent state.
 
-Failure 1: Crash before step 2.
+Failure 1: Crash before step 2.  The table FRM file exists but there are no ```tokudb.directory``` mappings and no fractal tree files for the table.
 
-Failure 2: Crash during step 2 before the final transaction commit.
+Failure 2: Crash during step 2 before the final transaction commit.  The table FRM file exists but only the ```tokudb.directory``` mappings and the fractal tree files for the partitions that completed step 2 exist.
 
 ## Partitioned Table Deletion
 
