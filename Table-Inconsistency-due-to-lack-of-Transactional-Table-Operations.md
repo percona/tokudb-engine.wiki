@@ -2,15 +2,17 @@
 MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.  The inconsistency problems occur because of the lack of transactional data definition in MySQL.
 
 ## Table Creation
+```Create table``` executes the following:
+
 Step 1: MySQL creates the table's FRM file.
 
 Step 2: The storage engine table handler ```create``` method is called.
 
-Step 2.1: TokuDB begins a transaction
+Step 2.1: TokuDB begins a transaction.
 
-Step 2.2: For all indexes, TokuDB transactionally creates a row in its ```tokudb.directory``` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
+Step 2.2: For all indexes (including the ```status``` index), TokuDB transactionally creates a row in its ```tokudb.directory``` that maps the name for the table's index to the file that contains the data for the index.  TokuDB then transactionally creates a file for the index.
 
-Step 2.3: TokuDB commits the transaction
+Step 2.3: TokuDB commits the transaction.
 
 If the transaction commits, then both the fractal tree mappings in the ```tokudb.directory``` and the fractal tree files should exist for the table.  Otherwise, no mappings should exist in the ```tokudb.directory``` and no fractal tree files should exist for the table.  It is all or nothing.
 
@@ -19,8 +21,25 @@ However, the FRM file is not included in the transaction.  If ```mysqld``` crash
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
 ## Table Deletion
+```Drop table``` executes the following:
+
+Step 1: The storage engine handler ```delete_table``` method is called.
+
+Step 1.1: TokuDB begins a transaction.
+
+Step 1.2: For all indexes (including the ```status``` index), TokuDB transactionally deletes a row from the ```tokudb.directory``` and transactionally unlinks the fractal tree file using the transaction from step 1.1.
+
+Step 1.3: TokuDB commits the transaction.  
+
+Step 2: MySQL removes the table's FRM file.
+
+If ```mysqld``` crashes after step 1.3 and before step 2 completes, then the FRM file exists for the table but NO file mappings exist in the ```tokudb.directory``` and NO fractal tree files exist.  
+
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
 ## Partitioned Table Creation
+``` Create table``` for a partitioned table executes the following:
+
 Step 1: MySQL creates the table's FRM file.
 
 Step 2: For each partition, MySQL calls the storage engine handler ```create``` method.
@@ -36,8 +55,23 @@ Failure 2: Crash during step 2 before the final transaction commit.  The table F
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to restore the table with the missing fractal tree files and then execute a ```drop table``` command.
 
 ## Partitioned Table Deletion
+```Drop table``` for a partitioned table executes the following:
+
+Step 1: For each partition, the storage engine handler ```delete_table``` method is called.  Each of the partitions is transactionally deleted separately.
+
+Step 2: MySQL removes the table's FRM file.
+
+Failure 1: A crash inside of step 1 will result in some of the partition's state being deleted but the table's FRM file still exists.
+
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to restore the table with the missing fractal tree files and then execute a ```drop table``` command.
+
+Failure 2: A crash after step 1 and before step 2 completes will result in all of the storage engine state for the table being deleted but the table's FRM file still exists.
+
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
 ## Create Select
+```Create table target as select from sources``` executes the following:
+
 Step 1: MySQL creates the table's FRM file.
 
 Step 2: The source tables are locked with TokuDB's ```external_lock``` method which causes a root transaction for the statement to be started.
@@ -56,7 +90,12 @@ Step 8: commit or rollback
 
 Step 9:  ```unlock```
 
-Failure 1: 
+## What about the TokuDB loader?
+The TokuDB loader creates a new fractal tree file for the data.
+
+Commit action:
+
+Abort action:
 
 ## Unexplained Inconsistency Problems with TokuDB
 
@@ -64,4 +103,7 @@ Problem 1:  Rows exist in the ```tokudb.directory``` for fractal trees whose und
 
 Problem 2:  Fractal tree files exist in the MySQL data directory but there are no rows in the ```tokudb.directory``` that map these files.
 
+## Cleanup
+The fractal tree environment could clean up the ```tokudb.directory``` by deleting all rows that have missing fractal tree files.  This could be disabled by default.
 
+What to do with fractal tree files that have no map in the ```tokudb.directory```?
