@@ -29,7 +29,11 @@ If there are 10 partitions, there will be 10 calls to the storage engine to crea
 
 Failure 1: Crash before step 2.  The table FRM file exists but there are no ```tokudb.directory``` mappings and no fractal tree files for the table.
 
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
+
 Failure 2: Crash during step 2 before the final transaction commit.  The table FRM file exists but only the ```tokudb.directory``` mappings and the fractal tree files for the partitions that completed step 2 exist.
+
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to restore the table with the missing fractal tree files and then execute a ```drop table``` command.
 
 ## Partitioned Table Deletion
 
