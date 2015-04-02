@@ -12,7 +12,9 @@ Step 2.2: For all indexes, TokuDB creates a row in its ```tokudb.directory`` tha
 
 Step 3.2: TokuDB commits the transaction
 
-If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
+If ```mysqld``` crashes after step 1 and before step 3.2 commits its changes, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should to NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
+
+Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
 ## Table Deletion
 
