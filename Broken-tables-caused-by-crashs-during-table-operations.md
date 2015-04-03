@@ -1,7 +1,7 @@
 ## Introduction
 MySQL 5.6 (and previous versions) does not support transactional data definition at either the SQL interface or the storage engine interface.  The lack of transactions data definition can result in inconsistencies in the meta-data that define a table if the MySQL server crashes while data definition operations are running.  We show some examples with TokuDB.  Similar inconsistencies also occur with InnoDB.  The inconsistency problems occur because of the lack of transactional data definition in MySQL.
 
-## Table Creation
+## Table creation
 ```Create table``` executes the following:
 
 Step 1: MySQL creates the table's FRM file.
@@ -16,11 +16,11 @@ Step 2.3: TokuDB commits the transaction.
 
 If the transaction commits, then both the fractal tree mappings in the ```tokudb.directory``` and the fractal tree files should exist for the table.  Otherwise, no mappings should exist in the ```tokudb.directory``` and no fractal tree files should exist for the table.  It is all or nothing.
 
-However, the FRM file is not included in the transaction.  If ```mysqld``` crashes after step 1 and before step 2.3 commits, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should be NO tokudb files for the table and NO mappings for the table in the ```tokudb.directory```.
+However, the FRM file is not included in the transaction since step 1 is not part of the transaction.  If ```mysqld``` crashes after step 1 and before step 2.3 commits, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should be NO TokuDB files for the table and NO mappings for the table in the ```tokudb.directory```.
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
-## Table Deletion
+## Table deletion
 ```Drop table``` executes the following:
 
 Step 1: The storage engine handler ```delete_table``` method is called.
@@ -37,7 +37,7 @@ If ```mysqld``` crashes after step 1.3 and before step 2 completes, then the FRM
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
-## Partitioned Table Creation
+## Partitioned table creation
 ``` Create table``` for a partitioned table executes the following:
 
 Step 1: MySQL creates the table's FRM file.
@@ -54,7 +54,7 @@ Failure 2: Crash during step 2 before the final transaction commit.  The table F
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to restore the table with the missing fractal tree files and then execute a ```drop table``` command.
 
-## Partitioned Table Deletion
+## Partitioned table deletion
 ```Drop table``` for a partitioned table executes the following:
 
 Step 1: For each partition, the storage engine handler ```delete_table``` method is called.  Each of the partitions is transactionally deleted separately.
@@ -69,8 +69,15 @@ Failure 2: A crash after step 1 and before step 2 completes will result in all o
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
-## Create Select
+## Partition deletion
+```Alter table drop partition``` executes the following:
+
+TODO
+
+## Tables created with create select
 ```Create table target as select from sources``` executes the following:
+
+TODO
 
 Step 1: MySQL creates the table's FRM file.
 
@@ -90,12 +97,14 @@ Step 8: commit or rollback
 
 Step 9:  ```unlock```
 
-## What about the TokuDB loader?
-The TokuDB loader creates a new fractal tree file for the data.
+## Tables created with the TokuDB loader
+The TokuDB loader uses a merge sort algorithm to bulk load fractal tree files.  While the TokuDB loader is in progress, there may be 2 fractal tree files: the original fractal tree file and the new fractal tree file that loader is writing new data into.  The TokuDB loader will keep the new fractal tree file and unlink the old file when it successfully completes.
 
-Commit action:
+The use of the TokuDB loader is transactional with the following actions when the transaction completes:
 
-Abort action:
+Commit action: commit the file mapping to the new fractal tree file, and unlink the old fractal tree file.
+
+Abort action: rollback the file mapping to the old fractal tree file, and unlink the new fractal tree file.
 
 ## Unexplained Inconsistency Problems with TokuDB
 
