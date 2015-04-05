@@ -30,6 +30,7 @@ The criteria is:
 Since the MMAP transaction coordinator erases the transaction from its file during the commit phase of 2PC, the transaction is not known during recovery.  The storage engine must ensure that the transaction is committed not just prepared when using the MMAP transaction coordinator.
 
 ## Why can't the binary log be a TokuDB table like TokuMX?
+With enough MySQL hacking, perhaps it could.
 
 ## Sysbench
 Create a single table with 1M rows for the non-indexed update test.  This table is small enough to fit in memory so that the test focuses on log I/O.
