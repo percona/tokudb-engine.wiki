@@ -107,12 +107,11 @@ Commit action: commit the file mapping to the new fractal tree file, and unlink 
 Abort action: rollback the file mapping to the old fractal tree file, and unlink the new fractal tree file.
 
 ## Unexplained Inconsistency Problems with TokuDB
-
 Problem 1:  Rows exist in the ```tokudb.directory``` for fractal trees whose underlying data files do NOT exist in the MySQL data directory.
 
 Problem 2:  Fractal tree files exist in the MySQL data directory but there are no rows in the ```tokudb.directory``` that map these files.
 
 ## Cleanup
-The fractal tree environment could clean up the ```tokudb.directory``` by deleting all rows that have missing fractal tree files.  This could be disabled by default.
+The fractal tree environment ```open``` method could clean up the ```tokudb.directory``` by deleting all rows that have missing fractal tree files.  This would happen after recovery completes and could be disabled by default.
 
 What to do with fractal tree files that have no map in the ```tokudb.directory```?  These files can be identified by computing the set of all fractal tree files in the data directory and subtracting those fractal tree files that are in the ```tokudb.directory```.  These files can simply be removed.
