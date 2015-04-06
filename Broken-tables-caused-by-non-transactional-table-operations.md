@@ -93,7 +93,13 @@ Failure 1: If a crash occurs after step 1 completes, then there is a table with 
 ## Partition deletion
 ```Alter table drop partition``` executes the following:
 
-TODO
+Step 1: MySQL creates and installs the new FRM file for the table
+
+Step 2: MySQL updates ```ddl_log```.
+
+Step 3: TokuDB deletes the partition table.  This transactionally deletes the maps in the ```tokudb.directory``` for the fractal trees and transactionally deletes the fractal tree files.
+
+Step 4. MySQL updates ```ddl_log``` again.
 
 ## Tables created with the TokuDB loader
 The TokuDB loader uses a merge sort algorithm to bulk load fractal tree files.  While the TokuDB loader is in progress, there may be 2 fractal tree files: the original fractal tree file and the new fractal tree file that loader is writing new data into.  The TokuDB loader will keep the new fractal tree file and unlink the old file when it successfully completes.
