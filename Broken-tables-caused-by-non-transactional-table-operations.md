@@ -16,7 +16,7 @@ Step 2.3: TokuDB commits the transaction.
 
 If the transaction commits, then both the fractal tree mappings in the ```tokudb.directory``` and the fractal tree files should exist for the table.  Otherwise, no mappings should exist in the ```tokudb.directory``` and no fractal tree files should exist for the table.  It is all or nothing.
 
-However, the FRM file is not included in the transaction since step 1 is not part of the transaction.  If ```mysqld``` crashes after step 1 and before step 2.3 commits, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should be NO TokuDB files for the table and NO mappings for the table in the ```tokudb.directory```.
+Failure 1: The FRM file is not included in the transaction since step 1 is not part of the transaction.  If ```mysqld``` crashes after step 1 and before step 2.3 commits, there may be an FRM file for the table without any of the underlying storage engine data files.  For TokuDB, there should be NO TokuDB files for the table and NO mappings for the table in the ```tokudb.directory```.
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
@@ -33,7 +33,7 @@ Step 1.3: TokuDB commits the transaction.
 
 Step 2: MySQL removes the table's FRM file.
 
-If ```mysqld``` crashes after step 1.3 and before step 2 completes, then the FRM file exists for the table but NO file mappings exist in the ```tokudb.directory``` and NO fractal tree files exist.  
+Failure 1: If ```mysqld``` crashes after step 1.3 and before step 2 completes, then the FRM file exists for the table but NO file mappings exist in the ```tokudb.directory``` and NO fractal tree files exist.  
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
@@ -69,15 +69,10 @@ Failure 2: A crash after step 1 and before step 2 completes will result in all o
 
 Commands may see ```Can't find file: 't' (errno: 2)``` errors.  The solution is to delete the FRM file by executing a ```drop table``` command.
 
-## Partition deletion
-```Alter table drop partition``` executes the following:
-
-TODO
+Failure 3: A concurrent query to the ```information_schema.tokudb_fractal_tree_info``` may cause ```tokudb.delete_table``` to fail for one of the partitions.  ```drop table``` will fail but the FRM still exists and only a subset of the fractal tree files still exist.
 
 ## Tables created with create select
-```Create table target as select from sources``` executes the following:
-
-TODO
+```Create table as select``` executes the following:
 
 Step 1: MySQL creates the table's FRM file.
 
@@ -85,17 +80,20 @@ Step 2: The source tables are locked with TokuDB's ```external_lock``` method wh
 
 Step 3. The target table is created with the TokuDB's ```create``` method for the target table.  Rows are added to the ```tokudb.directory``` and fractal tree files are transactionally created using the root transaction.
 
-Step 4: The target table is locked with TokuDB's ```external_lock``` method.
+Step 4: ```start_bulk_insert``` may use the TokuDB loader if the table is empty and the ```tokudb_prelock_empty``` variable allows.
 
-Step 5: ```start_bulk_insert```
+Step 5: ```write_row``` will be called for each row being inserted into the target table.
 
-Step 6: ```write_row```
+Step 6: ```end_bulk_insert``` may close the TokuDB loader if it is being used by this transaction.
 
-Step 7: ```end_bulk_insert```
+Step 7: commit or rollback the root transaction.
 
-Step 8: commit or rollback
+Failure 1: If a crash occurs after step 1 completes, then there is a table with an FRM file but no files in the storage engine. All of the storage engine files and storage engine file maps should be rolled back.
 
-Step 9:  ```unlock```
+## Partition deletion
+```Alter table drop partition``` executes the following:
+
+TODO
 
 ## Tables created with the TokuDB loader
 The TokuDB loader uses a merge sort algorithm to bulk load fractal tree files.  While the TokuDB loader is in progress, there may be 2 fractal tree files: the original fractal tree file and the new fractal tree file that loader is writing new data into.  The TokuDB loader will keep the new fractal tree file and unlink the old file when it successfully completes.
@@ -106,7 +104,7 @@ Commit action: commit the file mapping to the new fractal tree file, and unlink 
 
 Abort action: rollback the file mapping to the old fractal tree file, and unlink the new fractal tree file.
 
-## Unexplained Inconsistency Problems with TokuDB
+## Unexplained inconsistency problems with TokuDB
 Problem 1:  Rows exist in the ```tokudb.directory``` for fractal trees whose underlying data files do NOT exist in the MySQL data directory.
 
 Problem 2:  Fractal tree files exist in the MySQL data directory but there are no rows in the ```tokudb.directory``` that map these files.
