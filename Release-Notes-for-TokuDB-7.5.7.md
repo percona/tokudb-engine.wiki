@@ -2,8 +2,8 @@
 * In progress
 
 # Notable Changes
-* [FT-646](https://tokutek.atlassian.net/browse/FT-646)Improve verify error messages for errors in basement nodes
-* [FT-647](https://tokutek.atlassian.net/browse/FT-647)Fix double memory free crash during mysql shutdown
+* [FT-646](https://tokutek.atlassian.net/browse/FT-646) Improve verify error messages for errors in basement nodes
+* [FT-647](https://tokutek.atlassian.net/browse/FT-647) Fix double memory free crash during mysql shutdown
 
 # Milestones
 * [DB Version 7.5.7 JIRA Issues](https://tokutek.atlassian.net/projects/DB/versions/12300)
