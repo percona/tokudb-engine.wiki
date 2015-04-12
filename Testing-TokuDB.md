@@ -1,6 +1,6 @@
 Fractal tree unit and stress tests
-* [Fractal tree unit tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-unit-tests)
-* [Fractal tree stress tests](https://github.com/Tokutek/tokudb-engine/wiki/Fractal-tree-stress-tests)
+* [Fractal tree unit tests](https://github.com/Tokutek/ft-index/wiki/Fractal-tree-unit-tests)
+* [Fractal tree stress tests](https://github.com/Tokutek/ft-index/wiki/Fractal-tree-stress-tests)
 
 MySQL and TokuDB tests
 * [MySQL TokuDB tests on MySQL and MariaDB 5.5](https://github.com/Tokutek/tokudb-engine/wiki/MySQL-TokuDB-tests-on-MySQL-and-MariaDB-5.5)
