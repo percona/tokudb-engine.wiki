@@ -7,7 +7,7 @@ TokuDB uses a handful of files to lock various directories.  These files have na
 
 The TokuDB rollback log for small transactions resides in memory.  However, if the rollback log gets too big, it is spilled to the 'tokudb.rollback' file.  The 'tokudb.rollback' file is opened when the TokuDB storage engine is initialized.
 
-The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  The recovery log is implemented as a sequence of files with names like 'log*.tokulog*'.  Usually, only the most recent log file is opened by TokuDB.
+The TokuDB recovery log stores the transactional state of the active transactions and is used to recover from crashes.  The recovery log is implemented as a sequence of files with names like 'log\*.tokulog\*'.  Usually, only the most recent log file is opened by TokuDB.
 
 The TokuDB directory is used to map internal fractal tree names to the file used to store the fractal tree.  The 'tokudb.directory' is opened when the TokuDB storage engine is initialized.
 
