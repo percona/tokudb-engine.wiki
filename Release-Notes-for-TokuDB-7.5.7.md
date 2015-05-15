@@ -1,5 +1,6 @@
 # Status
-* In progress
+* TokuDB 7.5.7 GA in Percona Server 5.6.24 72.2
+* TokuDB 7.5.7 GA in MySQL 5.5.41 and MariaDB 5.5.41 from Tokutek
 
 # Notable Changes
 * [DB-811](https://tokutek.atlassian.net/browse/DB-811) Fix lock tables problem that can break tokudb data
