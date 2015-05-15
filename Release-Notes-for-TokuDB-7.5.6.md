@@ -1,5 +1,6 @@
 ## Status
-TokuDB 7.5.6 in development
+TokuDB 7.5.6 GA in Percona Server 5.6.23
+TokuDB 7.5.6 GA in MariaDB 10.0.19
 
 ## Notable changes
 * [DB-808](https://tokutek.atlassian.net/browse/DB-808) Remove prepare log sync when sync log period > 0
