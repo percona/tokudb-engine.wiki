@@ -6,7 +6,8 @@
 * [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
 * Hot schema change
 * [Hot table optimization](https://github.com/Tokutek/tokudb-engine/wiki/Hot-table-optimization)
-* Replace and insert ignore speedups
+* [[Insert ignore speedup|Insert-Ignore-Speedup.md]]
+* Replace into speedup
 * Upsert speedups
 * Fast bulk loader
 * XA
