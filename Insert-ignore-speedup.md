@@ -1,5 +1,5 @@
 # Insert ignore speedup
-Insert ignore on large tables with random primary key insertion performance is limited by the random read rate of the storage system.  For some types of tables and some MySQL configurations, TokuDB can avoid doing reads when executing these statements, which can result in a huge gain in performance.
+When executing insert ignore SQL statements on large tables with random primary key insertions, performance is limited by the random read rate of the storage system.  For some types of tables and some MySQL configurations, TokuDB can avoid doing reads when executing these statements, which can result in a huge gain in performance.
 
 ## Effect of insert ignore
 If a row with the given primary key exists, then do nothing, else insert a new row.
