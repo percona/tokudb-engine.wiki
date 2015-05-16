@@ -1,21 +1,21 @@
 ## Features
-* [Write optimized fractal tree storage](https://github.com/Tokutek/tokudb-engine/wiki/Write-optimized-fractal-tree-storage)
+* [[Write optimized fractal tree storage|Write-optimized-fractal-tree-storage]]
 * Transactions with MVCC
-* [Compression](https://github.com/Tokutek/tokudb-engine/wiki/Compression)
-* [Multiple clustering indexes](https://github.com/Tokutek/tokudb-engine/wiki/Multiple-Clustering-Indexes)
-* [Hot backup](https://github.com/Tokutek/tokudb-engine/wiki/Feature:-Hot-Backup)
+* [[Compression|Compression]]
+* [[Multiple clustering indexes|Multiple-Clustering-Indexes]]
+* [[Hot backup|Feature:-Hot-Backup]]
 * Hot schema change
-* [Hot table optimization](https://github.com/Tokutek/tokudb-engine/wiki/Hot-table-optimization)
-* [[Insert ignore speedup|Insert-Ignore-Speedup.md]]
-* Replace into speedup
+* [[Hot table optimization|Hot-table-optimization]]
+* [[Insert ignore speedup|Insert-ignore-speedup]]
+* [[Replace into speedup|Replace-into-speedup]]
 * Upsert speedups
 * Fast bulk loader
 * XA
-* [Lock visualization](https://github.com/Tokutek/tokudb-engine/wiki/Lock-Visualization-in-TokuDB)
-* [Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Replication-with-TokuDB)
-* [Binary Log Group Commit with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Binary-Log-Group-Commit-with-TokuDB)
-* [Read Free Replication with TokuDB](https://github.com/Tokutek/tokudb-engine/wiki/Read-Free-Replication-with-TokuDB)
-* [Progress tracking](https://github.com/Tokutek/tokudb-engine/wiki/Progress-Tracking)
+* [[Lock visualization|Lock-Visualization-in-TokuDB]]
+* [[Replication with TokuDB|Replication-with-TokuDB]]
+* [[Binary Log Group Commit with TokuDB|Binary-Log-Group-Commit-with-TokuDB]]
+* [[Read Free Replication with TokuDB|Read-Free-Replication-with-TokuDB]]
+* [[Progress tracking|Progress-Tracking]]
 
 ## Future Features
 * Foreign keys
