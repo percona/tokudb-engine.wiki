@@ -21,3 +21,9 @@ Expected results
 ```
 Hey, there are failures on CentOS 5 and Ubuntu 14.
 ```
+
+Run the tests with valgrind
+```
+ctest -D ExperimentalMemCheck
+```
+
