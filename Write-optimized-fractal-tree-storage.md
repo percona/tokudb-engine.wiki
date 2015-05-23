@@ -1,7 +1,7 @@
 ## Presentations
 * [Performance of Fractal Tree Databases, Michael Bender](http://www.slideshare.net/plinux/performance-of-fractal-tree-databases)
 * [How Fractal Trees Work, Bradley Kuszmaul](http://www.tokutek.com/wp-content/uploads/2011/11/how-fractal-trees-work.pdf)
-* http://www.tokutek.com/wp-content/uploads/2012/11/Fractal-Tree-Technology-and-the-Art-of-Indexing.pdf
+* [Fractal Tree Technology Overview - The Art of Indexing, Martin Farach-Colton](http://www.tokutek.com/wp-content/uploads/2012/11/Fractal-Tree-Technology-and-the-Art-of-Indexing.pdf)
 * [Understanding Indexing](http://www.youtube.com/watch?v=AVNjqgf7zNw)
 * http://www.slideshare.net/leifwalsh/writeoptimization-in-external-memory-data-structures
 * http://www.slideshare.net/atner/bender-kuszmaul-tutorialxldb12
