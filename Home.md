@@ -8,7 +8,7 @@
 * [[Hot table optimization|Hot-table-optimization]]
 * [[Insert ignore speedup|Insert-ignore-speedup]]
 * [[Replace into speedup|Replace-into-speedup]]
-* Upsert speedups
+* [[Update and upsert speedups|Update-and-upsert-speedup]]
 * Fast bulk loader
 * XA
 * [[Lock visualization|Lock-Visualization-in-TokuDB]]
