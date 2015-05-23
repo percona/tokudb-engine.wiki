@@ -4,7 +4,7 @@
 * [Fractal Tree Technology Overview - The Art of Indexing, Martin Farach-Colton](http://www.tokutek.com/wp-content/uploads/2012/11/Fractal-Tree-Technology-and-the-Art-of-Indexing.pdf)
 * [Understanding Indexing, Zardosht Kasheff](http://www.youtube.com/watch?v=AVNjqgf7zNw)
 * [Write Optimization in External Memory Data Structures, Leif Walsh](http://www.slideshare.net/leifwalsh/writeoptimization-in-external-memory-data-structures)
-* http://www.slideshare.net/atner/bender-kuszmaul-tutorialxldb12
+* [Data Structures and Algorithms for Big Databases, Michael Bender and Bradley Kuszmaul](http://www.slideshare.net/atner/bender-kuszmaul-tutorialxldb12)
 
 ## Benchmarks
 * http://www.tokutek.com/resources/benchmark-results/
