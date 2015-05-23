@@ -9,12 +9,12 @@ TokuDB assumes that the table will be reopened after the alter table operation c
 ## Alter table locking
 Mapping of alter table lock levels to MDL levels for the various alter table phases.
 
- | XLOCK | SLOCK | SLOCK AFTER PREPARE | NOLOCK AFTER PREPARE | NOLOCK
--|-|-|-|-|-
-check|U|U|U|U|U
-prepare|X|SNW|X|X|U
-alter|X|SNW|SNW|U|U
-commit|X|X|X|X|X
+| | XLOCK | SLOCK | SLOCK AFTER PREPARE | NOLOCK AFTER PREPARE | NOLOCK |
+|-|-|-|-|-|-|
+|check|U|U|U|U|U|
+|prepare|X|SNW|X|X|U|
+|alter|X|SNW|SNW|U|U|
+|commit|X|X|X|X|X|
 
 ## Index addition
 * Check if the index can be added. If yes, then run the alter phase with MDL SNW (allows reads) or MDL U (allows reads and writes).
