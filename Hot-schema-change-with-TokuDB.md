@@ -9,7 +9,7 @@ TokuDB assumes that the table will be reopened after the alter table operation c
 ## Alter table locking
 Mapping of alter table lock levels to MDL levels for the various alter table phases.
 
- |XLOCK|SLOCK|SLOCK AFTER PREPARE|NOLOCK AFTER PREPARE|NOLOCK
+ | XLOCK | SLOCK | SLOCK AFTER PREPARE | NOLOCK AFTER PREPARE | NOLOCK
 -|-|-|-|-|-
 check|U|U|U|U|U
 prepare|X|SNW|X|X|U
