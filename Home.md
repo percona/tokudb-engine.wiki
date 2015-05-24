@@ -4,7 +4,7 @@
 * [[Compression|Compression]]
 * [[Multiple clustering indexes|Multiple-Clustering-Indexes]]
 * [[Hot backup|Feature:-Hot-Backup]]
-* Hot schema change
+* [[Hot schema change|Hot-schema-change-with-TokuDB]]
 * [[Hot table optimization|Hot-table-optimization]]
 * [[Insert ignore speedup|Insert-ignore-speedup]]
 * [[Replace into speedup|Replace-into-speedup]]
