@@ -1,4 +1,5 @@
 # Hot schema change with TokuDB
+Hot schema change refers to the ability to change a table schema without rebuilding the table.  TokuDB implements many hot schema change operations by using fractal tree broadcast update messages and deferred execution of their update functions.  Hot schema change with TokuDB occurs when alter table SQL statements are executed.  MySQL's executes an alter table operation with various phases, each phase running with a selected concurrency level.  Alter table operations that TokuDB can not support cause MySQL to rebuild the table.
 
 ## Alter table phases
 Alter table has 4 phases:  check if the alter operation is supported, prepare to do the alter operation, do the alter operation, and commit the alter operation.  The check phase supports index addition, index deletion, column addition, column deletion, column expansion, and some other simple operations.  To simplify the code, only one alter operation at a time is supported.  The check phase sets the locking level needed later.
