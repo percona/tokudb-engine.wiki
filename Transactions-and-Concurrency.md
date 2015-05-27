@@ -75,22 +75,22 @@ prelocking the range has less overhead than locking each key that is iterated ov
 
 ### Insert select
 * Serializable
-  * Read lock ranges read
-  * Write lock points written
+  * Grab read locks on all key ranges read by query
+  * Grab write locks on all keys written
 * Repeatable read
-  * Read lock ranges read
-  * Write lock points written
+  * Grab read locks on all key ranges read by query
+  * Grab write locks on all keys written
 * Read committed
-  * Write lock points written
+  * Grab write locks on all keys written
 * Read uncommitted
-  * Write lock points written
+  * Grab write locks on all keys written
 
 ### Create select
 * Serializable
-  * Read lock ranges read
+  * Grab read locks on all key ranges read by query
   * Write lock target table
 * Repeatable read
-  * Read lock ranges read
+  * Grab read locks on all key ranges read by query
   * Write lock target table
 * Read committed
   * Write lock target table
@@ -99,7 +99,7 @@ prelocking the range has less overhead than locking each key that is iterated ov
 
 ### Select
 * Serializable
-  * Read lock ranges read
+  * Grab read locks on all key ranges read by query
 * Repeatable read
   * Snapshot read, no locks taken
 * Read committed
@@ -109,23 +109,23 @@ prelocking the range has less overhead than locking each key that is iterated ov
 
 ### Select for update
 * All
-  * Write lock ranges read
+  * Grab write locks on all keys read by query
 
 ### Select lock in share mode
 * Serializable
-  * Read lock ranges read
+  * Grab read locks on all key ranges read by query
 * Others
   * No locks taken
 
 ### Update
 * All isolation levels
-  * Read lock ranges read
-  * Write lock points written 
+  * Grab read locks on all key ranges read by query
+  * Grab write locks on all keys updated 
 
 ### Delete
 * All isolation levels
-  * Read lock ranges read
-  * Write lock points written
+  * Grab read locks on all key ranges read by query
+  * Grab write locks on all keys deleted
 
 ## Examples
 The keys are just hex dumps of the key memory. Sorry that we don't nicely decode the memory.
